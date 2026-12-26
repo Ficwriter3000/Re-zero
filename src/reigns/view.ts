@@ -160,7 +160,7 @@ export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
   if (fs) actions.append(fs);
   actions.append(moreMenu(meta, moreOpen));
   const toll = Math.max(0, (meta.loops[run.modeId] ?? run.loop) - 1);
-  top.append(menu, el("span", "loop", `Loop ${canonLoop(run.modeId, run.loop)} · Toll ${toll}`), actions);
+  top.append(menu, el("span", "loop", `Loop ${canonLoop(run.modeId, run.loop, MODES[run.modeId]?.loopBase ?? 1)} · Toll ${toll}`), actions);
   stage.append(top);
   const note = toast(run.toast);
   if (note && run.phase !== "ending") {
@@ -173,7 +173,8 @@ export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
     const death = deathOf(run);
     const lines = [death ? `${death.title}. ${death.epitaph}` : "The hour takes you."];
     if (run.freshDeath) lines.push("A new death is kept in the collection.");
-    if (run.freshMemory) lines.push(`What you learned: ${memoryHint(run.freshMemory)}`);
+    if (death?.hint) lines.push(death.hint);
+    else if (run.freshMemory) lines.push(`What you learned: ${memoryHint(run.freshMemory)}`);
     stage.append(el("p", "prompt", lines.join(" ")));
     stage.append(picture(death?.art ?? "shadow", death?.title ?? "Return"));
     const controls = el("div", "choices single");
@@ -205,7 +206,7 @@ export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
   const left = resolveChoice(card, "left", memories);
   const right = resolveChoice(card, "right", memories);
   stage.append(meterRow(run, left, right));
-  const badges = activeBadges(run);
+  const badges = activeBadges(run, meta);
   if (badges.length) {
     const row = el("div", "badges");
     for (const badge of badges) {
@@ -305,12 +306,11 @@ export function menuView(meta: Meta, offlineReady = false, confirmNew = ""): HTM
     screen.append(resume);
   }
   const modes = el("div", "modes");
-  const accent: Record<string, string> = { "six-days": "six", "dark-strategist": "dark", "archbishop-pride": "pride", "zeroeth-loop": "zero" };
   const cleared = MAIN_MODES.filter((id) => endingsOf(id).some((ending) => meta.endings.includes(ending.id))).length;
-  const zeroOpen = meta.zeroethUnlocked || cleared >= 3;
+  const zeroOpen = meta.zeroethUnlocked || cleared >= MAIN_MODES.length;
   for (const id of MODE_IDS) {
     const mode = MODES[id]!;
-    const card = el("article", `mode ${accent[id] ?? ""}`);
+    const card = el("article", `mode ${id}`);
     card.append(el("p", "kicker", mode.subtitle));
     card.append(el("h2", "", mode.title));
     card.append(el("p", "", mode.blurb));
@@ -318,8 +318,8 @@ export function menuView(meta: Meta, offlineReady = false, confirmNew = ""): HTM
     const loops = meta.loops[id] ?? 0;
     card.append(el("p", "stats", `Endings ${found}/${endingsOf(id).length}  ·  Loops ${loops}  ·  Toll ${Math.max(0, loops - 1)}`));
     const actions = el("div", "mode-actions");
-    if (id === "zeroeth-loop" && !zeroOpen) {
-      card.append(el("p", "stats", `${cleared}/3 campaigns cleared`));
+    if (mode.secret && !zeroOpen) {
+      card.append(el("p", "stats", `${cleared}/${MAIN_MODES.length} campaigns cleared`));
       actions.append(button("unlock-zero", "Unlock Now"));
     } else {
       if (meta.saves[id]) actions.append(button("continue", "Continue", { mode: id }));
@@ -340,6 +340,7 @@ export function menuView(meta: Meta, offlineReady = false, confirmNew = ""): HTM
     button("dossier", "Dossier"),
     soundButton(meta),
     button("help", "Help"),
+    button("credits", "Credits"),
   );
   screen.append(links);
   if (offlineReady) screen.append(el("p", "offline", "Offline Ready ✓"));
@@ -359,6 +360,16 @@ function modal(title: string, body: HTMLElement): HTMLElement {
   foot.append(button("back", "Back to Menu"));
   overlay.append(head, scroll, foot);
   return overlay;
+}
+
+export function creditsView(): HTMLElement {
+  const body = el("div", "help-copy");
+  body.append(
+    el("p", "", "VOICEVOX: Japanese voice lines were generated with VOICEVOX. Follow the VOICEVOX terms for each speaker credit when redistributing those clips."),
+    el("p", "", "Shared Sorrow is an unofficial adult fan project. It is not affiliated with, endorsed by, or sponsored by the creators of Re:Zero − Starting Life in Another World."),
+    el("p", "", "Card art, story, and interface are original to this fan project. Character names and the world of Lugunica belong to their respective rights holders."),
+  );
+  return modal("Credits", body);
 }
 
 export function helpView(): HTMLElement {

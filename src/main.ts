@@ -1,17 +1,28 @@
 import "./style.css";
-import { ensureAudio, lineFor, playArchbishop, playArt, playDeath, playEnding, playFlip, playHeartbeat, playSwipe, setRain, toggleMute } from "./audio";
-import { checkAchievements, killByMeter, MAIN_MODES, endingOf, endingsOf, useProvidence, useShamak } from "./reigns/engine";
+import { ensureAudio, lineFor, playArchbishop, playArt, playDeath, playEnding, playFlip, playHeartbeat, playSwipe, setRain, toggleMute, type VoiceMood } from "./audio";
+import { checkAchievements, killByMeter, MAIN_MODES, MODE_IDS, STORY_VERSION, endingOf, deathOf, endingsOf, savedRunIsCurrent, useProvidence, useShamak } from "./reigns/engine";
 import { preloadCards } from "./reigns/preload";
 import { currentCard, emptyMeta, rebirth, startRun, swipe, type Meta, type Run } from "./reigns/engine";
-import { achievementsView, deathsView, dossierView, endingsView, gameView, helpView, menuView, routesView, warnView } from "./reigns/view";
+import { achievementsView, creditsView, deathsView, dossierView, endingsView, gameView, helpView, menuView, routesView, warnView } from "./reigns/view";
+import { CARD_ARTS, cardUrl, audioUrl } from "./reigns/assets";
+import { CACHE_VERSION } from "./version";
 
 const SAVE_KEY = "shared-sorrow-story-v5";
 
+function loadRun(modeId: string, saved: Run | null | undefined): Run | null {
+  if (!savedRunIsCurrent(saved, modeId)) return null;
+  saved.providenceReveal = Boolean(saved.providenceReveal);
+  saved.storyVersion = STORY_VERSION;
+  return saved;
+}
+
 function loadMeta(): Meta {
   try {
-    const raw = localStorage.getItem(SAVE_KEY) ?? localStorage.getItem("shared-sorrow-story-v3") ?? localStorage.getItem("shared-sorrow-story-v2");
+    const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return emptyMeta();
     const parsed = JSON.parse(raw) as Partial<Meta>;
+    const saves: Meta["saves"] = {};
+    for (const id of MODE_IDS) saves[id] = loadRun(id, parsed.saves?.[id] ?? null);
     return {
       ...emptyMeta(),
       ...parsed,
@@ -26,7 +37,7 @@ function loadMeta(): Meta {
       seenFlags: parsed.seenFlags ?? [],
       zeroethUnlocked: parsed.zeroethUnlocked ?? false,
       rain: parsed.rain ?? false,
-      saves: parsed.saves ?? {},
+      saves,
     };
   } catch {
     return emptyMeta();
@@ -40,9 +51,9 @@ const app: HTMLElement = found;
 let meta = loadMeta();
 let run: Run | null = null;
 let modeId = "";
-let screen: "warn" | "menu" | "deaths" | "achievements" | "endings" | "help" | "routes" | "dossier" | "game" = meta.acknowledged ? "menu" : "warn";
+let screen: "warn" | "menu" | "deaths" | "achievements" | "endings" | "help" | "credits" | "routes" | "dossier" | "game" = meta.acknowledged ? "menu" : "warn";
 let rewinding = false;
-let routeTab = "six-days";
+let routeTab = MODE_IDS[0] ?? "";
 let subTimer = 0;
 let offlineReady = false;
 let lastArchbishop = "";
@@ -50,7 +61,10 @@ let confirmNew = "";
 let moreOpen = false;
 
 function persist(): void {
-  if (run && screen === "game" && modeId) meta.saves[modeId] = run;
+  if (run && screen === "game" && modeId) {
+    run.storyVersion = STORY_VERSION;
+    meta.saves[modeId] = run;
+  }
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(meta)); } catch { /* private mode or quota */ }
 }
 
@@ -65,6 +79,7 @@ function draw(): void {
   else if (screen === "achievements") app.replaceChildren(achievementsView(meta));
   else if (screen === "endings") app.replaceChildren(endingsView(meta));
   else if (screen === "help") app.replaceChildren(helpView());
+  else if (screen === "credits") app.replaceChildren(creditsView());
   else if (screen === "routes") app.replaceChildren(routesView(meta, routeTab));
   else if (screen === "dossier") app.replaceChildren(dossierView(meta));
   else if (screen === "game" && run) app.replaceChildren(gameView(run, meta, moreOpen));
@@ -90,6 +105,7 @@ function startEmbers(): void {
     r: 1 + Math.random() * 2,
     v: 0.0004 + Math.random() * 0.0008,
   }));
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const tick = () => {
     if (!canvas.isConnected || !ctx) return;
     if (document.hidden) {
@@ -117,8 +133,14 @@ function begin(id: string, fresh: boolean): void {
     meta.loops[id] = loop;
     run = startRun(id, loop);
   } else {
-    run = meta.saves[id];
-    if (run) run.providenceReveal = Boolean(run.providenceReveal);
+    run = loadRun(id, meta.saves[id]);
+    if (!run) {
+      meta.saves[id] = null;
+      screen = "menu";
+      persist();
+      draw();
+      return;
+    }
   }
   screen = "game";
   persist();
@@ -138,6 +160,16 @@ function rememberRoute(): void {
   if (!list.includes(id)) meta.routes[run.modeId] = [...list, id];
 }
 
+function voiceMood(): VoiceMood {
+  if (!run || run.phase !== "play") return "calm";
+  const card = currentCard(run);
+  const critical = Object.values(run.meters).some((value) => value <= 20 || value >= 80);
+  if (card.boss) return "boss";
+  if (run.meters.miasma >= 65) return "grim";
+  if (critical || card.day >= 4) return "tense";
+  return "calm";
+}
+
 function speak(art: string): void {
   playFlip();
   const bishops = ["capella", "capella_alt", "regulus", "regulus_alt", "sirius", "gluttony"];
@@ -145,7 +177,7 @@ function speak(art: string): void {
     if (art !== lastArchbishop) playArchbishop();
     lastArchbishop = art;
   } else lastArchbishop = "";
-  playArt(art, (file) => showSubs(file));
+  playArt(art, (file) => showSubs(file), voiceMood());
 }
 
 function danger(before: Run, after: Run): boolean {
@@ -197,7 +229,17 @@ function afterSwipe(dir: "left" | "right"): void {
   const cardId = currentCard(run).id;
   const mark = `${run.modeId}:${cardId}:${dir}`;
   if (!meta.seenChoices.includes(mark)) meta.seenChoices.push(mark);
-  const phase = swipe(run, meta, dir);
+  let phase: Run["phase"];
+  try {
+    phase = swipe(run, meta, dir);
+  } catch {
+    meta.saves[run.modeId] = null;
+    run = null;
+    screen = "menu";
+    persist();
+    draw();
+    return;
+  }
   meta.loops[run.modeId] = run.loop;
   playSwipe(dir);
   if (danger(before, run)) playHeartbeat();
@@ -213,26 +255,55 @@ function afterSwipe(dir: "left" | "right"): void {
   if (phase === "play" && run) speak(currentCard(run).art);
 }
 
+function wrapText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, maxWidth: number, lineHeight: number, maxLines: number): void {
+  const words = text.split(/\s+/);
+  let line = "";
+  let row = 0;
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (ctx.measureText(next).width > maxWidth && line) {
+      ctx.fillText(line, x, y + row * lineHeight);
+      line = word;
+      row += 1;
+      if (row >= maxLines) return;
+    } else line = next;
+  }
+  if (row < maxLines && line) ctx.fillText(line, x, y + row * lineHeight);
+}
+
 async function saveCard(current: Run): Promise<void> {
   const death = current.phase === "death";
-  const title = death ? "Return by Death" : "Ending";
+  const deathInfo = death ? deathOf(current) : undefined;
+  const ending = death ? undefined : endingOf(current);
+  const title = death ? (deathInfo?.title ?? "Return by Death") : (ending?.title ?? "Ending");
+  const detail = death ? (deathInfo?.epitaph ?? "") : "";
+  await Promise.all([
+    document.fonts.load("600 28px Fraunces"),
+    document.fonts.load("400 16px Outfit"),
+  ]);
+  await document.fonts.ready;
   const canvas = document.createElement("canvas");
   canvas.width = 600;
   canvas.height = 800;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const img = new Image();
-  const artName = death ? "shadow" : (endingOf(current)?.art ?? "beatrice");
-  img.src = `${import.meta.env.BASE_URL}cards/${artName}.jpg?v=5`;
+  const artName = death ? (deathInfo?.art ?? "shadow") : (ending?.art ?? "beatrice");
+  img.src = cardUrl(artName);
   await img.decode().catch(() => {});
   ctx.fillStyle = "#09080c";
   ctx.fillRect(0, 0, 600, 800);
   if (img.width) ctx.drawImage(img, 40, 40, 520, 693);
   ctx.fillStyle = "rgba(9,8,12,0.78)";
-  ctx.fillRect(40, 640, 520, 93);
+  ctx.fillRect(40, 600, 520, 133);
   ctx.fillStyle = "#f8f5ef";
-  ctx.font = "28px Fraunces, serif";
-  ctx.fillText(title, 56, 690);
+  ctx.font = "600 28px Fraunces, serif";
+  wrapText(ctx, title, 56, 636, 488, 32, 2);
+  if (detail) {
+    ctx.fillStyle = "#e6c48a";
+    ctx.font = "400 16px Outfit, sans-serif";
+    wrapText(ctx, detail, 56, 700, 488, 20, 2);
+  }
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) return;
   const file = new File([blob], "shared-sorrow.png", { type: "image/png" });
@@ -259,7 +330,7 @@ function showRewind(done: () => void): void {
   const frames = (run.trail ?? []).slice(-5);
   for (const frame of frames.reverse()) {
     const img = document.createElement("img");
-    img.src = `${import.meta.env.BASE_URL}cards/${frame.art}.jpg?v=5`;
+    img.src = cardUrl(frame.art);
     img.alt = frame.label;
     overlay.append(img);
   }
@@ -383,7 +454,7 @@ function onClick(event: Event): void {
     draw();
     return;
   }
-  if (act === "deaths" || act === "achievements" || act === "endings" || act === "help" || act === "routes" || act === "dossier") {
+  if (act === "deaths" || act === "achievements" || act === "endings" || act === "help" || act === "credits" || act === "routes" || act === "dossier") {
     moreOpen = false;
     if (act === "routes" && screen === "game" && run) routeTab = run.modeId;
     screen = act;
@@ -495,10 +566,12 @@ function commit(dir: "left" | "right"): void {
   }, 160);
 }
 
-app.addEventListener("pointerdown", () => ensureAudio(meta.volume));
-app.addEventListener("pointerup", () => ensureAudio(meta.volume));
-app.addEventListener("touchend", () => ensureAudio(meta.volume));
-app.addEventListener("click", () => ensureAudio(meta.volume));
+function unlockAudio(): void {
+  ensureAudio(meta.volume);
+}
+for (const eventName of ["pointerdown", "pointerup", "touchend", "click"] as const) {
+  app.addEventListener(eventName, unlockAudio);
+}
 
 app.addEventListener("pointerdown", (event) => {
   const card = (event.target as HTMLElement).closest("[data-swipe-card]");
@@ -585,20 +658,32 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     if (!hadController) return;
     window.location.reload();
   });
+  const mediaUrls = async () => {
+    const manifest = await fetch(audioUrl("manifest.json")).then((res) => res.json()) as { voices: Record<string, string[]>; sfx: Record<string, string> };
+    const clips = [...new Set([...Object.values(manifest.voices).flat(), ...Object.values(manifest.sfx)])];
+    return [...CARD_ARTS.map((name) => cardUrl(name)), ...clips.map((file) => audioUrl(file))];
+  };
   const markOfflineReady = async () => {
-    const cache = await caches.open("shared-sorrow-v8");
-    const card = await cache.match("./cards/beatrice.jpg?v=5");
-    const clip = await cache.match("./audio/death_rbd.mp3?v=5");
-    const shell = await cache.match("./index.html");
-    const ready = Boolean(card && clip && shell);
+    const cache = await caches.open(CACHE_VERSION);
+    const urls = await mediaUrls();
+    const hits = await Promise.all(urls.map((url) => cache.match(url)));
+    const ready = hits.every(Boolean) && hits.length === urls.length && urls.length > 0;
     if (ready === offlineReady) return ready;
     offlineReady = ready;
     if (screen === "menu") draw();
     return ready;
   };
+  navigator.serviceWorker.addEventListener("message", (event) => {
+    if (event.data?.type !== "OFFLINE_READY") return;
+    const ready = event.data.total > 0 && event.data.cached === event.data.total;
+    if (ready === offlineReady) return;
+    offlineReady = ready;
+    if (screen === "menu") draw();
+  });
   void navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready).then(async () => {
+    navigator.serviceWorker.controller?.postMessage({ type: "CHECK_OFFLINE" });
     if (await markOfflineReady()) return;
-    for (let attempt = 0; attempt < 8; attempt += 1) {
+    for (let attempt = 0; attempt < 12; attempt += 1) {
       await new Promise((resolve) => window.setTimeout(resolve, 1500));
       if (await markOfflineReady()) return;
     }

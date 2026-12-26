@@ -62,6 +62,7 @@ export interface DeathDef {
   epitaph: string;
   kind: string;
   grantMemory?: string;
+  hint?: string;
 }
 
 export interface EndingDef {
@@ -98,6 +99,8 @@ export interface ModeDef {
   endings: Record<string, EndingDef>;
   routes: RouteDef[];
   cards: Card[];
+  secret?: boolean;
+  loopBase?: number;
 }
 
 interface StoryPack {
@@ -109,8 +112,9 @@ interface StoryPack {
   modes: Record<string, ModeDef>;
 }
 
-const story = raw as unknown as StoryPack;
+const story = raw as unknown as StoryPack & { version: number };
 
+export const STORY_VERSION = story.version;
 export const METERS = story.meters;
 export const BADGES = story.badges;
 export const DEATHS = story.deaths;
@@ -118,7 +122,7 @@ export const ACHIEVEMENTS = story.achievements;
 export const MODES = story.modes;
 export const DOSSIER = story.dossier ?? [];
 export const MODE_IDS = Object.keys(MODES);
-export const MAIN_MODES = ["six-days", "dark-strategist", "archbishop-pride"];
+export const MAIN_MODES = MODE_IDS.filter((id) => !MODES[id]?.secret);
 
 export interface Run {
   modeId: string;
@@ -140,6 +144,7 @@ export interface Run {
   providenceReveal: boolean;
   shamakUsed: boolean;
   shamakArmed: boolean;
+  storyVersion: number;
   trail: { art: string; label: string }[];
 }
 
@@ -194,7 +199,15 @@ export function cardById(run: Run, id: string): Card | undefined {
 }
 
 export function currentCard(run: Run): Card {
-  return cardById(run, run.cardId) ?? cardsOf(run)[0]!;
+  const card = cardById(run, run.cardId);
+  if (!card) throw new Error(`Unknown card ${run.cardId}`);
+  return card;
+}
+
+export function savedRunIsCurrent(run: Run | null | undefined, modeId: string): run is Run {
+  if (!run || run.modeId !== modeId) return false;
+  if (run.storyVersion !== STORY_VERSION) return false;
+  return Boolean(cardById(run, run.cardId));
 }
 
 function memoriesOf(meta: Meta, modeId: string): string[] {
@@ -239,14 +252,15 @@ function show(run: Run, card: Card, fromQueue: boolean, resumeId: string | null)
   run.trail = [...(run.trail ?? []), { art: card.art, label: card.speaker || card.art }].slice(-6);
 }
 
-function findFrom(run: Run, id: string): Card {
+function findFrom(run: Run, id: string): Card | null {
   const cards = cardsOf(run);
-  const start = Math.max(0, cards.findIndex((card) => card.id === id));
+  const start = cards.findIndex((card) => card.id === id);
+  if (start < 0) return null;
   for (let i = start; i < cards.length; i++) {
     const card = cards[i];
     if (card && eligible(card, run)) return card;
   }
-  return cards[cards.length - 1]!;
+  return cards[cards.length - 1] ?? null;
 }
 
 function naturalNext(run: Run, card: Card, choice: Choice): string {
@@ -278,6 +292,7 @@ export function startRun(modeId: string, loop: number): Run {
     providenceReveal: false,
     shamakUsed: false,
     shamakArmed: false,
+    storyVersion: STORY_VERSION,
     trail: [],
   };
   const first = cardById(run, mode.startCardId) ?? mode.cards[0]!;
@@ -404,7 +419,9 @@ export function swipe(run: Run, meta: Meta, side: "left" | "right"): Run["phase"
       return run.phase;
     }
   }
-  show(run, findFrom(run, nextId), false, null);
+  const next = findFrom(run, nextId);
+  if (!next) throw new Error(`Unknown card ${nextId}`);
+  show(run, next, false, null);
   return run.phase;
 }
 
@@ -430,21 +447,19 @@ function choiceBreaksMeter(run: Run, choice: Choice): boolean {
   return false;
 }
 
-export function authorityCrisis(run: Run, meta: Meta): boolean {
+export function authorityCrisis(run: Run): boolean {
   if (run.phase !== "play") return false;
   const card = currentCard(run);
   if (card.boss) return true;
-  if (METERS.some((meter) => run.meters[meter.id] <= 20 || run.meters[meter.id] >= 80)) return true;
-  const memories = memoriesOf(meta, run.modeId);
-  return choiceBreaksMeter(run, resolveChoice(card, "left", memories)) || choiceBreaksMeter(run, resolveChoice(card, "right", memories));
+  return METERS.some((meter) => run.meters[meter.id] <= 20 || run.meters[meter.id] >= 80);
 }
 
-export function canUseProvidence(run: Run, meta: Meta): boolean {
-  return !run.providenceUsed && authorityCrisis(run, meta);
+export function canUseProvidence(run: Run, _meta?: Meta): boolean {
+  return !run.providenceUsed && authorityCrisis(run);
 }
 
-export function canUseShamak(run: Run, meta: Meta): boolean {
-  return !run.shamakUsed && run.flags.includes("beatrice_with_you") && authorityCrisis(run, meta);
+export function canUseShamak(run: Run, _meta?: Meta): boolean {
+  return !run.shamakUsed && run.flags.includes("beatrice_with_you") && authorityCrisis(run);
 }
 
 export function choiceReveal(run: Run, choice: Choice): string {
@@ -483,8 +498,10 @@ export function killByMeter(run: Run, meta: Meta): boolean {
   return true;
 }
 
-export function activeBadges(run: Run): { id: string; label: string; tone: string; desc: string }[] {
-  return run.flags.flatMap((flag) => {
+export function activeBadges(run: Run, meta: Meta): { id: string; label: string; tone: string; desc: string }[] {
+  const memories = meta.memories[run.modeId] ?? [];
+  const ids = [...run.flags, ...memories.filter((flag) => !run.flags.includes(flag))];
+  return ids.flatMap((flag) => {
     const badge = BADGES[flag];
     return badge ? [{ id: flag, ...badge }] : [];
   });

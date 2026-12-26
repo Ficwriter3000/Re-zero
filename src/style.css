@@ -190,7 +190,7 @@ h1 { font-family: "Fraunces", Georgia, serif; font-weight: 560; font-size: clamp
 .table[data-mood="ember"] { background: radial-gradient(700px 420px at 50% 110%, rgba(196, 112, 42, 0.32), transparent 60%), #07080c; }
 .table[data-mood="gold"] { background: radial-gradient(700px 420px at 50% 110%, rgba(212, 175, 55, 0.28), transparent 60%), #07080c; }
 .offline { margin: 0; color: #d7e7a1; font-size: 0.78rem; letter-spacing: 0.08em; }
-.mode.zero { border-color: rgba(120, 84, 180, 0.85); background: linear-gradient(160deg, rgba(28, 16, 48, 0.9), rgba(8, 8, 14, 0.95)); }
+.mode.zeroeth-loop { border-color: rgba(120, 84, 180, 0.85); background: linear-gradient(160deg, rgba(28, 16, 48, 0.9), rgba(8, 8, 14, 0.95)); }
 .abilities { display: flex; gap: 6px; width: min(560px, 100%); flex: 0 0 auto; }
 .abilities button {
   flex: 1;
@@ -371,10 +371,10 @@ h1 { font-family: "Fraunces", Georgia, serif; font-weight: 560; font-size: clamp
   border-radius: 16px;
   padding: 14px;
 }
-.mode.six { border-color: rgba(150, 170, 210, 0.7); }
-.mode.dark { border-color: rgba(214, 168, 74, 0.75); }
-.mode.pride { border-color: rgba(168, 42, 78, 0.85); background: linear-gradient(160deg, rgba(92, 16, 42, 0.55), rgba(36, 12, 48, 0.7)); }
-.mode.pride .kicker, .mode.pride .stats { color: #ff8fa3 !important; }
+.mode.six-days { border-color: rgba(150, 170, 210, 0.7); }
+.mode.dark-strategist { border-color: rgba(214, 168, 74, 0.75); }
+.mode.archbishop-pride { border-color: rgba(168, 42, 78, 0.85); background: linear-gradient(160deg, rgba(92, 16, 42, 0.55), rgba(36, 12, 48, 0.7)); }
+.mode.archbishop-pride .kicker, .mode.archbishop-pride .stats { color: #ff8fa3 !important; }
 .mode h2, .cell h3, .ach h3, .modal h2 { font-family: "Fraunces", Georgia, serif; margin: 6px 0; }
 .mode p, .cell p, .ach p { color: #c8bfb4; line-height: 1.4; margin: 0.3rem 0; }
 .stats { color: #e6c48a !important; font-size: 0.85rem; }
