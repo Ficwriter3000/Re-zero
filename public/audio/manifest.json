@@ -1,0 +1,709 @@
+{
+  "version": 5,
+  "voices": {
+    "beatrice": [
+      "beatrice_1.mp3",
+      "beatrice_2.mp3",
+      "beatrice_3.mp3",
+      "beatrice_4.mp3"
+    ],
+    "emilia": [
+      "emilia_1.mp3",
+      "emilia_2.mp3",
+      "emilia_3.mp3",
+      "emilia_4.mp3"
+    ],
+    "capella": [
+      "capella_1.mp3",
+      "capella_2.mp3",
+      "capella_3.mp3",
+      "capella_4.mp3"
+    ],
+    "regulus": [
+      "regulus_1.mp3",
+      "regulus_2.mp3",
+      "regulus_3.mp3",
+      "regulus_4.mp3"
+    ],
+    "sirius": [
+      "sirius_1.mp3",
+      "sirius_2.mp3",
+      "sirius_3.mp3",
+      "sirius_4.mp3"
+    ],
+    "gluttony": [
+      "gluttony_1.mp3",
+      "gluttony_2.mp3",
+      "gluttony_3.mp3",
+      "gluttony_4.mp3"
+    ],
+    "garfiel": [
+      "garfiel_1.mp3",
+      "garfiel_2.mp3",
+      "garfiel_3.mp3",
+      "garfiel_4.mp3"
+    ],
+    "otto": [
+      "otto_1.mp3",
+      "otto_2.mp3",
+      "otto_3.mp3",
+      "otto_4.mp3"
+    ],
+    "reinhard": [
+      "reinhard_1.mp3",
+      "reinhard_2.mp3",
+      "reinhard_3.mp3",
+      "reinhard_4.mp3"
+    ],
+    "julius": [
+      "julius_1.mp3",
+      "julius_2.mp3",
+      "julius_3.mp3",
+      "julius_4.mp3"
+    ],
+    "wilhelm": [
+      "wilhelm_1.mp3",
+      "wilhelm_2.mp3",
+      "wilhelm_3.mp3",
+      "wilhelm_4.mp3"
+    ],
+    "cultist": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "citizen": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "guard": [
+      "guard_1.mp3",
+      "guard_2.mp3",
+      "guard_3.mp3",
+      "guard_4.mp3"
+    ],
+    "subaru": [
+      "subaru_1.mp3",
+      "subaru_2.mp3",
+      "subaru_3.mp3",
+      "subaru_4.mp3"
+    ],
+    "priscilla": [
+      "priscilla_1.mp3",
+      "priscilla_2.mp3",
+      "priscilla_3.mp3",
+      "priscilla_4.mp3"
+    ],
+    "al": [
+      "al_1.mp3",
+      "al_2.mp3",
+      "al_3.mp3",
+      "al_4.mp3"
+    ],
+    "regulus_alt": [
+      "regulus_1.mp3",
+      "regulus_2.mp3",
+      "regulus_3.mp3",
+      "regulus_4.mp3"
+    ],
+    "capella_alt": [
+      "capella_1.mp3",
+      "capella_2.mp3",
+      "capella_3.mp3",
+      "capella_4.mp3"
+    ],
+    "emilia_alt": [
+      "emilia_1.mp3",
+      "emilia_2.mp3",
+      "emilia_3.mp3",
+      "emilia_4.mp3"
+    ],
+    "shadow": [
+      "shadow_1.mp3"
+    ],
+    "tower": [
+      "tower_1.mp3"
+    ],
+    "gospel": [
+      "gospel_1.mp3"
+    ],
+    "chains": [
+      "chains_1.mp3"
+    ],
+    "canal": [
+      "canal_1.mp3"
+    ],
+    "beast": [
+      "beast_1.mp3"
+    ],
+    "dragon_blood": [
+      "shadow_1.mp3"
+    ],
+    "chapel": [
+      "tower_1.mp3"
+    ],
+    "satella": [
+      "satella_1.mp3",
+      "satella_2.mp3",
+      "satella_3.mp3",
+      "satella_4.mp3"
+    ],
+    "crusch": [
+      "crusch_1.mp3",
+      "crusch_2.mp3",
+      "crusch_3.mp3",
+      "crusch_4.mp3"
+    ],
+    "anastasia": [
+      "anastasia_1.mp3",
+      "anastasia_2.mp3",
+      "anastasia_3.mp3",
+      "anastasia_4.mp3"
+    ],
+    "felt": [
+      "felt_1.mp3",
+      "felt_2.mp3",
+      "felt_3.mp3",
+      "felt_4.mp3"
+    ],
+    "beatrice_alt": [
+      "beatrice_1.mp3",
+      "beatrice_2.mp3",
+      "beatrice_3.mp3",
+      "beatrice_4.mp3"
+    ],
+    "flooded_square": [
+      "canal_1.mp3"
+    ]
+  },
+  "art": {
+    "beatrice": [
+      "beatrice_1.mp3",
+      "beatrice_2.mp3",
+      "beatrice_3.mp3",
+      "beatrice_4.mp3"
+    ],
+    "emilia": [
+      "emilia_1.mp3",
+      "emilia_2.mp3",
+      "emilia_3.mp3",
+      "emilia_4.mp3"
+    ],
+    "capella": [
+      "capella_1.mp3",
+      "capella_2.mp3",
+      "capella_3.mp3",
+      "capella_4.mp3"
+    ],
+    "regulus": [
+      "regulus_1.mp3",
+      "regulus_2.mp3",
+      "regulus_3.mp3",
+      "regulus_4.mp3"
+    ],
+    "sirius": [
+      "sirius_1.mp3",
+      "sirius_2.mp3",
+      "sirius_3.mp3",
+      "sirius_4.mp3"
+    ],
+    "gluttony": [
+      "gluttony_1.mp3",
+      "gluttony_2.mp3",
+      "gluttony_3.mp3",
+      "gluttony_4.mp3"
+    ],
+    "garfiel": [
+      "garfiel_1.mp3",
+      "garfiel_2.mp3",
+      "garfiel_3.mp3",
+      "garfiel_4.mp3"
+    ],
+    "otto": [
+      "otto_1.mp3",
+      "otto_2.mp3",
+      "otto_3.mp3",
+      "otto_4.mp3"
+    ],
+    "reinhard": [
+      "reinhard_1.mp3",
+      "reinhard_2.mp3",
+      "reinhard_3.mp3",
+      "reinhard_4.mp3"
+    ],
+    "julius": [
+      "julius_1.mp3",
+      "julius_2.mp3",
+      "julius_3.mp3",
+      "julius_4.mp3"
+    ],
+    "wilhelm": [
+      "wilhelm_1.mp3",
+      "wilhelm_2.mp3",
+      "wilhelm_3.mp3",
+      "wilhelm_4.mp3"
+    ],
+    "cultist": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "citizen": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "guard": [
+      "guard_1.mp3",
+      "guard_2.mp3",
+      "guard_3.mp3",
+      "guard_4.mp3"
+    ],
+    "subaru": [
+      "subaru_1.mp3",
+      "subaru_2.mp3",
+      "subaru_3.mp3",
+      "subaru_4.mp3"
+    ],
+    "priscilla": [
+      "priscilla_1.mp3",
+      "priscilla_2.mp3",
+      "priscilla_3.mp3",
+      "priscilla_4.mp3"
+    ],
+    "al": [
+      "al_1.mp3",
+      "al_2.mp3",
+      "al_3.mp3",
+      "al_4.mp3"
+    ],
+    "regulus_alt": [
+      "regulus_1.mp3",
+      "regulus_2.mp3",
+      "regulus_3.mp3",
+      "regulus_4.mp3"
+    ],
+    "capella_alt": [
+      "capella_1.mp3",
+      "capella_2.mp3",
+      "capella_3.mp3",
+      "capella_4.mp3"
+    ],
+    "emilia_alt": [
+      "emilia_1.mp3",
+      "emilia_2.mp3",
+      "emilia_3.mp3",
+      "emilia_4.mp3"
+    ],
+    "shadow": [
+      "shadow_1.mp3"
+    ],
+    "tower": [
+      "tower_1.mp3"
+    ],
+    "gospel": [
+      "gospel_1.mp3"
+    ],
+    "chains": [
+      "chains_1.mp3"
+    ],
+    "canal": [
+      "canal_1.mp3"
+    ],
+    "beast": [
+      "beast_1.mp3"
+    ],
+    "dragon_blood": [
+      "shadow_1.mp3"
+    ],
+    "chapel": [
+      "tower_1.mp3"
+    ],
+    "satella": [
+      "satella_1.mp3",
+      "satella_2.mp3",
+      "satella_3.mp3",
+      "satella_4.mp3"
+    ],
+    "crusch": [
+      "crusch_1.mp3",
+      "crusch_2.mp3",
+      "crusch_3.mp3",
+      "crusch_4.mp3"
+    ],
+    "anastasia": [
+      "anastasia_1.mp3",
+      "anastasia_2.mp3",
+      "anastasia_3.mp3",
+      "anastasia_4.mp3"
+    ],
+    "felt": [
+      "felt_1.mp3",
+      "felt_2.mp3",
+      "felt_3.mp3",
+      "felt_4.mp3"
+    ],
+    "beatrice_alt": [
+      "beatrice_1.mp3",
+      "beatrice_2.mp3",
+      "beatrice_3.mp3",
+      "beatrice_4.mp3"
+    ],
+    "flooded_square": [
+      "canal_1.mp3"
+    ]
+  },
+  "lines": {
+    "regulus_1.mp3": {
+      "jp": "あのさ……僕の権利を侵害してるよね？",
+      "en": "Hey, listen... you're violating my rights, aren't you?"
+    },
+    "regulus_2.mp3": {
+      "jp": "あのさぁ、人の話を最後まで聞きなよ。",
+      "en": "Hey, listen—let people finish talking, would you?"
+    },
+    "regulus_3.mp3": {
+      "jp": "僕はただ、満たされた存在なんだよ。",
+      "en": "I am simply a completely fulfilled existence."
+    },
+    "regulus_4.mp3": {
+      "jp": "無礼にも程があるだろ！謝罪しなよ！",
+      "en": "There's a limit to rudeness! Apologize right now!"
+    },
+    "beatrice_1.mp3": {
+      "jp": "スバル、無茶は許さないかしら。",
+      "en": "Subaru, I won't allow you to be reckless, I suppose."
+    },
+    "beatrice_2.mp3": {
+      "jp": "ベティーの手を離すんじゃないのよ。",
+      "en": "Don't you dare let go of Betty's hand, in fact."
+    },
+    "beatrice_3.mp3": {
+      "jp": "ふん、仕方ない奴かしらね。",
+      "en": "Hmph, what a hopeless fool you are, I suppose."
+    },
+    "beatrice_4.mp3": {
+      "jp": "……かしら！",
+      "en": "...I suppose!"
+    },
+    "emilia_1.mp3": {
+      "jp": "スバル、私を信じてくれる？",
+      "en": "Subaru, will you believe in me?"
+    },
+    "emilia_2.mp3": {
+      "jp": "みんなを守るためなら、私は負けないわ。",
+      "en": "If it's to protect everyone, I won't lose."
+    },
+    "emilia_3.mp3": {
+      "jp": "お願い……もう誰も傷つけないで。",
+      "en": "Please... don't hurt anyone else."
+    },
+    "emilia_4.mp3": {
+      "jp": "あのね！",
+      "en": "Hey, listen!"
+    },
+    "capella_1.mp3": {
+      "jp": "あはっ、可愛い肉塊ちゃんだこと。",
+      "en": "Aha, what an adorable little lump of meat."
+    },
+    "capella_2.mp3": {
+      "jp": "愛してあげるわ、この美しいアタシがね？",
+      "en": "I'll give you love—this gorgeous me, okay?"
+    },
+    "capella_3.mp3": {
+      "jp": "逃げても無駄よ、お兄さん。",
+      "en": "Running is pointless, big brother."
+    },
+    "capella_4.mp3": {
+      "jp": "さあ、もっと醜く泣き叫んでみせて？",
+      "en": "Come on, scream even more pathetically for me?"
+    },
+    "sirius_1.mp3": {
+      "jp": "愛してるの……みんなで一つになりましょう？",
+      "en": "I love you... let's all become one together, shall we?"
+    },
+    "sirius_2.mp3": {
+      "jp": "なぜ泣いているの？ここは愛に満ちているのに。",
+      "en": "Why are you crying? This place is overflowing with love."
+    },
+    "sirius_3.mp3": {
+      "jp": "ペテルギウス……あなたも見ていてくれるわね？",
+      "en": "Petelgeuse... you're watching me too, aren't you?"
+    },
+    "sirius_4.mp3": {
+      "jp": "悲しみも痛みも、全部分け合いましょう！",
+      "en": "Sorrow and pain—let's share it all together!"
+    },
+    "gluttony_1.mp3": {
+      "jp": "いただきますっ！極上の記憶だねぇ！",
+      "en": "Time to eat! What a gourmet memory!"
+    },
+    "gluttony_2.mp3": {
+      "jp": "あははっ！名前も記憶も全部食ってやるよ！",
+      "en": "Ahaha! I'll devour your name and memories alike!"
+    },
+    "gluttony_3.mp3": {
+      "jp": "おやおや、まだご馳走が残ってるじゃないか。",
+      "en": "Oh my, there's still a feast left over."
+    },
+    "gluttony_4.mp3": {
+      "jp": "もっと味わわせてよ、ねぇ、お兄さん！",
+      "en": "Let me savor you more, hey, big brother!"
+    },
+    "garfiel_1.mp3": {
+      "jp": "大将！ここは俺様に任せな！",
+      "en": "Captain! Leave this place to my awesome self!"
+    },
+    "garfiel_2.mp3": {
+      "jp": "俺様が全員ぶっ飛ばしてやるぜ！",
+      "en": "I'm gonna smash every last one of 'em!"
+    },
+    "garfiel_3.mp3": {
+      "jp": "引く気はねぇ！後ろは任せろ大将！",
+      "en": "I ain't backing down! I've got your back, Captain!"
+    },
+    "garfiel_4.mp3": {
+      "jp": "魔女教のクソ野郎ども、覚悟しやがれ！",
+      "en": "Witch Cult bastards—get ready to bleed!"
+    },
+    "otto_1.mp3": {
+      "jp": "ナツキさん、無茶にも程がありますよ！",
+      "en": "Natsuki-san, there's a limit to being reckless!"
+    },
+    "otto_2.mp3": {
+      "jp": "ちょっと待ってください、計算が合いません！",
+      "en": "Wait a second, the numbers don't add up!"
+    },
+    "otto_3.mp3": {
+      "jp": "もう……僕だって命が惜しいんですよ？",
+      "en": "Honestly... I value my own life too, you know?"
+    },
+    "otto_4.mp3": {
+      "jp": "わかりました、ここは僕に任せてください！",
+      "en": "Understood—leave this part to me!"
+    },
+    "reinhard_1.mp3": {
+      "jp": "スバル、君の判断を信じよう。",
+      "en": "Subaru, I will trust your judgment."
+    },
+    "reinhard_2.mp3": {
+      "jp": "剣聖の名において、この街を守り抜く。",
+      "en": "In the name of the Sword Saint, I shall defend this city."
+    },
+    "reinhard_3.mp3": {
+      "jp": "……すまない、間に合わなかったか。",
+      "en": "...Forgive me. Was I too late?"
+    },
+    "reinhard_4.mp3": {
+      "jp": "英雄とは、そういうものだからね。",
+      "en": "Because that is simply what a hero must be."
+    },
+    "julius_1.mp3": {
+      "jp": "騎士の誇りにかけて、退くわけにはいかん。",
+      "en": "Upon my honor as a knight, I cannot retreat."
+    },
+    "julius_2.mp3": {
+      "jp": "スバル、背中は私に預けてくれ。",
+      "en": "Subaru, entrust your back to me."
+    },
+    "julius_3.mp3": {
+      "jp": "最優の名に恥じぬ働きを見せよう。",
+      "en": "I shall fight worthy of the Finest of Knights."
+    },
+    "julius_4.mp3": {
+      "jp": "……私の名を知る者が、もう誰もいないのか。",
+      "en": "...Does no one remember my name anymore?"
+    },
+    "wilhelm_1.mp3": {
+      "jp": "スバル殿、剣を振るう覚悟はできております。",
+      "en": "Lord Subaru, my blade is ready."
+    },
+    "wilhelm_2.mp3": {
+      "jp": "この老骨、まだ斬れ味は鈍っておりませぬ。",
+      "en": "These old bones have not yet lost their edge."
+    },
+    "wilhelm_3.mp3": {
+      "jp": "……テレシア。ここで決着をつける。",
+      "en": "...Theresia. We end this here."
+    },
+    "wilhelm_4.mp3": {
+      "jp": "迷うな、前だけを見据えよ。",
+      "en": "Do not hesitate—keep your eyes forward."
+    },
+    "cultist_1.mp3": {
+      "jp": "福音書の導きに従うのみ……。",
+      "en": "We merely obey the guidance of the Gospel..."
+    },
+    "cultist_2.mp3": {
+      "jp": "大罪司教様のために、命を捧げよ。",
+      "en": "Offer your lives for the Sin Archbishops."
+    },
+    "cultist_3.mp3": {
+      "jp": "水門都市は今夜、業火に沈む。",
+      "en": "Tonight, the Watergate City drowns in hellfire."
+    },
+    "cultist_4.mp3": {
+      "jp": "傲慢の座が、ついに目覚めた……。",
+      "en": "The seat of Pride has awakened at last..."
+    },
+    "citizen_1.mp3": {
+      "jp": "助けて！水門が開いたら街が沈んじゃう！",
+      "en": "Help! If the floodgates open, the city will drown!"
+    },
+    "citizen_2.mp3": {
+      "jp": "誰か……誰か、魔女教を止めてください！",
+      "en": "Someone... please, someone stop the Witch Cult!"
+    },
+    "citizen_3.mp3": {
+      "jp": "子供たちがまだ広場に残ってるんです！",
+      "en": "The children are still trapped in the square!"
+    },
+    "citizen_4.mp3": {
+      "jp": "ありがとう……本当に、ありがとう……！",
+      "en": "Thank you... truly, thank you...!"
+    },
+    "guard_1.mp3": {
+      "jp": "これより先、魔女教の制圧区域だ！退がれ！",
+      "en": "Ahead is Witch Cult territory! Fall back!"
+    },
+    "guard_2.mp3": {
+      "jp": "水門の防衛線が崩れかけている、急げ！",
+      "en": "The floodgate defense line is breaking—hurry!"
+    },
+    "guard_3.mp3": {
+      "jp": "市民の避難が最優先だ、持ちこたえろ！",
+      "en": "Civilian evacuation comes first—hold the line!"
+    },
+    "guard_4.mp3": {
+      "jp": "……もう、手遅れなのか。",
+      "en": "...Is it already too late?"
+    },
+    "subaru_1.mp3": {
+      "jp": "何度死んでも……絶対に、全員助けてやる！",
+      "en": "No matter how many times I die... I'll save everyone!"
+    },
+    "subaru_2.mp3": {
+      "jp": "くそっ……また最初からやり直しかよ。",
+      "en": "Damn it... starting all over from the beginning again."
+    },
+    "subaru_3.mp3": {
+      "jp": "俺が背負う……誰にも、同じ地獄は見せねぇ。",
+      "en": "I'll carry it... I won't let anyone else see this hell."
+    },
+    "subaru_4.mp3": {
+      "jp": "覚悟しろ、大罪司教。今度こそ、俺の勝ちだ。",
+      "en": "Brace yourself, Sin Archbishop. This time, I win."
+    },
+    "priscilla_1.mp3": {
+      "jp": "世界はわらわの都合のいいようにできておる。",
+      "en": "The world is made to suit my convenience."
+    },
+    "priscilla_2.mp3": {
+      "jp": "頭が高いぞ、凡愚。わらわを楽しませてみせよ。",
+      "en": "Lower your head, commoner. Entertain me."
+    },
+    "priscilla_3.mp3": {
+      "jp": "ふん、無様な足掻きも案外悪くはないな。",
+      "en": "Hmph, your pathetic struggling isn't entirely dull."
+    },
+    "priscilla_4.mp3": {
+      "jp": "太陽に焼かれたくば、そのまま抗うがいい。",
+      "en": "If you wish to be scorched by the sun, keep resisting."
+    },
+    "al_1.mp3": {
+      "jp": "おいおい兄弟、無茶すんのも大概にしとけよ。",
+      "en": "Hey hey, bro—keep the recklessness within reason."
+    },
+    "al_2.mp3": {
+      "jp": "やれやれ、また厄介なことになったもんだぜ。",
+      "en": "Good grief, we're in another nasty mess."
+    },
+    "al_3.mp3": {
+      "jp": "悪いな兄弟、俺は姫さんの味方なんでね。",
+      "en": "Sorry, bro—I'm strictly on the princess's side."
+    },
+    "al_4.mp3": {
+      "jp": "……アンタも、何度も見てきたんだろう？",
+      "en": "...You've seen it over and over too, haven't you?"
+    },
+    "satella_1.mp3": {
+      "jp": "愛してる……愛してる……愛してる……",
+      "en": "I love you... I love you... I love you..."
+    },
+    "satella_2.mp3": {
+      "jp": "どうか……自分を、もっと大切にして……",
+      "en": "Please... treasure yourself more..."
+    },
+    "satella_3.mp3": {
+      "jp": "私が、何度でも……あなたを連れ戻すから……",
+      "en": "No matter how many times... I will bring you back..."
+    },
+    "satella_4.mp3": {
+      "jp": "忘れないで……私は、ずっとここにいる……",
+      "en": "Don't forget... I am always right here..."
+    },
+    "crusch_1.mp3": {
+      "jp": "カルステン家の名にかけて、退くわけにはいかん！",
+      "en": "On the name of House Karsten, I cannot retreat!"
+    },
+    "crusch_2.mp3": {
+      "jp": "この呪いに屈する私ではない……！",
+      "en": "I will not yield to this curse...!"
+    },
+    "crusch_3.mp3": {
+      "jp": "ナツキ・スバル、お前の言葉を信じよう。",
+      "en": "Natsuki Subaru, I will trust your words."
+    },
+    "crusch_4.mp3": {
+      "jp": "全員、陣形を崩すな！前を見ろ！",
+      "en": "Everyone, hold formation! Eyes forward!"
+    },
+    "anastasia_1.mp3": {
+      "jp": "おや、なかなか面白い取引やないの？",
+      "en": "Oh my, isn't that an interesting deal?"
+    },
+    "anastasia_2.mp3": {
+      "jp": "タダほど高いもんはないんやで、ナツキくん。",
+      "en": "Nothing's more expensive than something free, Natsuki-kun."
+    },
+    "anastasia_3.mp3": {
+      "jp": "商売人として、この街は渡されへんわ。",
+      "en": "As a merchant, I can't hand over this city."
+    },
+    "anastasia_4.mp3": {
+      "jp": "ええよ、その賭け……乗ったげる。",
+      "en": "Very well, I'll take you up on that wager."
+    },
+    "felt_1.mp3": {
+      "jp": "おい兄ちゃん！ボーッとしてんじゃねーよ！",
+      "en": "Hey, big bro! Don't just stand there!"
+    },
+    "felt_2.mp3": {
+      "jp": "魔女教だろうが何だろうが、ぶっ飛ばしてやる！",
+      "en": "Witch Cult or whatever, I'll blow 'em all away!"
+    },
+    "felt_3.mp3": {
+      "jp": "ラインハルト！派手にやっていいぜ！",
+      "en": "Reinhard! Go ahead and tear it up!"
+    },
+    "felt_4.mp3": {
+      "jp": "逃げ道なら任せな！裏路地はあたしの庭だ！",
+      "en": "Leave the escape route to me! The back alleys are my turf!"
+    }
+  },
+  "sfx": {
+    "death_rbd": "death_rbd.mp3",
+    "swipe_left": "swipe_left.mp3",
+    "swipe_right": "swipe_right.mp3",
+    "ending_chime": "ending_chime.mp3",
+    "archbishop_sting": "archbishop_sting.mp3",
+    "danger_heartbeat": "danger_heartbeat.mp3",
+    "card_flip": "card_flip.mp3",
+    "rain_ambience": "rain_ambience.mp3"
+  }
+}
