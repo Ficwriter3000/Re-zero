@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "title": "Shared Sorrow",
   "meters": [
     {
@@ -356,7 +356,8 @@
       "art": "shadow",
       "epitaph": "'I can Return by—' Time freezes into velvet dark. A slender, freezing hand slides through your ribs, squeezes your heart to pulp, and whispers 'I love you' against your ear.",
       "kind": "story",
-      "grantMemory": "mem_witch_taboo"
+      "grantMemory": "mem_witch_taboo",
+      "hint": "You died because you told Emilia you had already died here. Speaking Return by Death calls the Witch's hand into your heart. Survive card 3 by keeping her beside Reinhard, and never say the taboo aloud."
     },
     "death_canal_drown": {
       "id": "death_canal_drown",
@@ -396,7 +397,8 @@
       "art": "regulus",
       "epitaph": "'How DARE you talk over a satisfied man!' Regulus sweeps one spotless white sleeve sideways, and the entire limestone cathedral roof drops on your skull in absolute silence.",
       "kind": "story",
-      "grantMemory": "mem_regulus_ego"
+      "grantMemory": "mem_regulus_ego",
+      "hint": "You died because you cut Regulus off mid-sentence. He drops the cathedral on anyone who interrupts his rights. Survive card 3 by bowing and answering with Number 184's pulse instead of threatening him."
     },
     "death_emilia_frost": {
       "id": "death_emilia_frost",
@@ -1041,7 +1043,7 @@
           "id": "witchs-bargain",
           "title": "The Witch's Bargain",
           "tone": "evil",
-          "summary": "Read the Black Gospel, accept Capella's thorn-rose, and trade your humanity to survive Priestella.",
+          "summary": "On the Day 2 hub, follow the sweet burning stench toward City Hall and take Capella's bargain through the crypt. Seal the pact, then on the final balcony accept the shadow crown instead of walking away.",
           "endingIds": [
             "sd_witchs_bargain"
           ]
@@ -4991,7 +4993,8 @@
           },
           "loopOverride": null
         }
-      ]
+      ],
+      "loopBase": 1
     },
     "dark-strategist": {
       "id": "dark-strategist",
@@ -5030,7 +5033,7 @@
           "id": "sword-saints-hunt",
           "title": "The Sword Saint's Hunt",
           "tone": "tragic",
-          "summary": "Outrun Reinhard van Astrea across Priestella's rain-slick roofs once he stops trusting your foresight.",
+          "summary": "When Reinhard stops trusting your foresight, abandon the tower and flee across the rooftops. Stay on that hunt to the last card, then yield to him for The Sword Saint's Verdict instead of vanishing.",
           "endingIds": [
             "ds_sword_saints_verdict",
             "ds_crown_of_shadows"
@@ -8805,7 +8808,8 @@
           },
           "loopOverride": null
         }
-      ]
+      ],
+      "loopBase": 42
     },
     "archbishop-pride": {
       "id": "archbishop-pride",
@@ -8854,7 +8858,7 @@
           "id": "garden-of-blood",
           "title": "Garden of Dragon's Blood",
           "tone": "evil",
-          "summary": "Drink Capella's chalice completely—merging Pride and Lust to remake Priestella's survivors into a grotesque, devoted kingdom.",
+          "summary": "Drain Capella's chalice completely and keep the Garden of Dragon's Blood blooming. On the final card, ascend beside Capella instead of burning the kingdom down into the Ash Throne.",
           "endingIds": [
             "ap_garden_of_blood",
             "ap_ash_throne"
@@ -12621,7 +12625,8 @@
             "threat": "Throne of Lust"
           }
         }
-      ]
+      ],
+      "loopBase": 108
     },
     "zeroeth-loop": {
       "id": "zeroeth-loop",
@@ -12702,7 +12707,7 @@
           "art": "satella",
           "speaker": "Satella",
           "location": "The Shadow Garden",
-          "prompt": "You do not wake to Priestella's bronze bells. Black water laps silently against your ankles beneath a starless vault, and three ruined timelines drift like shattered glass in the air—the Hero's dawn, the Strategist's ledger, the Archbishop's ash. Before you stands a veiled silhouette with silver hair, her shadows reaching softly for your face. 'I love you...' she whispers.",
+          "prompt": "You wake in black water under a starless vault. Three ruined timelines drift like glass—the Hero's dawn, the Strategist's ledger, the Archbishop's ash. A veiled silver-haired silhouette reaches for your face. 'I love you...' she whispers.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -12747,7 +12752,7 @@
           "art": "subaru",
           "speaker": "Subaru",
           "location": "Drowned Plaza",
-          "prompt": "The Shadow Garden cracks open and drops you gasping onto wet limestone. Priestella is wrong—the clock tower stands both whole and scorched, the canals run ink-black, and three different days of screams echo down the same avenue. Your chest aches with the weight of every role you have ever worn.",
+          "prompt": "The Shadow Garden drops you onto wet limestone. Priestella is wrong—the tower stands whole and scorched, the canals run ink-black, and three days of screams share one avenue. Every role you have worn weighs on your chest.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -12792,7 +12797,7 @@
           "art": "flooded_square",
           "speaker": "Subaru",
           "location": "Flooded Priestella Square",
-          "prompt": "The central square lies ankle-deep in mirror-black canal water. In the ripples, you don't see your own face—you see Emilia in white frost, Regulus's shattered nave, and Capella's crimson mist bleeding into one impossible afternoon. Civilians cling to the stone fountain while the water creeps higher.",
+          "prompt": "The square lies ankle-deep in mirror-black water. In the ripples you see Emilia in frost, Regulus's shattered nave, and Capella's crimson mist in one impossible afternoon. Civilians cling to the fountain as the water climbs.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -12837,7 +12842,7 @@
           "art": "beatrice_alt",
           "speaker": "Beatrice",
           "location": "Fractured Watergate",
-          "prompt": "A dome of violet Shamak flares across the arch, hurling back a wave of black miasma. Beatrice lands beside you with her ribbons torn and her drills sparking with overdrawn mana. 'Subaru! The miasma on you is choking the whole city, I suppose! What did you break this time, kashira?!'",
+          "prompt": "A violet Shamak dome hurls back a wave of black miasma. Beatrice lands beside you, ribbons torn, drills sparking with overdrawn mana. 'Subaru! The miasma on you is choking the city, I suppose! What did you break this time?!'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -12882,7 +12887,7 @@
           "art": "crusch",
           "speaker": "Crusch",
           "location": "Sunken Shelter Steps",
-          "prompt": "At the shelter steps, Crusch Karsten stands upright despite the dark dragon-blood veins crawling past her collar. Her green eyes lock onto yours with fierce clarity. 'Natsuki Subaru—the sky itself is fracturing, yet you are the only man here who is not surprised. Give me the truth.'",
+          "prompt": "On the shelter steps, Crusch stands upright despite dark dragon-blood veins at her collar. Her green eyes lock on yours. 'Natsuki Subaru—the sky is fracturing, yet you alone are not surprised. Give me the truth.'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -12927,7 +12932,7 @@
           "art": "anastasia",
           "speaker": "Anastasia",
           "location": "Guild Archway",
-          "prompt": "Anastasia Hoshin steps out from beneath the flooded guild awning, her fox-fur scarf soaked and a rain-spotted ledger tucked under her arm. 'Three different watchmen just reported three different attacks at the exact same minute, Natsuki-kun. Either the world's gone mad, or you know the price of this mess.'",
+          "prompt": "Anastasia steps from the flooded guild awning, scarf soaked, a rain-spotted ledger under her arm. 'Three watchmen reported three attacks at the same minute, Natsuki-kun. Either the world has gone mad, or you know the price.'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -12972,7 +12977,7 @@
           "art": "felt",
           "speaker": "Felt",
           "location": "Broken Bridge",
-          "prompt": "Felt vaults off a listing canal skiff, catching herself on a lamppost with a fierce grin that barely hides her nerves. 'Big Bro! Reinhard got pulled toward three wards at once because the city's looping on itself! Tell me where to hit before the whole square sinks!'",
+          "prompt": "Felt vaults off a listing canal skiff and catches a lamppost, her grin barely hiding her nerves. 'Big Bro! Reinhard was pulled toward three wards because the city is looping! Tell me where to hit before the square sinks!'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -13017,7 +13022,7 @@
           "art": "satella",
           "speaker": "Satella",
           "location": "Edge of the Black Water",
-          "prompt": "Time hiccups. The rain hangs frozen in mid-air, and Satella's shadow rises directly out of the flooded square. Her outstretched fingers tremble between mercy and obsession. 'You have bled as a hero, schemed as a tyrant, and burned as Pride,' the silence whispers. 'Choose what this Zeroeth Loop is for.'",
+          "prompt": "Time hiccups. Rain hangs frozen, and Satella's shadow rises from the flooded square, fingers trembling between mercy and obsession. 'You have bled as a hero, schemed as a tyrant, and burned as Pride. Choose what this loop is for.'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -13129,7 +13134,7 @@
           "art": "beatrice_alt",
           "speaker": "Beatrice",
           "location": "Flooded Square",
-          "prompt": "Shadowy hands erupt from the flooded cobblestones, clawing not at the civilians, but at anyone who steps too close to you. Beatrice plants her boots in the water and weaves a double-layered Shamak dome. 'Betty won't let some jealous ghost swallow her contractor, in fact!'",
+          "prompt": "Shadowy hands erupt from the flooded cobbles, clawing at anyone who steps too close to you. Beatrice plants her boots in the water and weaves a double Shamak dome. 'Betty won't let some jealous ghost swallow her contractor!'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -13174,7 +13179,7 @@
           "art": "regulus_alt",
           "speaker": "Regulus",
           "location": "Shattered Cathedral",
-          "prompt": "A fractured echo of Regulus Corneas tears through the collapsing nave, his white coat spotless even in the black rain. 'Ano sa! Who gave this miserable shadow permission to interrupt MY wedding and infringe upon MY rights?!' His invisible wind shears a stone pillar in half.",
+          "prompt": "A fractured echo of Regulus tears through the collapsing nave, white coat spotless in the black rain. 'Ano sa! Who gave this shadow permission to interrupt MY wedding and infringe upon MY rights?!' His wind shears a pillar.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -13241,7 +13246,7 @@
           "art": "capella_alt",
           "speaker": "Capella",
           "location": "Crimson Weir",
-          "prompt": "Unhinged dragon-aura flaring behind her, Capella laughs from the flooded weir as black water hisses against her crimson blood. 'Oh, how romantic! The Witch herself came out to play! Drink a drop of my blood, meatbag, and we'll rot her pretty shadows together!'",
+          "prompt": "Dragon-aura flaring, Capella laughs from the flooded weir as black water hisses against her crimson blood. 'How romantic! The Witch came out to play! Drink a drop of my blood, meatbag, and we'll rot her shadows together!'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -13421,7 +13426,7 @@
           "art": "satella",
           "speaker": "Satella",
           "location": "Heart of the Shadow Garden",
-          "prompt": "Inside the Shadow Garden, the black tide rises like cathedral walls. Satella stands barefoot on the still water, tears shining behind her veil as a thousand unseen hands coil around your ribs. 'Without my gift, you will die,' she pleads softly. 'Stay where I can keep you whole.'",
+          "prompt": "Inside the Shadow Garden the black tide rises like cathedral walls. Satella stands barefoot on the still water, tears behind her veil, unseen hands coiling around your ribs. 'Without my gift, you will die. Stay where I can keep you.'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -13525,7 +13530,7 @@
           "art": "emilia_alt",
           "speaker": "Satella",
           "location": "Threshold of Dawn",
-          "prompt": "The chain snaps with a sound like a glass bell. Sunlight floods the void, and through the clearing mist you see Emilia and Beatrice reaching across the flooded square. Satella's silhouette fades into silver dust, whispering one final plea: 'Then live... and love yourself.'",
+          "prompt": "The chain snaps like a glass bell. Sunlight floods the void, and Emilia and Beatrice reach across the flooded square. Satella's silhouette fades into silver dust, whispering one final plea: 'Then live... and love yourself.'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -14048,7 +14053,7 @@
           "art": "anastasia",
           "speaker": "Anastasia",
           "location": "Flooded Council Room",
-          "prompt": "You spread three overlapping maps across the wet table—Hero, Strategist, and Archbishop—and mark every Cult ambush down to the minute. Anastasia's eyes widen as the first distant bell rings on the exact heartbeat you predicted. 'Alright, Natsuki-kun. You've got my whole guild.'",
+          "prompt": "You spread three maps—Hero, Strategist, Archbishop—and mark every Cult ambush to the minute. Anastasia's eyes widen as the first bell rings on the heartbeat you predicted. 'Alright, Natsuki-kun. You've got my whole guild.'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -14093,7 +14098,7 @@
           "art": "crusch",
           "speaker": "Crusch",
           "location": "Western Watergate",
-          "prompt": "Remembering Capella's ambush from dead loops, you pull Crusch's vanguard ten paces back seconds before a crimson bolt craters the cobblestones. Crusch steadies her blade despite her cursed veins. 'Whatever hell taught you that timing, Subaru—I am glad you stand with us.'",
+          "prompt": "Remembering Capella's ambush from dead loops, you pull Crusch's vanguard back seconds before a crimson bolt craters the stones. Crusch steadies her blade. 'Whatever hell taught you that timing, Subaru—I am glad you stand with us.'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -14183,7 +14188,7 @@
           "art": "flooded_square",
           "speaker": "Subaru",
           "location": "Flooded Priestella Square",
-          "prompt": "Standing knee-deep in clearing water at the center of Priestella Square, you hear every camp moving in rhythm—Emilia's frost, Felt's locks, Crusch's shields, Anastasia's lanterns. For the first time, the hundred loops in your head feel like a weapon instead of a cage.",
+          "prompt": "Knee-deep in clearing water at Priestella Square, you hear every camp move in rhythm—Emilia's frost, Felt's locks, Crusch's shields, Anastasia's lanterns. For the first time, the hundred loops in your head feel like a weapon.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -14228,7 +14233,7 @@
           "art": "regulus_alt",
           "speaker": "Regulus",
           "location": "Ruined Nave",
-          "prompt": "Regulus storms out of the cathedral dust, his face contorted mid-rant—only to freeze in disbelief as Emilia's silver frost-ring seals his wives' heartbeats on the exact second you counted down. His immaculate coat tears as Reinhard's shockwave sends him skidding across the nave.",
+          "prompt": "Regulus storms from the cathedral dust mid-rant, then freezes as Emilia's frost-ring seals his wives' heartbeats on the second you counted. His coat tears as Reinhard's shockwave sends him skidding across the nave.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -14273,7 +14278,7 @@
           "art": "capella_alt",
           "speaker": "Capella",
           "location": "Burning Weir",
-          "prompt": "Capella's dragon-aura flares crimson over the weir as she tries to flood the canals with Dragon's Blood—but you already know the vanity behind her smile. You taunt her straight into Beatrice's waiting Shamak prism, sealing the crimson mist into harmless steam.",
+          "prompt": "Capella's dragon-aura flares over the weir as she tries to flood the canals with Dragon's Blood—but you already know the vanity behind her smile. You taunt her into Beatrice's waiting Shamak prism, sealing the mist to steam.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -14318,7 +14323,7 @@
           "art": "beatrice_alt",
           "speaker": "Beatrice",
           "location": "Sunken Plaza",
-          "prompt": "As the last Cult flare dies, your knees buckle. Holding three timelines together in one mortal skull sends blood trickling from your nose. Beatrice catches your coat with trembling hands. 'Stop carrying the whole world by yourself, Subaru, I suppose!'",
+          "prompt": "As the last Cult flare dies, your knees buckle. Holding three timelines in one mortal skull sends blood from your nose. Beatrice catches your coat with trembling hands. 'Stop carrying the whole world by yourself, I suppose!'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -14363,7 +14368,7 @@
           "art": "satella",
           "speaker": "Satella",
           "location": "Edge of Morning",
-          "prompt": "Before the sun can clear the eastern wall, the black water around your boots stills one last time. Satella's silhouette rises in the pale mist—not in rage, but in quiet grief. 'You saved them all,' the silence whispers. 'And not one of them will ever know what you paid.'",
+          "prompt": "Before the sun clears the eastern wall, the black water at your boots stills. Satella's silhouette rises in the pale mist—not in rage, but in quiet grief. 'You saved them all. And not one of them will ever know what you paid.'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
@@ -14511,7 +14516,8 @@
             "threat": "Mortal Dawn"
           }
         }
-      ]
+      ],
+      "loopBase": 0
     }
   }
 }

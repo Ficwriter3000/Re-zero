@@ -10,6 +10,7 @@
     "verify": "tsx scripts/verify.ts"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vite": "^6.0.3"

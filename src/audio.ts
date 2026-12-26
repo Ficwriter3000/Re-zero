@@ -1,8 +1,11 @@
 import { audioUrl } from "./reigns/assets";
 
+export type VoiceMood = "calm" | "tense" | "boss" | "grim";
+
 interface Manifest {
   voices: Record<string, string[]>;
   lines: Record<string, { jp: string; en: string }>;
+  moods?: Record<string, VoiceMood>;
   sfx: {
     death_rbd: string;
     swipe_left: string;
@@ -243,14 +246,31 @@ export function lineFor(file: string): { jp: string; en: string } | null {
   return manifest?.lines[file] ?? null;
 }
 
-export function playArt(art: string, onClip?: (file: string) => void): void {
+const MOOD_FALLBACK: Record<VoiceMood, VoiceMood[]> = {
+  calm: ["calm", "tense", "grim", "boss"],
+  tense: ["tense", "grim", "calm", "boss"],
+  grim: ["grim", "tense", "boss", "calm"],
+  boss: ["boss", "grim", "tense", "calm"],
+};
+
+export function playArt(art: string, onClip?: (file: string) => void, mood?: VoiceMood): void {
   if (muted) return;
   whenReady(() => {
     if (!manifest) return;
     const clips = manifest.voices[art] ?? [];
     if (!clips.length) return;
     const previous = lastClip[art];
-    const pool = clips.length > 1 ? clips.filter((clip) => clip !== previous) : clips;
+    const open = clips.length > 1 ? clips.filter((clip) => clip !== previous) : clips;
+    let pool = open;
+    if (mood && manifest.moods) {
+      for (const want of MOOD_FALLBACK[mood]) {
+        const matched = open.filter((clip) => manifest?.moods?.[clip] === want);
+        if (matched.length) {
+          pool = matched;
+          break;
+        }
+      }
+    }
     const pick = pool[Math.floor(Math.random() * pool.length)] ?? clips[0]!;
     lastClip[art] = pick;
     play("voice", pick, 1);
