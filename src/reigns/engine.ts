@@ -163,8 +163,13 @@ export interface Meta {
   seenFlags: string[];
   zeroethUnlocked: boolean;
   rain: boolean;
+  voices: boolean;
+  sfx: boolean;
+  schemaVersion: number;
   saves: Record<string, Run | null>;
 }
+
+export const SAVE_SCHEMA = 10;
 
 export function emptyMeta(): Meta {
   return {
@@ -182,6 +187,9 @@ export function emptyMeta(): Meta {
     seenFlags: [],
     zeroethUnlocked: false,
     rain: false,
+    voices: true,
+    sfx: true,
+    schemaVersion: SAVE_SCHEMA,
     saves: {},
   };
 }
@@ -204,10 +212,52 @@ export function currentCard(run: Run): Card {
   return card;
 }
 
+export function migrateRun(run: Run | null | undefined, modeId: string): Run | null {
+  if (!run || run.modeId !== modeId) return null;
+  if (!cardById(run, run.cardId)) return null;
+  return {
+    ...run,
+    flags: run.flags ?? [],
+    seen: run.seen ?? [],
+    queues: run.queues ?? [],
+    trail: run.trail ?? [],
+    providenceReveal: Boolean(run.providenceReveal),
+    storyVersion: STORY_VERSION,
+  };
+}
+
+export function migrateMeta(parsed: Partial<Meta> | null | undefined): Meta {
+  const base = emptyMeta();
+  if (!parsed) return base;
+  const saves: Meta["saves"] = {};
+  for (const id of MODE_IDS) saves[id] = migrateRun(parsed.saves?.[id] ?? null, id);
+  return {
+    ...base,
+    ...parsed,
+    loops: parsed.loops ?? {},
+    deaths: parsed.deaths ?? [],
+    endings: parsed.endings ?? [],
+    achievements: parsed.achievements ?? [],
+    memories: parsed.memories ?? {},
+    routes: parsed.routes ?? {},
+    cc: parsed.cc ?? true,
+    seenChoices: parsed.seenChoices ?? [],
+    seenFlags: parsed.seenFlags ?? [],
+    zeroethUnlocked: parsed.zeroethUnlocked ?? false,
+    rain: parsed.rain ?? false,
+    voices: parsed.voices ?? true,
+    sfx: parsed.sfx ?? true,
+    schemaVersion: SAVE_SCHEMA,
+    saves,
+  };
+}
+
 export function savedRunIsCurrent(run: Run | null | undefined, modeId: string): run is Run {
-  if (!run || run.modeId !== modeId) return false;
-  if (run.storyVersion !== STORY_VERSION) return false;
-  return Boolean(cardById(run, run.cardId));
+  return migrateRun(run, modeId) !== null;
+}
+
+export function clampMeter(value: number): number {
+  return clamp(value);
 }
 
 function memoriesOf(meta: Meta, modeId: string): string[] {
@@ -255,12 +305,21 @@ function show(run: Run, card: Card, fromQueue: boolean, resumeId: string | null)
 function findFrom(run: Run, id: string): Card | null {
   const cards = cardsOf(run);
   const start = cards.findIndex((card) => card.id === id);
-  if (start < 0) return null;
+  if (start < 0) {
+    console.error(`Unknown card ${id} in ${run.modeId}`);
+    return null;
+  }
   for (let i = start; i < cards.length; i++) {
     const card = cards[i];
     if (card && eligible(card, run)) return card;
   }
-  return cards[cards.length - 1] ?? null;
+  const fallback = cards.find((card) => eligible(card, run)) ?? null;
+  if (fallback) {
+    console.warn(`No eligible card from ${id}; routing to ${fallback.id}`);
+    return fallback;
+  }
+  console.error(`No eligible card remains after ${id} in ${run.modeId}`);
+  return null;
 }
 
 function naturalNext(run: Run, card: Card, choice: Choice): string {
@@ -420,7 +479,12 @@ export function swipe(run: Run, meta: Meta, side: "left" | "right"): Run["phase"
     }
   }
   const next = findFrom(run, nextId);
-  if (!next) throw new Error(`Unknown card ${nextId}`);
+  if (!next) {
+    run.phase = "ending";
+    run.endingId = "";
+    run.toast = "The path closes. No eligible card remains.";
+    return run.phase;
+  }
   show(run, next, false, null);
   return run.phase;
 }

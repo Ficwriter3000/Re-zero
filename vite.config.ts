@@ -21,10 +21,23 @@ function serviceWorkerVersion(): Plugin {
         }
         const raw = readFileSync("public/sw.js", "utf8");
         res.setHeader("Content-Type", "text/javascript");
+        res.setHeader("Cache-Control", "no-store");
         res.end(injectServiceWorker(raw));
       });
     },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = req.url?.split("?")[0];
+        if (path !== "/version.json" && path !== "/sw.js") {
+          next();
+          return;
+        }
+        res.setHeader("Cache-Control", "no-store");
+        next();
+      });
+    },
     closeBundle() {
+      writeFileSync("dist/version.json", readFileSync("version.json", "utf8"));
       const built = "dist/sw.js";
       if (!existsSync(built)) return;
       writeFileSync(built, injectServiceWorker(readFileSync(built, "utf8")));

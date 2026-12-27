@@ -1,6 +1,6 @@
 import "./style.css";
-import { ensureAudio, lineFor, playArchbishop, playArt, playDeath, playEnding, playFlip, playHeartbeat, playSwipe, setRain, toggleMute, type VoiceMood } from "./audio";
-import { checkAchievements, killByMeter, MAIN_MODES, MODE_IDS, STORY_VERSION, endingOf, deathOf, endingsOf, savedRunIsCurrent, useProvidence, useShamak } from "./reigns/engine";
+import { ensureAudio, lineFor, playArchbishop, playArt, playDeath, playEnding, playFlip, playHeartbeat, playLoop, playSwipe, setChannels, setRain, toggleMute, type VoiceMood } from "./audio";
+import { checkAchievements, killByMeter, MAIN_MODES, MODE_IDS, STORY_VERSION, endingOf, deathOf, endingsOf, migrateMeta, migrateRun, useProvidence, useShamak } from "./reigns/engine";
 import { preloadCards } from "./reigns/preload";
 import { currentCard, emptyMeta, rebirth, startRun, swipe, type Meta, type Run } from "./reigns/engine";
 import { achievementsView, creditsView, deathsView, dossierView, endingsView, gameView, helpView, menuView, routesView, warnView } from "./reigns/view";
@@ -10,35 +10,14 @@ import { CACHE_VERSION } from "./version";
 const SAVE_KEY = "shared-sorrow-story-v5";
 
 function loadRun(modeId: string, saved: Run | null | undefined): Run | null {
-  if (!savedRunIsCurrent(saved, modeId)) return null;
-  saved.providenceReveal = Boolean(saved.providenceReveal);
-  saved.storyVersion = STORY_VERSION;
-  return saved;
+  return migrateRun(saved, modeId);
 }
 
 function loadMeta(): Meta {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return emptyMeta();
-    const parsed = JSON.parse(raw) as Partial<Meta>;
-    const saves: Meta["saves"] = {};
-    for (const id of MODE_IDS) saves[id] = loadRun(id, parsed.saves?.[id] ?? null);
-    return {
-      ...emptyMeta(),
-      ...parsed,
-      loops: parsed.loops ?? {},
-      deaths: parsed.deaths ?? [],
-      endings: parsed.endings ?? [],
-      achievements: parsed.achievements ?? [],
-      memories: parsed.memories ?? {},
-      routes: parsed.routes ?? {},
-      cc: parsed.cc ?? true,
-      seenChoices: parsed.seenChoices ?? [],
-      seenFlags: parsed.seenFlags ?? [],
-      zeroethUnlocked: parsed.zeroethUnlocked ?? false,
-      rain: parsed.rain ?? false,
-      saves,
-    };
+    return migrateMeta(JSON.parse(raw) as Partial<Meta>);
   } catch {
     return emptyMeta();
   }
@@ -85,8 +64,17 @@ function draw(): void {
   else if (screen === "game" && run) app.replaceChildren(gameView(run, meta, moreOpen));
   else {
     app.replaceChildren(menuView(meta, offlineReady, confirmNew));
+    if (saveNote) app.querySelector(".menu")?.append(elNote(saveNote));
     startEmbers();
   }
+  focusDialog();
+}
+
+function elNote(text: string): HTMLElement {
+  const note = document.createElement("p");
+  note.className = "save-note";
+  note.textContent = text;
+  return note;
 }
 
 function startEmbers(): void {
@@ -145,6 +133,7 @@ function begin(id: string, fresh: boolean): void {
   screen = "game";
   persist();
   draw();
+  setChannels(meta.voices, meta.sfx);
   if (run?.phase === "play") {
     rememberRoute();
     ensureAudio(meta.volume);
@@ -177,7 +166,7 @@ function speak(art: string): void {
     if (art !== lastArchbishop) playArchbishop();
     lastArchbishop = art;
   } else lastArchbishop = "";
-  playArt(art, (file) => showSubs(file), voiceMood());
+  playArt(art, (file, seconds) => showSubs(file, seconds), voiceMood());
 }
 
 function danger(before: Run, after: Run): boolean {
@@ -189,15 +178,21 @@ function danger(before: Run, after: Run): boolean {
   });
 }
 
-function showSubs(file: string): void {
+function dismissSubs(): void {
   window.clearTimeout(subTimer);
   document.querySelector(".subs")?.replaceChildren();
+}
+
+function showSubs(file: string, seconds = 2.8): void {
+  dismissSubs();
   if (!meta.cc) return;
   const line = lineFor(file);
   const slot = document.querySelector(".subs");
   if (!line || !slot) return;
-  const pill = document.createElement("div");
+  const pill = document.createElement("button");
+  pill.type = "button";
   pill.className = "sub-pill";
+  pill.setAttribute("aria-label", "Dismiss subtitle");
   const jp = document.createElement("span");
   jp.className = "jp";
   jp.textContent = line.jp;
@@ -205,9 +200,14 @@ function showSubs(file: string): void {
   en.className = "en";
   en.textContent = line.en;
   pill.append(jp, en);
+  pill.addEventListener("click", (event) => {
+    event.stopPropagation();
+    dismissSubs();
+  });
   slot.setAttribute("aria-live", "polite");
   slot.append(pill);
-  subTimer = window.setTimeout(() => pill.classList.add("fade"), 3200);
+  const hold = Math.max(1600, Math.round(seconds * 1000));
+  subTimer = window.setTimeout(() => pill.classList.add("fade"), hold);
 }
 
 function afterSwipe(dir: "left" | "right"): void {
@@ -215,6 +215,7 @@ function afterSwipe(dir: "left" | "right"): void {
   ensureAudio(meta.volume);
   if (run.phase === "death") {
     buzz([30, 40, 60]);
+    playLoop();
     const next = rebirth(run);
     meta.loops[next.modeId] = next.loop;
     run = next;
@@ -243,7 +244,10 @@ function afterSwipe(dir: "left" | "right"): void {
   meta.loops[run.modeId] = run.loop;
   playSwipe(dir);
   if (danger(before, run)) playHeartbeat();
-  if (phase === "death") playDeath();
+  if (phase === "death") {
+    playDeath();
+    buzz([12, 40, 12]);
+  }
   else if (phase === "ending") playEnding();
   else rememberRoute();
   persist();
@@ -352,6 +356,86 @@ function afterAbilityDeath(): void {
   showRewind(() => draw());
 }
 
+let saveNote = "";
+let restoreFocus: HTMLElement | null = null;
+
+function exportSave(): void {
+  const payload = JSON.stringify({ schemaVersion: 10, meta }, null, 2);
+  const blob = new Blob([payload], { type: "application/json" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "shared-sorrow-save.json";
+  link.click();
+  URL.revokeObjectURL(link.href);
+  saveNote = "Save exported.";
+  if (screen === "menu") draw();
+}
+
+function importSave(): void {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = "application/json,.json";
+  input.addEventListener("change", () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    void file.text().then((text) => {
+      try {
+        const parsed = JSON.parse(text) as { meta?: Partial<Meta> } & Partial<Meta>;
+        const source = parsed.meta ?? parsed;
+        if (!source || typeof source !== "object" || !("endings" in source || "saves" in source || "deaths" in source)) {
+          throw new Error("bad save");
+        }
+        meta = migrateMeta(source);
+        setChannels(meta.voices, meta.sfx);
+        setRain(meta.rain);
+        saveNote = "Save imported.";
+        screen = "menu";
+        persist();
+        draw();
+      } catch {
+        saveNote = "Import failed. That file is not a Shared Sorrow save.";
+        screen = "menu";
+        draw();
+      }
+    });
+  });
+  input.click();
+}
+
+function dialogRoot(): HTMLElement | null {
+  const node = document.querySelector<HTMLElement>('[aria-modal="true"]');
+  return node;
+}
+
+function focusDialog(): void {
+  const dialog = dialogRoot();
+  if (!dialog) {
+    restoreFocus?.focus();
+    restoreFocus = null;
+    return;
+  }
+  if (!restoreFocus && document.activeElement instanceof HTMLElement) restoreFocus = document.activeElement;
+  const first = dialog.querySelector<HTMLElement>("button, [href], input, [tabindex]:not([tabindex='-1'])");
+  (first ?? dialog).focus();
+}
+
+function trapTab(event: KeyboardEvent): void {
+  if (event.key !== "Tab") return;
+  const dialog = dialogRoot();
+  if (!dialog) return;
+  const items = [...dialog.querySelectorAll<HTMLElement>("button, [href], input, [tabindex]:not([tabindex='-1'])")].filter((node) => !node.hasAttribute("disabled"));
+  if (!items.length) return;
+  const first = items[0]!;
+  const last = items[items.length - 1]!;
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 function onClick(event: Event): void {
   const hit = event.target as HTMLElement;
   if (moreOpen && !hit.closest(".more-wrap")) {
@@ -360,6 +444,11 @@ function onClick(event: Event): void {
       draw();
       return;
     }
+  }
+  if (hit.dataset.backdrop === "sheet") {
+    moreOpen = false;
+    draw();
+    return;
   }
   if (hit.dataset.backdrop) {
     screen = "menu";
@@ -443,6 +532,22 @@ function onClick(event: Event): void {
     draw();
     return;
   }
+  if (act === "voices" || act === "sfx") {
+    if (act === "voices") meta.voices = !meta.voices;
+    else meta.sfx = !meta.sfx;
+    setChannels(meta.voices, meta.sfx);
+    persist();
+    draw();
+    return;
+  }
+  if (act === "export-save") {
+    exportSave();
+    return;
+  }
+  if (act === "import-save") {
+    importSave();
+    return;
+  }
   if (act === "save-card" && run) {
     void saveCard(run);
     return;
@@ -513,6 +618,7 @@ let armed = false;
 let flying = false;
 
 function buzz(pattern: number | number[]): void {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try { navigator.vibrate?.(pattern); } catch { /* no haptics */ }
 }
 
@@ -534,7 +640,7 @@ function paintTilt(dx: number): void {
       banner.style.opacity = side === dir ? String(fade) : "0";
     });
     const crossed = Math.abs(dragX) > 80;
-    if (crossed && !armed) buzz(10);
+    if (crossed && !armed) buzz(12);
     armed = crossed;
     document.querySelectorAll(".dots").forEach((node) => {
       const dot = node as HTMLElement;
@@ -557,7 +663,7 @@ function springBack(): void {
 function commit(dir: "left" | "right"): void {
   if (flying) return;
   flying = true;
-  buzz(20);
+  buzz(12);
   const card = document.querySelector("[data-swipe-card]");
   if (card instanceof HTMLElement) card.classList.add(dir === "left" ? "fly-left" : "fly-right");
   window.setTimeout(() => {
@@ -574,6 +680,7 @@ for (const eventName of ["pointerdown", "pointerup", "touchend", "click"] as con
 }
 
 app.addEventListener("pointerdown", (event) => {
+  if ((event.target as HTMLElement).closest(".sub-pill")) return;
   const card = (event.target as HTMLElement).closest("[data-swipe-card]");
   if (!(card instanceof HTMLElement) || screen !== "game" || run?.phase !== "play") return;
   pointer = event.pointerId;
@@ -614,6 +721,8 @@ function toggleFullscreen(): void {
 function syncViewport(): void {
   const height = window.visualViewport?.height ?? window.innerHeight;
   document.documentElement.style.setProperty("--vvh", `${Math.round(height)}px`);
+  const fullscreen = Boolean(document.fullscreenElement) || window.matchMedia("(display-mode: fullscreen)").matches;
+  document.documentElement.dataset.display = fullscreen ? "fullscreen" : "browser";
 }
 window.visualViewport?.addEventListener("resize", syncViewport);
 window.addEventListener("resize", syncViewport);
@@ -624,6 +733,7 @@ document.addEventListener("fullscreenchange", () => {
 syncViewport();
 
 window.addEventListener("keydown", (event) => {
+  trapTab(event);
   ensureAudio(meta.volume);
   if ((event.key === "f" || event.key === "F") && !event.metaKey && !event.ctrlKey && !event.altKey) {
     event.preventDefault();
@@ -651,11 +761,39 @@ window.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight" || event.key === "d" || event.key === "D") commit("right");
 });
 
+setChannels(meta.voices !== false, meta.sfx !== false);
 preloadCards();
+function showUpdateToast(): void {
+  if (document.querySelector(".update-toast")) return;
+  const toast = document.createElement("button");
+  toast.type = "button";
+  toast.className = "toast update-toast";
+  toast.textContent = "Update ready — tap to reload";
+  toast.addEventListener("click", () => window.location.reload());
+  document.body.append(toast);
+}
+
+async function checkRemoteVersion(): Promise<void> {
+  try {
+    const response = await fetch(`./version.json?ts=${Date.now()}`, { cache: "no-store" });
+    if (!response.ok) return;
+    const remote = await response.json() as { cacheVersion?: string };
+    if (remote.cacheVersion && remote.cacheVersion !== CACHE_VERSION) showUpdateToast();
+  } catch {
+    /* offline or blocked */
+  }
+}
+
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloading = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!hadController) return;
+    if (!hadController || reloading) return;
+    try {
+      if (sessionStorage.getItem("shared-sorrow-sw-reload") === CACHE_VERSION) return;
+      sessionStorage.setItem("shared-sorrow-sw-reload", CACHE_VERSION);
+    } catch { /* private mode */ }
+    reloading = true;
     window.location.reload();
   });
   const mediaUrls = async () => {
@@ -680,7 +818,14 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     offlineReady = ready;
     if (screen === "menu") draw();
   });
-  void navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready).then(async () => {
+  void navigator.serviceWorker.register(`./sw.js?v=${CACHE_VERSION}`, { updateViaCache: "none" }).then((registration) => {
+    const refresh = () => { void registration.update(); void checkRemoteVersion(); };
+    refresh();
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") refresh();
+    });
+    return navigator.serviceWorker.ready;
+  }).then(async () => {
     navigator.serviceWorker.controller?.postMessage({ type: "CHECK_OFFLINE" });
     if (await markOfflineReady()) return;
     for (let attempt = 0; attempt < 12; attempt += 1) {
