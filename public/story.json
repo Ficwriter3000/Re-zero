@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "title": "Shared Sorrow",
   "meters": [
     {
@@ -1013,6 +1013,142 @@
           "unlockFlag": "zl_break_the_garden"
         }
       ]
+    },
+    {
+      "id": "number_184",
+      "name": "Number 184",
+      "title": "Priestella",
+      "art": "number_184",
+      "bio": "One of Regulus Corneas's wives, kept silent in the bridal gallery because his heart beats inside one of them.",
+      "secrets": []
+    },
+    {
+      "id": "kiritaka",
+      "name": "Kiritaka",
+      "title": "Priestella",
+      "art": "kiritaka",
+      "bio": "Priestella's chief alderman, pressed between martial law and the Witch Cult's smuggling ledger.",
+      "secrets": []
+    },
+    {
+      "id": "weeping_baker",
+      "name": "Weeping Baker",
+      "title": "Priestella",
+      "art": "weeping_baker",
+      "bio": "A flour-dusted baker caught in Sirius's shared joy, raising a cleaver while the crowd sings with him.",
+      "secrets": []
+    },
+    {
+      "id": "changed_watchman",
+      "name": "Changed Watchman",
+      "title": "Priestella",
+      "art": "changed_watchman",
+      "bio": "A bruised watchman whose terror melts into adoration after drinking the Garden's canal mist.",
+      "secrets": []
+    },
+    {
+      "id": "watch_captain",
+      "name": "Watch Captain",
+      "title": "Priestella",
+      "art": "watch_captain",
+      "bio": "The watch captain on the clock-tower stairs, humming Sirius's lullaby with tears on his face.",
+      "secrets": []
+    },
+    {
+      "id": "watch_commander",
+      "name": "Watch Commander",
+      "title": "Priestella",
+      "art": "watch_commander",
+      "bio": "The watchtower commander asked to seal the inner bridges and surrender the fourth sluice.",
+      "secrets": []
+    },
+    {
+      "id": "garrison_commander",
+      "name": "Garrison Commander",
+      "title": "Priestella",
+      "art": "garrison_commander",
+      "bio": "The garrison commander weighing a curfew that would arrest anyone outside after the bell.",
+      "secrets": []
+    },
+    {
+      "id": "city_watch",
+      "name": "City Watch",
+      "title": "Priestella",
+      "art": "city_watch",
+      "bio": "Watchmen left in the square after Reinhard races away, staring at rubble he could not reach.",
+      "secrets": []
+    },
+    {
+      "id": "wounded_cultist",
+      "name": "Wounded Cultist",
+      "title": "Priestella",
+      "art": "wounded_cultist",
+      "bio": "A hooded Witch Cultist coughing black blood behind the salt barrels.",
+      "secrets": []
+    },
+    {
+      "id": "spared_cultist",
+      "name": "Spared Cultist",
+      "title": "Priestella",
+      "art": "spared_cultist",
+      "bio": "The Cultist Subaru spared, whispering from a storm grate that he carries Her scent.",
+      "secrets": []
+    },
+    {
+      "id": "cult_messenger",
+      "name": "Cult Messenger",
+      "title": "Priestella",
+      "art": "cult_messenger",
+      "bio": "The leader of kneeling Cultists who offers terms on the wet cobbles.",
+      "secrets": []
+    },
+    {
+      "id": "cult_vanguard",
+      "name": "Cult Vanguard",
+      "title": "Priestella",
+      "art": "cult_vanguard",
+      "bio": "Hooded Cultists waiting on the parapet with fire-stones raised.",
+      "secrets": []
+    },
+    {
+      "id": "tower_guard",
+      "name": "Tower Guard",
+      "title": "Priestella",
+      "art": "tower_guard",
+      "bio": "Cultists kneeling on the spiral stairs below Emilia's chamber.",
+      "secrets": []
+    },
+    {
+      "id": "shelter_crowd",
+      "name": "Shelter Crowd",
+      "title": "Priestella",
+      "art": "shelter_crowd",
+      "bio": "Refugees pounding on the shelter gate, with disguised Cultists hidden in the crowd.",
+      "secrets": []
+    },
+    {
+      "id": "refugee_crowd",
+      "name": "Refugee Crowd",
+      "title": "Priestella",
+      "art": "refugee_crowd",
+      "bio": "Citizens packed onto the refugee bridge while Reinhard closes in.",
+      "secrets": []
+    },
+    {
+      "id": "panicking_crowd",
+      "name": "Panicking Crowd",
+      "title": "Priestella",
+      "art": "panicking_crowd",
+      "bio": "Survivors screaming Reinhard's name as ash falls over the broken tower.",
+      "secrets": []
+    },
+    {
+      "id": "silent_crowd",
+      "name": "Silent Crowd",
+      "title": "Priestella",
+      "art": "silent_crowd",
+      "bio": "Bruised citizens watching the Sword Saint kneel, with not one voice cheering.",
+      "secrets": []
     }
   ],
   "modes": {
@@ -1129,7 +1265,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Swallow the bile and lock your face into a grin",
+            "label": "Swallow the bile and force a grin",
             "effects": {
               "trust": -4,
               "city": 0,
@@ -1176,7 +1312,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Laugh it off as canal damp and bad sleep",
+            "label": "Laugh it off as bad sleep",
             "effects": {
               "trust": -5,
               "city": 0,
@@ -1192,7 +1328,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Whisper that the Witch Cult is already in Priestella",
+            "label": "Warn that the Witch Cult is here",
             "effects": {
               "trust": 6,
               "city": 2,
@@ -1224,7 +1360,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Make her swear not to leave Reinhard's side today",
+            "label": "Make her stay beside Reinhard",
             "effects": {
               "trust": 4,
               "city": 2,
@@ -1261,7 +1397,7 @@
             "requiresMemory": "mem_witch_taboo",
             "side": "right",
             "choice": {
-              "label": "Bite your tongue bloody and drape your coat over her",
+              "label": "Bite your tongue and cover Emilia",
               "effects": {
                 "trust": 2,
                 "city": 1,
@@ -1293,7 +1429,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Send Otto to warn the watergate watchmen at once",
+            "label": "Send Otto to warn the watchmen",
             "effects": {
               "trust": 3,
               "city": 8,
@@ -1309,7 +1445,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell him to keep quiet and buy every healing vial",
+            "label": "Tell him to buy every healing vial",
             "effects": {
               "trust": -4,
               "city": -5,
@@ -1331,7 +1467,7 @@
           "day": 1,
           "routeId": "prologue",
           "isHub": false,
-          "art": "cultist",
+          "art": "wounded_cultist",
           "speaker": "Wounded Cultist",
           "location": "Sluice Shadow",
           "prompt": "Behind a stack of salt barrels, a hooded Witch Cultist coughs black blood onto the cobbles, clutching a leather-bound Black Gospel to his ribs. His terrified eyes lock onto the miasma swirling off your coat.",
@@ -1360,7 +1496,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Signal Garfiel to haul him to the city watch",
+            "label": "Have Garfiel haul him to the watch",
             "effects": {
               "trust": 5,
               "city": 6,
@@ -1394,7 +1530,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Ask him to anchor the City Hall evacuation shelters",
+            "label": "Ask him to anchor the shelters",
             "effects": {
               "trust": 4,
               "city": 9,
@@ -1458,7 +1594,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Run toward the sweet, burning stench at City Hall",
+            "label": "Follow the burning stench to City Hall",
             "effects": {
               "trust": -3,
               "city": -3,
@@ -1480,7 +1616,7 @@
           "day": 2,
           "routeId": "hub",
           "isHub": false,
-          "art": "cultist",
+          "art": "spared_cultist",
           "speaker": "Spared Cultist",
           "location": "Canal Drain",
           "prompt": "A trembling hand catches your ankle from a storm grate—the Cultist you spared. 'You carry Her scent... listen! Wrath anchored her resonance stone beneath the plaza awning. Shatter it and her choir breaks!'",
@@ -1489,7 +1625,7 @@
           ],
           "forbidsFlags": [],
           "left": {
-            "label": "Memorize the anchor point and slip him a coin",
+            "label": "Memorize the anchor and tip him",
             "effects": {
               "trust": -5,
               "city": 5,
@@ -1507,7 +1643,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Kick his hand away—you want nothing from the Cult",
+            "label": "Kick his hand away from the Cult",
             "effects": {
               "trust": 5,
               "city": -3,
@@ -1554,7 +1690,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Push the crystal back—she needs every drop for herself",
+            "label": "Push the crystal back to Beatrice",
             "effects": {
               "trust": -4,
               "city": 3,
@@ -1603,7 +1739,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Rip the cursed spine in half over your knee",
+            "label": "Rip the cursed Gospel in half",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -1622,7 +1758,7 @@
             "requiresMemory": "mem_gospel_price",
             "side": "right",
             "choice": {
-              "label": "Smother the pages in wet canal ash to mute it",
+              "label": "Smother the pages in canal ash",
               "effects": {
                 "trust": 2,
                 "city": 2,
@@ -1654,7 +1790,7 @@
           ],
           "forbidsFlags": [],
           "left": {
-            "label": "Roll up your sleeves and swear you're still on his side",
+            "label": "Swear you are still on his side",
             "effects": {
               "trust": 8,
               "city": 4,
@@ -1670,7 +1806,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Snap at him to focus on the enemy, not your scent",
+            "label": "Tell him to focus on the enemy",
             "effects": {
               "trust": -9,
               "city": -4,
@@ -1715,7 +1851,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Shout up at her to pull her gaze off the children",
+            "label": "Shout for her to look away from the children",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -1734,7 +1870,7 @@
             "requiresMemory": "mem_sirius_chains",
             "side": "right",
             "choice": {
-              "label": "Smash the awning anchor stone to snap her link",
+              "label": "Smash the awning stone to break her link",
               "effects": {
                 "trust": 2,
                 "city": 4,
@@ -1759,14 +1895,14 @@
           "day": 1,
           "routeId": "broken-bell",
           "isHub": false,
-          "art": "citizen",
+          "art": "weeping_baker",
           "speaker": "Weeping Baker",
           "location": "Central Plaza",
           "prompt": "A flour-dusted baker sobs with radiant joy as he raises a cleaver toward his own trembling daughter. 'If we hurt at the same time, nobody has to be lonely!' Dozens of citizens echo his words in eerie harmony.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tackle the baker and catch the cleaver on your arm",
+            "label": "Tackle the baker and take the cleaver",
             "effects": {
               "trust": 7,
               "city": 7,
@@ -1782,7 +1918,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Hurl a lantern oil-flask between them to break the trance",
+            "label": "Hurl lantern oil to break the trance",
             "effects": {
               "trust": -5,
               "city": -6,
@@ -1811,7 +1947,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Lure her toward the open bridge where allies can see",
+            "label": "Lure her onto the open bridge",
             "effects": {
               "trust": 4,
               "city": 5,
@@ -1827,7 +1963,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Stand still and listen to the rhythm beneath her hymn",
+            "label": "Stand still and listen beneath her hymn",
             "effects": {
               "trust": -5,
               "city": -4,
@@ -1858,7 +1994,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Stay and flank Sirius with Garfiel before she spreads",
+            "label": "Flank Sirius with Garfiel",
             "effects": {
               "trust": 7,
               "city": 6,
@@ -1874,7 +2010,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Leave Garfiel to stall her and bolt for the cathedral",
+            "label": "Leave Garfiel to stall her and run",
             "effects": {
               "trust": -9,
               "city": -3,
@@ -1903,7 +2039,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Bite through your lip until the copper pain clears your head",
+            "label": "Bite your lip until the pain clears",
             "effects": {
               "trust": 3,
               "city": 3,
@@ -1919,7 +2055,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Drink deeper of the resonance to map their positions",
+            "label": "Drink the resonance to map their positions",
             "effects": {
               "trust": -6,
               "city": -5,
@@ -1950,7 +2086,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Ascend the Clock Tower stairs to silence Sirius's bell",
+            "label": "Climb the tower and silence Sirius's bell",
             "effects": {
               "trust": -4,
               "city": 5,
@@ -1988,14 +2124,14 @@
           "day": 3,
           "routeId": "broken-bell",
           "isHub": false,
-          "art": "guard",
+          "art": "watch_captain",
           "speaker": "Watch Captain",
           "location": "Belfry Stairwell",
           "prompt": "Halfway up the spiral stairs, three city watchmen block the landing with drawn halberds—tears streaming down their cheeks as they hum Sirius's lullaby. 'Don't climb up, boy... she's making us whole.'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Throw canal smoke-chalk in their eyes and slip past",
+            "label": "Blind them with smoke-chalk and slip past",
             "effects": {
               "trust": -3,
               "city": -4,
@@ -2056,7 +2192,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Order her to wait on the landing while you climb alone",
+            "label": "Tell her to wait while you climb alone",
             "effects": {
               "trust": -7,
               "city": -4,
@@ -2085,7 +2221,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Use your whip to snag the bronze clapper instead of her",
+            "label": "Snag the bronze clapper with your whip",
             "effects": {
               "trust": 3,
               "city": 7,
@@ -2130,7 +2266,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Let go of the whip and roll behind the stone pillar",
+            "label": "Drop the whip and roll behind the pillar",
             "effects": {
               "trust": -2,
               "city": -4,
@@ -2146,7 +2282,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Hold the clapper dead still and take the scorched chain",
+            "label": "Hold the clapper still and take the chain",
             "effects": {
               "trust": 8,
               "city": 8,
@@ -2191,7 +2327,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Stand your ground and let her rage burn itself out",
+            "label": "Stand firm and let her rage burn out",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -2242,7 +2378,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Stay on the rafters to finish breaking the bell",
+            "label": "Stay on the rafters and break the bell",
             "effects": {
               "trust": -4,
               "city": 5,
@@ -2294,7 +2430,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Sever the last winch cable and ride the bronze bell down",
+            "label": "Sever the winch cable and ride the bell down",
             "effects": {
               "trust": -4,
               "city": -6,
@@ -2310,7 +2446,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Jam Wilhelm's spare blade into the yoke to crack the rim",
+            "label": "Jam Wilhelm's blade into the yoke",
             "effects": {
               "trust": 7,
               "city": 7,
@@ -2346,7 +2482,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Surrender to the ringing bronze and let the choir swallow you",
+            "label": "Surrender to the ringing bronze choir",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -2362,7 +2498,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Drag yourself clear of the rubble while the city wakes free",
+            "label": "Drag yourself clear while the city wakes",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -2398,7 +2534,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Charge the table to knock the jar from her hands",
+            "label": "Charge the table and knock the jar away",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -2414,7 +2550,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Freeze on the threshold and ask what Lust really wants",
+            "label": "Ask what Lust really wants",
             "effects": {
               "trust": -3,
               "city": -2,
@@ -2433,7 +2569,7 @@
             "requiresMemory": "mem_capella_trap",
             "side": "left",
             "choice": {
-              "label": "Kick the heavy oak desk between her claws and pull back",
+              "label": "Kick the oak desk between her claws",
               "effects": {
                 "trust": 3,
                 "city": 2,
@@ -2463,7 +2599,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Shove Emilia clear and take the black splash on your arm",
+            "label": "Shove Emilia clear and take the splash",
             "effects": {
               "trust": 8,
               "city": 4,
@@ -2481,7 +2617,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Pull Emilia down a half-beat late—a drop scorches her shoulder",
+            "label": "Pull Emilia down a half-beat late",
             "effects": {
               "trust": -6,
               "city": -3,
@@ -2529,7 +2665,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Shatter Beatrice's shamak crystal at her feet and run",
+            "label": "Shatter Beatrice's crystal and run",
             "effects": {
               "trust": 5,
               "city": -4,
@@ -2576,7 +2712,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Run back to Beatrice and Emilia to burn the curse out",
+            "label": "Run back to burn the curse out",
             "effects": {
               "trust": 6,
               "city": 4,
@@ -2621,7 +2757,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Draw your knife and tell her to drop that stolen face",
+            "label": "Draw your knife and demand her real face",
             "effects": {
               "trust": -2,
               "city": 1,
@@ -2640,7 +2776,7 @@
             "requiresMemory": "mem_capella_betrayal",
             "side": "left",
             "choice": {
-              "label": "Call out the tiny tilt of her chin—prove you see through her",
+              "label": "Call out the tilt of her stolen chin",
               "effects": {
                 "trust": -2,
                 "city": 2,
@@ -2686,7 +2822,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Feed her a decoy warehouse and dare her to test you",
+            "label": "Feed her a decoy warehouse",
             "effects": {
               "trust": 3,
               "city": 6,
@@ -2731,7 +2867,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell him coldly you just bought Emilia three more days",
+            "label": "Tell him you bought Emilia three days",
             "effects": {
               "trust": -5,
               "city": 2,
@@ -2750,7 +2886,7 @@
             "requiresMemory": "mem_garfiel_rage",
             "side": "left",
             "choice": {
-              "label": "Drop your hands open and name the shelter you just saved",
+              "label": "Name the shelter you just saved",
               "effects": {
                 "trust": 2,
                 "city": 2,
@@ -2780,7 +2916,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Obey the verse and crack the lower sluice wheel",
+            "label": "Obey the verse and crack the sluice",
             "effects": {
               "trust": -8,
               "city": -9,
@@ -2798,7 +2934,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Close the book and slip past Reinhard in the fog",
+            "label": "Close the book and slip past Reinhard",
             "effects": {
               "trust": 4,
               "city": 5,
@@ -2827,7 +2963,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Pull your sleeve down and tell her it's the only way",
+            "label": "Tell her the pact is the only way",
             "effects": {
               "trust": -9,
               "city": 2,
@@ -2843,7 +2979,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Kneel and promise you'll break the pact once Emilia is safe",
+            "label": "Promise to break the pact later",
             "effects": {
               "trust": 6,
               "city": 0,
@@ -2865,7 +3001,7 @@
           "day": 4,
           "routeId": "witchs-bargain",
           "isHub": false,
-          "art": "cultist",
+          "art": "cult_messenger",
           "speaker": "Cult Messenger",
           "location": "Shuttered Canal",
           "prompt": "Three robed Cultists kneel on the wet cobbles as you pass, parting like oil on water. Their leader offers you a wax-sealed parchment bearing Capella's blood-thumbprint: the truce map for Priestella's surviving wards.",
@@ -2888,7 +3024,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Demand they release every hostage in the third ward first",
+            "label": "Demand they free the third-ward hostages",
             "effects": {
               "trust": 5,
               "city": 7,
@@ -2933,7 +3069,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell her the world is too cruel for clean hands",
+            "label": "Tell her clean hands cannot save them",
             "effects": {
               "trust": -8,
               "city": -3,
@@ -2962,7 +3098,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Bluff him with the exact location of Sirius's survivors",
+            "label": "Bluff him with Sirius's survivors",
             "effects": {
               "trust": -2,
               "city": 4,
@@ -2978,7 +3114,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Try to draw past him and flee into the canal fog",
+            "label": "Draw past him and flee into the fog",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -2997,7 +3133,7 @@
             "requiresMemory": "mem_wilhelm_vow",
             "side": "right",
             "choice": {
-              "label": "Step inside his left blind angle and drop the Cult's map",
+              "label": "Step into his blind angle and drop the map",
               "effects": {
                 "trust": 2,
                 "city": 4,
@@ -3027,7 +3163,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Press your thumb into the black wax and seal the bargain",
+            "label": "Seal the bargain in black wax",
             "effects": {
               "trust": -5,
               "city": 2,
@@ -3043,7 +3179,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Try to stab her throat and tear the rose out of your skin",
+            "label": "Stab her and tear the rose free",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -3062,7 +3198,7 @@
             "requiresMemory": "mem_dragon_blood",
             "side": "right",
             "choice": {
-              "label": "Cauterize the rose with a lantern flame and leap into the canal",
+              "label": "Burn the rose and leap into the canal",
               "effects": {
                 "trust": 2,
                 "city": 2,
@@ -3108,7 +3244,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Walk away from the balcony before Emilia sees your wrist",
+            "label": "Leave the balcony before Emilia sees",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -3137,7 +3273,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Hold her freezing hands and swear you'll purge it tonight",
+            "label": "Hold her hands and swear to purge it",
             "effects": {
               "trust": 8,
               "city": -4,
@@ -3153,7 +3289,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Demand Felix tell you every forbidden cure in Lugunica",
+            "label": "Demand every forbidden cure from Felix",
             "effects": {
               "trust": -4,
               "city": 4,
@@ -3182,7 +3318,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell her to forget it—you'll find another way first",
+            "label": "Tell her you will find another way",
             "effects": {
               "trust": 7,
               "city": 0,
@@ -3198,7 +3334,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Ask quietly if opening her gate would really save Emilia",
+            "label": "Ask if opening her gate would save Emilia",
             "effects": {
               "trust": -8,
               "city": 2,
@@ -3243,7 +3379,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Have Otto winch the emergency chain while you crawl through",
+            "label": "Have Otto winch the chain while you crawl",
             "effects": {
               "trust": 3,
               "city": 2,
@@ -3262,7 +3398,7 @@
             "requiresMemory": "mem_canal_timing",
             "side": "left",
             "choice": {
-              "label": "Count four heartbeats, ride the backwash, and grab the chest",
+              "label": "Ride the backwash and grab the chest",
               "effects": {
                 "trust": 2,
                 "city": 3,
@@ -3292,7 +3428,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tackle the hound with your bare coat to protect Otto",
+            "label": "Tackle the hound to protect Otto",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -3308,7 +3444,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Lure it into the lime-powder barrels and spark your flint",
+            "label": "Lure it into the lime barrels and spark flint",
             "effects": {
               "trust": 2,
               "city": 3,
@@ -3327,7 +3463,7 @@
             "requiresMemory": "mem_dragon_blood",
             "side": "left",
             "choice": {
-              "label": "Hook its jaw with the iron chain so no tar touches skin",
+              "label": "Hook its jaw so the tar misses your skin",
               "effects": {
                 "trust": 3,
                 "city": 3,
@@ -3357,7 +3493,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Beg her to open the gate—you cannot lose Emilia",
+            "label": "Beg her to open the gate for Emilia",
             "effects": {
               "trust": -9,
               "city": 4,
@@ -3404,7 +3540,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Whisper 'Yes' and press her small hands to Emilia's chest",
+            "label": "Press Beatrice's hands to Emilia's chest",
             "effects": {
               "trust": -9,
               "city": 5,
@@ -3422,7 +3558,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Pull her hands back at the last second—you can't do it",
+            "label": "Pull her hands back at the last second",
             "effects": {
               "trust": 7,
               "city": -3,
@@ -3467,7 +3603,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Have Beatrice unleash a full Al Shamak blast into the rain",
+            "label": "Have Beatrice unleash Al Shamak",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -3486,7 +3622,7 @@
             "requiresMemory": "mem_beatrice_limit",
             "side": "right",
             "choice": {
-              "label": "Cut Beatrice's chant a half-second early to spare her core",
+              "label": "Cut her chant early to spare her core",
               "effects": {
                 "trust": 4,
                 "city": 4,
@@ -3516,7 +3652,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Hold Beatrice upright and keep feeding her your own breath",
+            "label": "Hold Beatrice up and keep her breathing",
             "effects": {
               "trust": 6,
               "city": -4,
@@ -3532,7 +3668,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Keep your eyes locked on Emilia's heart—do not flinch",
+            "label": "Keep your eyes on Emilia and do not flinch",
             "effects": {
               "trust": -8,
               "city": 5,
@@ -3561,7 +3697,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Shout to Garfiel to collapse the alley arch on the Cult",
+            "label": "Tell Garfiel to collapse the alley arch",
             "effects": {
               "trust": -3,
               "city": 7,
@@ -3577,7 +3713,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Send Otto out with healing stones to keep Garfiel standing",
+            "label": "Send Otto with stones to keep Garfiel standing",
             "effects": {
               "trust": 6,
               "city": -5,
@@ -3606,7 +3742,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Let the last thread burn to guarantee Emilia wakes whole",
+            "label": "Burn the last thread so Emilia wakes whole",
             "effects": {
               "trust": -8,
               "city": 6,
@@ -3624,7 +3760,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Sever the channel early and draw the remaining poison into yourself",
+            "label": "Sever the channel and take the poison yourself",
             "effects": {
               "trust": 8,
               "city": -4,
@@ -3669,7 +3805,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Hide your blackened veins under your coat and smile for them",
+            "label": "Hide your blackened veins and smile",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -3698,7 +3834,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Sprint onto the narrow towpath to guard Julius's blind side",
+            "label": "Guard Julius's blind side on the towpath",
             "effects": {
               "trust": 7,
               "city": -4,
@@ -3714,7 +3850,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Throw a glowing stone into the rafters to flush Gluttony out",
+            "label": "Throw a glowing stone to flush Gluttony out",
             "effects": {
               "trust": -4,
               "city": 4,
@@ -3743,7 +3879,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Shout your name to draw him off the wounded Julius",
+            "label": "Shout your name to draw him off Julius",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -3759,7 +3895,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Stay dead silent and crack your whip at his bare ankles",
+            "label": "Stay silent and whip his bare ankles",
             "effects": {
               "trust": 2,
               "city": 2,
@@ -3778,7 +3914,7 @@
             "requiresMemory": "mem_gluttony_ambush",
             "side": "left",
             "choice": {
-              "label": "Duck the rafter drop and yank Julius clear of his palm",
+              "label": "Yank Julius clear of Gluttony's palm",
               "effects": {
                 "trust": 4,
                 "city": 2,
@@ -3810,7 +3946,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Pull the emergency canal weir to flood the lower tunnel",
+            "label": "Open the canal weir and flood the tunnel",
             "effects": {
               "trust": -4,
               "city": -7,
@@ -3859,7 +3995,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Swim straight for the bronze ladder before the surge hits",
+            "label": "Swim for the bronze ladder before the surge",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -3875,7 +4011,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Grab Julius's scabbard belt and kick for the high ledge",
+            "label": "Grab Julius's belt and kick for the ledge",
             "effects": {
               "trust": 4,
               "city": 2,
@@ -3894,7 +4030,7 @@
             "requiresMemory": "mem_canal_timing",
             "side": "left",
             "choice": {
-              "label": "Time the second backwash wave and vault clean onto the pier",
+              "label": "Ride the second wave onto the pier",
               "effects": {
                 "trust": 2,
                 "city": 3,
@@ -3924,7 +4060,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Mock his hunger until he overextends onto the slick stone",
+            "label": "Mock his hunger until he overextends",
             "effects": {
               "trust": -4,
               "city": 5,
@@ -3940,7 +4076,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Let Beatrice blind the cistern with shamak while you retreat",
+            "label": "Have Beatrice blind the cistern while you retreat",
             "effects": {
               "trust": 5,
               "city": -4,
@@ -3969,7 +4105,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Clap his shoulder and head straight for Regulus's cathedral",
+            "label": "Clap his shoulder and head for the cathedral",
             "effects": {
               "trust": 7,
               "city": -5,
@@ -3985,7 +4121,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Send Julius to reinforce the shelters while you hunt Ley's trail",
+            "label": "Send Julius to the shelters and hunt Ley",
             "effects": {
               "trust": -4,
               "city": 7,
@@ -4014,7 +4150,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Torch the spice oil barrels to seal the warehouse exits",
+            "label": "Torch the oil barrels to seal the exits",
             "effects": {
               "trust": -6,
               "city": -6,
@@ -4030,7 +4166,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Lead the watchmen inside with linked ropes so nobody splits up",
+            "label": "Lead the watchmen in on linked ropes",
             "effects": {
               "trust": 7,
               "city": 7,
@@ -4059,7 +4195,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Kick over the flour bins to turn the smoke into a dust-blast",
+            "label": "Kick the flour bins into a dust blast",
             "effects": {
               "trust": -4,
               "city": -5,
@@ -4075,7 +4211,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Stand in the lantern circle as bait while Otto springs the net",
+            "label": "Stand as bait while Otto springs the net",
             "effects": {
               "trust": 7,
               "city": 6,
@@ -4104,7 +4240,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Draw the pack down the narrow canal pier with your miasma",
+            "label": "Draw the pack down the pier with your scent",
             "effects": {
               "trust": 6,
               "city": 8,
@@ -4120,7 +4256,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Cut the barge moorings so the current carries civilians clear",
+            "label": "Cut the barge loose so civilians drift clear",
             "effects": {
               "trust": -4,
               "city": -4,
@@ -4149,7 +4285,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Join Julius for the final charge on Regulus's cathedral",
+            "label": "Join Julius for the cathedral charge",
             "effects": {
               "trust": 6,
               "city": 5,
@@ -4165,7 +4301,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Collapse on the wet pier—let the knights finish the morning",
+            "label": "Collapse on the pier and let the knights finish",
             "effects": {
               "trust": -4,
               "city": -4,
@@ -4194,7 +4330,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Rest against the warm stone and let them sing of the knights",
+            "label": "Rest and let them sing of the knights",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -4210,7 +4346,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Drag yourself upright to meet Emilia at the inn steps",
+            "label": "Drag yourself up to meet Emilia",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -4239,7 +4375,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Cut him off and demand he hand Emilia over right now",
+            "label": "Demand he hand Emilia over now",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -4255,7 +4391,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Bite back your rage and let the pedant talk while you scan",
+            "label": "Let the pedant talk while you scan",
             "effects": {
               "trust": -2,
               "city": 2,
@@ -4276,7 +4412,7 @@
             "requiresMemory": "mem_regulus_ego",
             "side": "left",
             "choice": {
-              "label": "Bow mockingly and apologize for 'violating his modest rights'",
+              "label": "Bow and mock his modest rights",
               "effects": {
                 "trust": 1,
                 "city": 2,
@@ -4306,7 +4442,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Sprint straight at Regulus to tackle him off the dais",
+            "label": "Sprint at Regulus and tackle him down",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -4322,7 +4458,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Shout to Emilia to freeze the marble floor beneath his boots",
+            "label": "Tell Emilia to freeze the floor under him",
             "effects": {
               "trust": 4,
               "city": 2,
@@ -4341,7 +4477,7 @@
             "requiresMemory": "mem_regulus_heart",
             "side": "left",
             "choice": {
-              "label": "Watch his chest—no breath, no heartbeat! Tell Emilia it's a trick",
+              "label": "Tell Emilia his still chest is a trick",
               "effects": {
                 "trust": 3,
                 "city": 2,
@@ -4373,7 +4509,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Keep baiting his ego to buy Reinhard seconds to arrive",
+            "label": "Bait his ego to buy Reinhard time",
             "effects": {
               "trust": -4,
               "city": 5,
@@ -4389,7 +4525,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Grab Emilia's wrist and bolt through the side vestry",
+            "label": "Grab Emilia's wrist and flee",
             "effects": {
               "trust": 6,
               "city": -3,
@@ -4418,7 +4554,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Slip behind the altar toward the locked bridal gallery",
+            "label": "Slip behind the altar to the gallery",
             "effects": {
               "trust": -4,
               "city": 5,
@@ -4463,7 +4599,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Dive into the sunken baptistry with Emilia as stone rains down",
+            "label": "Dive into the baptistry with Emilia",
             "effects": {
               "trust": 6,
               "city": -4,
@@ -4479,7 +4615,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Count the exact five seconds before Regulus's expression twitches",
+            "label": "Count five seconds before his face twitches",
             "effects": {
               "trust": -2,
               "city": 5,
@@ -4503,14 +4639,14 @@
           "day": 4,
           "routeId": "heros-burden",
           "isHub": false,
-          "art": "citizen",
+          "art": "number_184",
           "speaker": "Number 184",
           "location": "Bridal Gallery",
           "prompt": "In the cold gallery above the nave, fifty women in identical white dresses stand frozen like porcelain dolls. One whispers through numb lips: 'He never lets us cry... because his heart beats inside one of us.'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Swear to free every single wife before Regulus falls",
+            "label": "Swear to free every wife before he falls",
             "effects": {
               "trust": 8,
               "city": 6,
@@ -4528,7 +4664,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Ask coldly which one of them feels his pulse right now",
+            "label": "Ask which wife holds his pulse",
             "effects": {
               "trust": -7,
               "city": -4,
@@ -4559,7 +4695,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Trust Emilia's frost and run back to the nave as bait",
+            "label": "Trust Emilia's frost and run back as bait",
             "effects": {
               "trust": 8,
               "city": -5,
@@ -4575,7 +4711,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell Beatrice to reinforce Emilia's ice while you trap the stairs",
+            "label": "Tell Beatrice to reinforce Emilia's ice",
             "effects": {
               "trust": -5,
               "city": 6,
@@ -4604,7 +4740,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Keep running along the broken pews while shouting insults",
+            "label": "Run the broken pews and shout insults",
             "effects": {
               "trust": 2,
               "city": 3,
@@ -4620,7 +4756,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Try to block his flying gravel with a fallen oak door",
+            "label": "Block his gravel with a fallen door",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -4639,7 +4775,7 @@
             "requiresMemory": "mem_regulus_heart",
             "side": "right",
             "choice": {
-              "label": "Slide under the marble altar—let his own shot breach the floor",
+              "label": "Slide under the altar and let his shot breach it",
               "effects": {
                 "trust": 2,
                 "city": 4,
@@ -4676,7 +4812,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Signal Reinhard to launch him straight into the flooded canal",
+            "label": "Signal Reinhard to hurl him into the canal",
             "effects": {
               "trust": -5,
               "city": 7,
@@ -4692,7 +4828,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Use your whip to yank Regulus off balance before he recovers",
+            "label": "Yank Regulus off balance with your whip",
             "effects": {
               "trust": 6,
               "city": -4,
@@ -4728,7 +4864,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Shield Emilia's exit while Reinhard drives Greed into the pit",
+            "label": "Shield Emilia while Reinhard drives him down",
             "effects": {
               "trust": 8,
               "city": 6,
@@ -4744,7 +4880,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Pull the vault sluice wheel to drown Greed before he climbs out",
+            "label": "Open the vault sluice and drown Greed",
             "effects": {
               "trust": -4,
               "city": -6,
@@ -4780,7 +4916,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Lift her onto your shoulder and grin through the blood",
+            "label": "Lift her onto your shoulder and grin",
             "effects": {
               "trust": 8,
               "city": -5,
@@ -4825,7 +4961,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Jump down with Garfiel to jam the iron gear together",
+            "label": "Jump down and jam the iron gear with Garfiel",
             "effects": {
               "trust": 7,
               "city": 7,
@@ -4841,7 +4977,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Direct the watchmen from the parapet with calm orders",
+            "label": "Direct the watchmen from the parapet",
             "effects": {
               "trust": -4,
               "city": -6,
@@ -4870,7 +5006,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Take her hand and let the warmth finally reach your chest",
+            "label": "Take her hand and let the warmth in",
             "effects": {
               "trust": 5,
               "city": 4,
@@ -4886,7 +5022,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Step back into the shadow so she doesn't see your shaking hands",
+            "label": "Step back so she misses your shaking hands",
             "effects": {
               "trust": -4,
               "city": -4,
@@ -4915,7 +5051,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Grin weakly and tell her Priestella isn't hers to burn",
+            "label": "Tell her Priestella is not hers to burn",
             "effects": {
               "trust": 4,
               "city": 4,
@@ -4931,7 +5067,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Bow stiffly—even surviving her gaze takes the last of your nerve",
+            "label": "Bow stiffly under her gaze",
             "effects": {
               "trust": -4,
               "city": -2,
@@ -4960,7 +5096,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Smile through the exhaustion and claim this sunrise with Emilia",
+            "label": "Claim this sunrise with Emilia",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -4976,7 +5112,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Carry the silent weight alone in the quiet aftermath",
+            "label": "Carry the silent weight alone",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -5145,7 +5281,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell him to trust your math and mobilize the merchants",
+            "label": "Tell him to trust your math",
             "effects": {
               "trust": -3,
               "city": 6,
@@ -5161,7 +5297,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Hand him a sanitized version and keep the dark half hidden",
+            "label": "Hand him a sanitized plan",
             "effects": {
               "trust": 5,
               "city": -4,
@@ -5190,7 +5326,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Pat her head and promise she won't have to bleed today",
+            "label": "Promise she will not bleed today",
             "effects": {
               "trust": 7,
               "city": 0,
@@ -5206,7 +5342,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell her mercy is a luxury we ran out of ten loops ago",
+            "label": "Tell her mercy ran out loops ago",
             "effects": {
               "trust": -8,
               "city": 3,
@@ -5235,7 +5371,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Meet her crimson gaze and hint you know what she's hiding",
+            "label": "Hint that you know her secret",
             "effects": {
               "trust": -3,
               "city": -4,
@@ -5251,7 +5387,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Bow with practiced humility and let her underestimate you",
+            "label": "Bow and let her underestimate you",
             "effects": {
               "trust": 5,
               "city": 4,
@@ -5280,7 +5416,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Trade one impossible future detail to test Al's reaction",
+            "label": "Trade one future detail to test Al",
             "effects": {
               "trust": 2,
               "city": 4,
@@ -5296,7 +5432,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Play dumb—you don't need another wild card on your board",
+            "label": "Play dumb and keep Al off the board",
             "effects": {
               "trust": -3,
               "city": -4,
@@ -5325,7 +5461,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Pocket the smuggling manifest and begin your blackmail ledger",
+            "label": "Pocket the manifest and start the ledger",
             "effects": {
               "trust": -6,
               "city": -4,
@@ -5346,7 +5482,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Burn the manifest and keep only the Cult's attack timetable",
+            "label": "Burn the manifest and keep the timetable",
             "effects": {
               "trust": 5,
               "city": 6,
@@ -5391,7 +5527,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Step into the shadows—exploit the Cult and the Royal Camps",
+            "label": "Exploit the Cult and the Royal Camps",
             "effects": {
               "trust": 4,
               "city": -3,
@@ -5422,7 +5558,7 @@
           ],
           "forbidsFlags": [],
           "left": {
-            "label": "Try to slip past his guard into the smoke",
+            "label": "Slip past his guard into the smoke",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -5438,7 +5574,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Show him the Cult casualties your flood just erased",
+            "label": "Show him the casualties your flood erased",
             "effects": {
               "trust": -2,
               "city": 4,
@@ -5459,7 +5595,7 @@
             "requiresMemory": "mem_wilhelm_vow",
             "side": "left",
             "choice": {
-              "label": "Step inside his left blind angle and name Theresia's honor",
+              "label": "Name Theresia's honor from his blind side",
               "effects": {
                 "trust": 2,
                 "city": 3,
@@ -5493,7 +5629,7 @@
           ],
           "forbidsFlags": [],
           "left": {
-            "label": "Drink the tea without hesitation to prove you trust him",
+            "label": "Drink the tea to prove you trust him",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -5509,7 +5645,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Push the cup aside and show him the Cult traitors you're trapping",
+            "label": "Push the cup aside and show the traitors",
             "effects": {
               "trust": 2,
               "city": 3,
@@ -5530,7 +5666,7 @@
             "requiresMemory": "mem_otto_ledger",
             "side": "left",
             "choice": {
-              "label": "Smell the canal-hemlock and pour it calmly into the fire",
+              "label": "Smell the hemlock and pour it into the fire",
               "effects": {
                 "trust": -2,
                 "city": 3,
@@ -5564,7 +5700,7 @@
           ],
           "forbidsFlags": [],
           "left": {
-            "label": "Bluff and reach for the signal flare under your desk",
+            "label": "Bluff and reach for the signal flare",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -5580,7 +5716,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Drop the smoke-chalk and vault out the canal window",
+            "label": "Drop the smoke-chalk and vault out",
             "effects": {
               "trust": -4,
               "city": -2,
@@ -5599,7 +5735,7 @@
             "requiresMemory": "mem_reinhard_line",
             "side": "left",
             "choice": {
-              "label": "Step half a pace left of his draw-line and vanish into the mist",
+              "label": "Step off his draw-line and vanish",
               "effects": {
                 "trust": -2,
                 "city": 2,
@@ -5622,7 +5758,7 @@
           "day": 1,
           "routeId": "iron-tyrant",
           "isHub": false,
-          "art": "guard",
+          "art": "watch_commander",
           "speaker": "Watch Commander",
           "location": "City Hall Rampart",
           "prompt": "Panic ripples through the watchtower as smoke rises from the plaza. You slam the Cult's exact attack order onto the commander's desk. 'Seal the inner bridges and hand me command of the fourth sluice—now.'",
@@ -5645,7 +5781,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Offer the watch commander the credit if he follows your orders",
+            "label": "Offer the commander credit for your orders",
             "effects": {
               "trust": 5,
               "city": -6,
@@ -5674,7 +5810,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Crack the auxiliary sluice to sweep the mob off its feet",
+            "label": "Crack the sluice and sweep the mob down",
             "effects": {
               "trust": -5,
               "city": -5,
@@ -5695,7 +5831,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "March into the plaza to draw Sirius's eyes off the merchants",
+            "label": "March in and draw Sirius off the merchants",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -5714,7 +5850,7 @@
             "requiresMemory": "mem_sirius_chains",
             "side": "right",
             "choice": {
-              "label": "Fire a grapple bolt into her awning anchor stone from the roof",
+              "label": "Fire a grapple into her anchor stone",
               "effects": {
                 "trust": 3,
                 "city": 4,
@@ -5739,14 +5875,14 @@
           "day": 2,
           "routeId": "iron-tyrant",
           "isHub": false,
-          "art": "citizen",
+          "art": "shelter_crowd",
           "speaker": "Shelter Crowd",
           "location": "Third Ward Gate",
           "prompt": "Terrified refugees pound on the iron shelter gate—and your map says two disguised Cultists carrying fire-stones are wedged inside the crowd. Opening the gate risks the whole shelter.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Order the watchmen to bar the gate and screen them one by one",
+            "label": "Bar the gate and screen them one by one",
             "effects": {
               "trust": -8,
               "city": 7,
@@ -5762,7 +5898,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Throw the gate wide and pull the Cultists out yourself",
+            "label": "Throw the gate wide and pull Cultists out",
             "effects": {
               "trust": 8,
               "city": -5,
@@ -5791,7 +5927,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Draw your concealed blade and order him to stand down",
+            "label": "Draw your blade and order him down",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -5807,7 +5943,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Look him dead in the eye: 'Flood thirty to save three thousand'",
+            "label": "Tell him you will flood thirty to save thousands",
             "effects": {
               "trust": -5,
               "city": 4,
@@ -5828,7 +5964,7 @@
             "requiresMemory": "mem_garfiel_rage",
             "side": "left",
             "choice": {
-              "label": "Hand him the key to the upper shelter—send him to pull them out",
+              "label": "Give him the shelter key and send him in",
               "effects": {
                 "trust": 4,
                 "city": 4,
@@ -5858,7 +5994,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Hold the wheel open until the entire third ward is sealed",
+            "label": "Hold the wheel until the third ward seals",
             "effects": {
               "trust": -9,
               "city": -8,
@@ -5876,7 +6012,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Close the gate halfway so survivors can still climb the roofs",
+            "label": "Close the gate halfway for the survivors",
             "effects": {
               "trust": 6,
               "city": 6,
@@ -5905,7 +6041,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell him the truth: 'Yes. And I'd pull it again.'",
+            "label": "Tell him yes, and you would do it again",
             "effects": {
               "trust": -8,
               "city": -4,
@@ -5955,7 +6091,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Double down on martial law—crush the Cult before dawn",
+            "label": "Crush the Cult under martial law",
             "effects": {
               "trust": -6,
               "city": 7,
@@ -5971,7 +6107,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Abandon the tower and outrun Reinhard across the rooftops",
+            "label": "Abandon the tower and outrun Reinhard",
             "effects": {
               "trust": 4,
               "city": -4,
@@ -5995,8 +6131,8 @@
           "day": 4,
           "routeId": "iron-tyrant",
           "isHub": false,
-          "art": "guard",
-          "speaker": "Watch Garrison",
+          "art": "garrison_commander",
+          "speaker": "Garrison Commander",
           "location": "Inner Citadel",
           "prompt": "You ring the inner district with oil-barrels and pikemen. The watch commander hesitates over your curfew decree: 'Anyone caught outside after the bell is to be arrested as a Cultist—even nobles?'",
           "requiresFlags": [],
@@ -6018,7 +6154,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Exempt the Royal Camps to keep Emilia's allies calm",
+            "label": "Exempt the Royal Camps to calm Emilia's allies",
             "effects": {
               "trust": 6,
               "city": -4,
@@ -6047,7 +6183,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Drop the signal flag—loose the fire-arrows into the alley",
+            "label": "Drop the flag and loose the fire-arrows",
             "effects": {
               "trust": -9,
               "city": 7,
@@ -6063,7 +6199,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Hold the volley and wade in with a torch to pull the guards out",
+            "label": "Hold the volley and pull the guards out",
             "effects": {
               "trust": 8,
               "city": -4,
@@ -6092,7 +6228,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell her gently that a queen must keep her hands clean",
+            "label": "Tell her a queen must keep clean hands",
             "effects": {
               "trust": -5,
               "city": 6,
@@ -6108,7 +6244,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Let your guard slip for one second and ask her to stay safe",
+            "label": "Ask her to stay safe for one second",
             "effects": {
               "trust": 8,
               "city": -4,
@@ -6137,7 +6273,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Detonate the lime-powder barges you pre-staged under the quay",
+            "label": "Detonate the lime barges under the quay",
             "effects": {
               "trust": -3,
               "city": -3,
@@ -6153,7 +6289,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Stand on the parapet alone to draw her black blood away",
+            "label": "Stand alone and draw her black blood away",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -6172,7 +6308,7 @@
             "requiresMemory": "mem_dragon_blood",
             "side": "right",
             "choice": {
-              "label": "Trigger the canal oil-curtain—burn her tar before it lands",
+              "label": "Burn her tar with the canal oil-curtain",
               "effects": {
                 "trust": 2,
                 "city": 4,
@@ -6202,7 +6338,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Order the canal bombardment before Emilia's team finishes clearing",
+            "label": "Bombard the canal before Emilia finishes",
             "effects": {
               "trust": -9,
               "city": 7,
@@ -6218,7 +6354,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Wait thirty seconds for Emilia to freeze the bridal gallery first",
+            "label": "Wait for Emilia to freeze the gallery",
             "effects": {
               "trust": 7,
               "city": -5,
@@ -6247,7 +6383,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell her victory doesn't need to feel warm to be real",
+            "label": "Tell her victory need not feel warm",
             "effects": {
               "trust": -6,
               "city": 6,
@@ -6263,7 +6399,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Reach out silently and hope she still takes your hand",
+            "label": "Reach out and hope she takes your hand",
             "effects": {
               "trust": 7,
               "city": -4,
@@ -6292,7 +6428,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Walk into the daylight and own the title—King of Ashes",
+            "label": "Walk into daylight as the King of Ashes",
             "effects": {
               "trust": -4,
               "city": 6,
@@ -6308,7 +6444,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Erase your name from the ledgers and slip into the fog",
+            "label": "Erase your name and slip into the fog",
             "effects": {
               "trust": 2,
               "city": -4,
@@ -6337,7 +6473,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Stand atop the bridge as the Iron Tyrant—King of Ashes",
+            "label": "Stand on the bridge as the Iron Tyrant",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -6353,7 +6489,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Vanish from the scrolls beneath a Crown of Shadows",
+            "label": "Vanish from the scrolls under a Crown of Shadows",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -6382,7 +6518,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Vault across the alley gap into the crowded market awning",
+            "label": "Vault the alley into the market awning",
             "effects": {
               "trust": -5,
               "city": -3,
@@ -6398,7 +6534,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Turn and challenge him to prove you broke a single law",
+            "label": "Challenge him to prove you broke a law",
             "effects": {
               "trust": 3,
               "city": 4,
@@ -6427,7 +6563,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Take Al's smoke-pots and owe him an unnamed favor",
+            "label": "Take Al's smoke-pots and owe him a favor",
             "effects": {
               "trust": -3,
               "city": -4,
@@ -6465,14 +6601,14 @@
           "day": 4,
           "routeId": "sword-saints-hunt",
           "isHub": false,
-          "art": "citizen",
+          "art": "refugee_crowd",
           "speaker": "Refugee Crowd",
           "location": "Evacuation Bridge",
           "prompt": "Reinhard closes the distance in a single impossible stride—yet slows the instant you step onto the crowded refugee bridge. His eyes harden. 'Are you truly using citizens as a shield against me, Subaru?'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Use the crowd's choke-point to slip down the canal steps",
+            "label": "Use the crowd to slip down the canal steps",
             "effects": {
               "trust": -9,
               "city": -5,
@@ -6488,7 +6624,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Step clear of the bridge so nobody gets caught between you",
+            "label": "Step clear so nobody is caught between you",
             "effects": {
               "trust": 8,
               "city": 6,
@@ -6517,7 +6653,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Sprint for the anchored skiff while kicking over the oil lamps",
+            "label": "Sprint for the skiff and kick over the lamps",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -6533,7 +6669,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Throw your charcoal war map at his boots: 'Then read my math!'",
+            "label": "Throw your war map at his boots",
             "effects": {
               "trust": 3,
               "city": 4,
@@ -6552,7 +6688,7 @@
             "requiresMemory": "mem_reinhard_line",
             "side": "left",
             "choice": {
-              "label": "Drop under the pier boards before his hand touches the hilt",
+              "label": "Drop under the pier before he draws",
               "effects": {
                 "trust": -1,
                 "city": 2,
@@ -6582,7 +6718,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Swim under the iron sluice grate to hit the Cult's flank",
+            "label": "Swim under the grate to hit their flank",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -6598,7 +6734,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Surface on the far quay and fire a red flare to redirect Reinhard",
+            "label": "Fire a red flare to redirect Reinhard",
             "effects": {
               "trust": 4,
               "city": 5,
@@ -6617,7 +6753,7 @@
             "requiresMemory": "mem_canal_timing",
             "side": "left",
             "choice": {
-              "label": "Ride the sluice current cleanly into the Cult's rear tunnel",
+              "label": "Ride the current into the Cult's rear tunnel",
               "effects": {
                 "trust": 2,
                 "city": 4,
@@ -6647,7 +6783,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Give Julius Gluttony's exact ambush alley and walk past him",
+            "label": "Give Julius the ambush alley and walk past",
             "effects": {
               "trust": 6,
               "city": 8,
@@ -6665,7 +6801,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Mock his knightly oath and blind him with foundry ash",
+            "label": "Mock his oath and blind him with ash",
             "effects": {
               "trust": -8,
               "city": -4,
@@ -6694,7 +6830,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Snap back that she wouldn't survive one loop of the truth",
+            "label": "Tell her she would not survive one loop",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -6710,7 +6846,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell her softly: 'I'm sorry. I couldn't save everyone cleanly.'",
+            "label": "Tell her you could not save everyone cleanly",
             "effects": {
               "trust": 5,
               "city": 2,
@@ -6729,7 +6865,7 @@
             "requiresMemory": "mem_emilia_resolve",
             "side": "left",
             "choice": {
-              "label": "Drop to one knee and let her freeze your wrists if she wants",
+              "label": "Kneel and let her freeze your wrists",
               "effects": {
                 "trust": 4,
                 "city": 2,
@@ -6759,7 +6895,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Spit in her direction—you'll face Reinhard before taking Lust's hand",
+            "label": "Refuse Lust and face Reinhard instead",
             "effects": {
               "trust": 7,
               "city": 5,
@@ -6775,7 +6911,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Use her distraction to break sightline and sprint for the tower",
+            "label": "Use her distraction and sprint for the tower",
             "effects": {
               "trust": -5,
               "city": -4,
@@ -6820,7 +6956,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Whisper 'Forgive me' and vault toward the canal mist",
+            "label": "Whisper forgive me and vault into the mist",
             "effects": {
               "trust": -7,
               "city": -4,
@@ -6849,7 +6985,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Heave the lever down together with Reinhard to save the shelter",
+            "label": "Pull the lever with Reinhard to save the shelter",
             "effects": {
               "trust": 8,
               "city": 8,
@@ -6865,7 +7001,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Let Reinhard catch the blast while you slip past his blind side",
+            "label": "Let Reinhard take the blast and slip past",
             "effects": {
               "trust": -6,
               "city": -4,
@@ -6894,7 +7030,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Empty your pockets onto the wet stone and raise your hands",
+            "label": "Empty your pockets and raise your hands",
             "effects": {
               "trust": 7,
               "city": 6,
@@ -6955,7 +7091,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Shatter the last smoke-pot and dive into the black canal",
+            "label": "Shatter the smoke-pot and dive into the canal",
             "effects": {
               "trust": -5,
               "city": -4,
@@ -7095,7 +7231,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Study Capella's crimson-black wax—use the Archbishops against each other",
+            "label": "Use the Archbishops against each other",
             "effects": {
               "trust": -5,
               "city": -2,
@@ -7111,7 +7247,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Open the blackmail ledger—rule the city without drawing a blade",
+            "label": "Open the ledger and rule without a blade",
             "effects": {
               "trust": 4,
               "city": 5,
@@ -7160,7 +7296,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Leave the vial untouched—your weapons are ink and secrets",
+            "label": "Leave the vial untouched",
             "effects": {
               "trust": 3,
               "city": 5,
@@ -7236,7 +7372,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Offer her the secret of Regulus's invincible heart—and a leash on him",
+            "label": "Offer Regulus's heart and a leash on him",
             "effects": {
               "trust": -7,
               "city": -4,
@@ -7254,7 +7390,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Demand she prove her obedience by sparing the shelters first",
+            "label": "Demand she spare the shelters first",
             "effects": {
               "trust": 3,
               "city": 6,
@@ -7283,7 +7419,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Reveal Lion's Heart—tell her to slip in as Wife Number 54",
+            "label": "Tell her to slip in as Wife Number 54",
             "effects": {
               "trust": -8,
               "city": -4,
@@ -7302,7 +7438,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Hold back the final piece until she swears an oath in blood",
+            "label": "Hold the last secret until she swears blood",
             "effects": {
               "trust": 4,
               "city": 4,
@@ -7333,7 +7469,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Walk straight down the center aisle to bait Regulus's attention",
+            "label": "Walk the aisle and bait Regulus",
             "effects": {
               "trust": -3,
               "city": 4,
@@ -7349,7 +7485,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Signal Emilia from the balcony before stepping into the nave",
+            "label": "Signal Emilia before you enter the nave",
             "effects": {
               "trust": 6,
               "city": -4,
@@ -7378,7 +7514,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Cut him off mid-rant and tell him his wives despise him",
+            "label": "Tell him his wives despise him",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -7394,7 +7530,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Bow deeply and present 'Bride Number 54' as a humble tribute",
+            "label": "Present Bride Number 54 as tribute",
             "effects": {
               "trust": -4,
               "city": 2,
@@ -7415,7 +7551,7 @@
             "requiresMemory": "mem_regulus_ego",
             "side": "left",
             "choice": {
-              "label": "Praise his 'modest perfection' until his chest puffs with pride",
+              "label": "Praise his perfection until he swells",
               "effects": {
                 "trust": -2,
                 "city": 2,
@@ -7463,7 +7599,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Mouth two silent words across the nave: 'Trust me.'",
+            "label": "Mouth trust me across the nave",
             "effects": {
               "trust": 7,
               "city": -4,
@@ -7492,7 +7628,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Spring the trap—shout for Capella to squeeze his heart",
+            "label": "Shout for Capella to squeeze his heart",
             "effects": {
               "trust": -6,
               "city": 5,
@@ -7508,7 +7644,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Step back into the shadow and watch Greed realize his mistake",
+            "label": "Step back and watch Greed realize it",
             "effects": {
               "trust": 4,
               "city": -4,
@@ -7537,7 +7673,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Step close to gloat in his face while he gasps",
+            "label": "Step close and gloat while he gasps",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -7553,7 +7689,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Keep ten paces back and dictate the terms of his survival",
+            "label": "Stay back and dictate his survival",
             "effects": {
               "trust": -3,
               "city": 4,
@@ -7572,7 +7708,7 @@
             "requiresMemory": "mem_regulus_heart",
             "side": "left",
             "choice": {
-              "label": "Stay out of his pebble-flick arc and order Capella to tighten",
+              "label": "Stay clear of his pebbles and tighten Capella",
               "effects": {
                 "trust": -2,
                 "city": 4,
@@ -7602,7 +7738,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Let 'Emilia' lean in close so you can whisper your next plan",
+            "label": "Let Emilia lean in so you can whisper",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -7618,7 +7754,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Hold up the red signal flare—one spark brings Reinhard through the roof",
+            "label": "Raise the flare that summons Reinhard",
             "effects": {
               "trust": -2,
               "city": 4,
@@ -7637,7 +7773,7 @@
             "requiresMemory": "mem_capella_betrayal",
             "side": "left",
             "choice": {
-              "label": "Name the exact flaw in her stolen smile and hold up the flare",
+              "label": "Name the flaw in her stolen smile",
               "effects": {
                 "trust": -1,
                 "city": 4,
@@ -7667,7 +7803,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Order them to scatter Gluttony and Sirius out of Priestella",
+            "label": "Order them to drive Gluttony and Sirius out",
             "effects": {
               "trust": 6,
               "city": 8,
@@ -7683,7 +7819,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Order them to kneel while you strip the Cult's Gospels",
+            "label": "Make them kneel and strip their Gospels",
             "effects": {
               "trust": -8,
               "city": -5,
@@ -7712,7 +7848,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Order Regulus to flick a single warning pebble past Sirius's ear",
+            "label": "Have Regulus flick a pebble past Sirius",
             "effects": {
               "trust": -7,
               "city": 8,
@@ -7728,7 +7864,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Let Capella drive Sirius back into the fog with dragon fire",
+            "label": "Let Capella drive Sirius back with fire",
             "effects": {
               "trust": 5,
               "city": -4,
@@ -7757,7 +7893,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell her quietly: 'Someone who won't let them touch you again.'",
+            "label": "Promise Emilia they will not touch her again",
             "effects": {
               "trust": 6,
               "city": -4,
@@ -7773,7 +7909,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Don't answer—hand her to Reinhard at the gate and turn back",
+            "label": "Hand her to Reinhard and turn back",
             "effects": {
               "trust": -7,
               "city": 5,
@@ -7802,7 +7938,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Claim Greed and Lust turned on each other over the brides",
+            "label": "Claim Greed and Lust turned on each other",
             "effects": {
               "trust": -4,
               "city": -7,
@@ -7818,7 +7954,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell him to check the shelters—every citizen is still breathing",
+            "label": "Tell him every citizen is still breathing",
             "effects": {
               "trust": 5,
               "city": 8,
@@ -7863,7 +7999,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell her to crush Greed's heart and vanish before dawn",
+            "label": "Tell her to crush Greed and vanish",
             "effects": {
               "trust": 4,
               "city": 7,
@@ -7892,7 +8028,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Smile coldly: 'Only as long as Capella enjoys holding the leash.'",
+            "label": "Say the leash lasts while Capella enjoys it",
             "effects": {
               "trust": -5,
               "city": 5,
@@ -7908,7 +8044,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Turn your back on him—he isn't even worth answering anymore",
+            "label": "Turn away; he is not worth an answer",
             "effects": {
               "trust": 2,
               "city": -4,
@@ -7937,7 +8073,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Fold the marriage ledger shut and claim your monsters",
+            "label": "Close the marriage ledger and claim them",
             "effects": {
               "trust": -4,
               "city": 5,
@@ -7953,7 +8089,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Trigger the chapel collapse and disappear into the canals",
+            "label": "Collapse the chapel and vanish into the canals",
             "effects": {
               "trust": 3,
               "city": -4,
@@ -7998,7 +8134,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Burn the chapel behind you under a Crown of Shadows",
+            "label": "Burn the chapel and wear the Crown of Shadows",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -8027,7 +8163,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell him it's the only way to save Priestella without a slaughter",
+            "label": "Tell him this saves Priestella without slaughter",
             "effects": {
               "trust": 4,
               "city": 6,
@@ -8045,7 +8181,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Order him to summon the Merchant Guild witnesses—no questions",
+            "label": "Order him to summon the guild witnesses",
             "effects": {
               "trust": -6,
               "city": -5,
@@ -8076,7 +8212,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Name the exact secret vault beneath Priestella she came to inspect",
+            "label": "Name the vault she came to inspect",
             "effects": {
               "trust": -3,
               "city": 6,
@@ -8092,7 +8228,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Offer her the glory of crushing the traitor aldermen first",
+            "label": "Offer her the glory of crushing the traitors",
             "effects": {
               "trust": 5,
               "city": -6,
@@ -8121,7 +8257,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Drop a single Japanese phrase only someone from Earth would know",
+            "label": "Speak a phrase only Earth would know",
             "effects": {
               "trust": 4,
               "city": -4,
@@ -8137,7 +8273,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell him to keep his visor shut and guard the council doors",
+            "label": "Tell him to guard the council doors",
             "effects": {
               "trust": -5,
               "city": 5,
@@ -8159,14 +8295,14 @@
           "day": 3,
           "routeId": "silent-council",
           "isHub": false,
-          "art": "citizen",
-          "speaker": "Alderman Kiritaka's Rival",
+          "art": "kiritaka",
+          "speaker": "Kiritaka",
           "location": "Council Chambers",
           "prompt": "Inside the candlelit hall, Priestella's chief alderman slams his fist on the table, demanding martial law—the very man whose signature you found on the Witch Cult's smuggling manifest three loops ago.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Read his midnight dockyard dates aloud in front of every knight",
+            "label": "Read his dockyard dates before every knight",
             "effects": {
               "trust": 4,
               "city": 8,
@@ -8182,7 +8318,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Slip his manifest quietly under his elbow to buy his silence",
+            "label": "Slip the manifest over to buy his silence",
             "effects": {
               "trust": -8,
               "city": -4,
@@ -8211,7 +8347,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Shout to distract him while you grab the stamped registry",
+            "label": "Distract him and grab the registry",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -8227,7 +8363,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Slam the heavy iron vault door and flood the chute with oil",
+            "label": "Slam the vault and flood the chute with oil",
             "effects": {
               "trust": -2,
               "city": 4,
@@ -8246,7 +8382,7 @@
             "requiresMemory": "mem_gluttony_ambush",
             "side": "left",
             "choice": {
-              "label": "Trigger the ceiling lamp chain—blind him and snag the ledger",
+              "label": "Blind him with the lamp chain and take the ledger",
               "effects": {
                 "trust": 2,
                 "city": 4,
@@ -8276,7 +8412,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Promise to burn Anastasia's folder if her merchants seal the docks",
+            "label": "Promise to burn Anastasia's folder for the docks",
             "effects": {
               "trust": 3,
               "city": 8,
@@ -8292,7 +8428,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Remind him calmly that every camp has dirt—and you know it all",
+            "label": "Remind him every camp has dirt you know",
             "effects": {
               "trust": -8,
               "city": -6,
@@ -8321,7 +8457,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell him the Royal Selection is a knife fight—someone has to hold the hilt",
+            "label": "Tell him someone must hold the Selection's hilt",
             "effects": {
               "trust": -6,
               "city": 6,
@@ -8339,7 +8475,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Swear you'll only use the leverage to keep Emilia alive",
+            "label": "Swear the leverage only keeps Emilia alive",
             "effects": {
               "trust": 7,
               "city": -4,
@@ -8368,7 +8504,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Use the momentum to demand emergency regency powers for the siege",
+            "label": "Demand emergency regency for the siege",
             "effects": {
               "trust": -7,
               "city": 8,
@@ -8384,7 +8520,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Credit the Emilia Camp while quietly retaining control of the seals",
+            "label": "Credit Emilia's camp and keep the seals",
             "effects": {
               "trust": 5,
               "city": -7,
@@ -8413,7 +8549,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Smile evenly: 'Three sealed copies already held by Otto's couriers.'",
+            "label": "Say Otto's couriers already hold three copies",
             "effects": {
               "trust": -4,
               "city": -7,
@@ -8429,7 +8565,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Offer her first pick of Priestella's rebuilt trade charters",
+            "label": "Offer her first pick of the trade charters",
             "effects": {
               "trust": 3,
               "city": 8,
@@ -8458,7 +8594,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Bow with genuine respect—promise the Sword Demon his honor stays untouched",
+            "label": "Promise the Sword Demon his honor stays",
             "effects": {
               "trust": 7,
               "city": -6,
@@ -8476,7 +8612,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell him cold rooms keep more citizens breathing than hot blades",
+            "label": "Tell him cold rooms save more lives than blades",
             "effects": {
               "trust": -5,
               "city": 7,
@@ -8505,7 +8641,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Take her hands and lie softly: 'Politics is just loud, Emilia.'",
+            "label": "Take her hands and call it politics",
             "effects": {
               "trust": -4,
               "city": 5,
@@ -8521,7 +8657,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Admit you used secrets to force them to work together",
+            "label": "Admit you forced them to work together",
             "effects": {
               "trust": 7,
               "city": -4,
@@ -8550,7 +8686,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Offer Al a permanent seat in your information network",
+            "label": "Offer Al a seat in your network",
             "effects": {
               "trust": 2,
               "city": 6,
@@ -8566,7 +8702,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell him to keep Priscilla amused—that's all you need",
+            "label": "Tell him to keep Priscilla amused",
             "effects": {
               "trust": -3,
               "city": -5,
@@ -8595,7 +8731,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell her to hug you first and scold you tomorrow",
+            "label": "Tell her to hug you and scold you tomorrow",
             "effects": {
               "trust": 8,
               "city": -4,
@@ -8611,7 +8747,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Sign the final council seal before the wax cools",
+            "label": "Sign the council seal before the wax cools",
             "effects": {
               "trust": -5,
               "city": 7,
@@ -8656,7 +8792,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Toss the envelopes into the hearth now that the city is safe",
+            "label": "Burn the envelopes now that the city is safe",
             "effects": {
               "trust": 7,
               "city": -5,
@@ -8685,7 +8821,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Take the seat at the head of The Silent Council",
+            "label": "Take the head seat of the Silent Council",
             "effects": {
               "trust": -5,
               "city": 4,
@@ -8701,7 +8837,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Step back into the mist and leave no name behind",
+            "label": "Step into the mist and leave no name",
             "effects": {
               "trust": 5,
               "city": -3,
@@ -8730,7 +8866,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Return to the mahogany chair—someone has to hold the reins",
+            "label": "Return to the chair and hold the reins",
             "effects": {
               "trust": -4,
               "city": 4,
@@ -8746,7 +8882,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Drop your signet into the canal and vanish before they look up",
+            "label": "Drop your signet in the canal and vanish",
             "effects": {
               "trust": 4,
               "city": -4,
@@ -8791,7 +8927,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Burn your name and wear a Crown of Shadows",
+            "label": "Burn your name and wear the Crown of Shadows",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -8915,7 +9051,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Wrap the black Cult cloak over your bruised shoulders",
+            "label": "Wrap the Cult cloak over your shoulders",
             "effects": {
               "trust": -6,
               "city": -3,
@@ -8933,7 +9069,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Stare down at the sleeping inn one last time before stepping dark",
+            "label": "Look once at the sleeping inn, then leave",
             "effects": {
               "trust": 4,
               "city": 2,
@@ -8964,7 +9100,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Memorize every black verse and claim command of the cell",
+            "label": "Memorize the verses and claim the cell",
             "effects": {
               "trust": -5,
               "city": -4,
@@ -8982,7 +9118,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Snap the Gospel shut—your own hundred dead loops are sharper",
+            "label": "Snap the Gospel shut; your loops are sharper",
             "effects": {
               "trust": 2,
               "city": 3,
@@ -9011,7 +9147,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Cut him off and threaten to expose his wives right now",
+            "label": "Threaten to expose his wives right now",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -9027,7 +9163,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Bow with icy irony and whisper 'Number 184's pulse' in his ear",
+            "label": "Bow and whisper Number 184's pulse",
             "effects": {
               "trust": -2,
               "city": 1,
@@ -9049,7 +9185,7 @@
             "requiresMemory": "mem_regulus_ego",
             "side": "left",
             "choice": {
-              "label": "Flatter his 'modest perfection'—then quietly name his silent chest",
+              "label": "Flatter him, then name his silent chest",
               "effects": {
                 "trust": -1,
                 "city": 2,
@@ -9082,7 +9218,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Catch the smoking vial and tuck it inside your cloak",
+            "label": "Catch the vial and hide it in your cloak",
             "effects": {
               "trust": -6,
               "city": 4,
@@ -9100,7 +9236,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell her to earn your favor by burning the outer watch first",
+            "label": "Tell her to burn the outer watch first",
             "effects": {
               "trust": 4,
               "city": -5,
@@ -9147,7 +9283,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Let them hunt freely while you focus on your true target",
+            "label": "Let them hunt while you chase your target",
             "effects": {
               "trust": -5,
               "city": -8,
@@ -9176,7 +9312,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell her coldly to stay inside—tonight you burn the world for Emilia",
+            "label": "Tell her to stay inside while you burn the world",
             "effects": {
               "trust": -9,
               "city": 0,
@@ -9197,7 +9333,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Kneel and whisper 'Forgive me, Beako' before vanishing into smoke",
+            "label": "Kneel, ask Beako's forgiveness, and vanish",
             "effects": {
               "trust": 6,
               "city": 2,
@@ -9226,7 +9362,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Turn the Cult toward Emilia—The Ash Throne or Bride of the Cult",
+            "label": "Turn the Cult toward Emilia's two fates",
             "effects": {
               "trust": 4,
               "city": -4,
@@ -9273,7 +9409,7 @@
           ],
           "forbidsFlags": [],
           "left": {
-            "label": "Reach for the Cult dagger hidden in your cuff",
+            "label": "Reach for the dagger in your cuff",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -9289,7 +9425,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Order Sirius's chains to pin his ankles and walk past him",
+            "label": "Have Sirius pin him and walk past",
             "effects": {
               "trust": -5,
               "city": -2,
@@ -9308,7 +9444,7 @@
             "requiresMemory": "mem_garfiel_rage",
             "side": "left",
             "choice": {
-              "label": "Drop a shamak smoke-bead at his feet and seal the iron grate",
+              "label": "Drop a smoke-bead and seal the grate",
               "effects": {
                 "trust": -2,
                 "city": 2,
@@ -9340,7 +9476,7 @@
           ],
           "forbidsFlags": [],
           "left": {
-            "label": "Try to sprint past his reach toward the clock tower",
+            "label": "Sprint past him toward the clock tower",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -9375,7 +9511,7 @@
             "requiresMemory": "mem_wilhelm_vow",
             "side": "left",
             "choice": {
-              "label": "Pivot inside his left blind angle and drop the bridge winch",
+              "label": "Step into his blind angle and drop the winch",
               "effects": {
                 "trust": -2,
                 "city": 2,
@@ -9407,7 +9543,7 @@
           ],
           "forbidsFlags": [],
           "left": {
-            "label": "Drink the tea with a bitter smile to prove he can't scare you",
+            "label": "Drink the tea and prove he cannot scare you",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -9423,7 +9559,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Smash the porcelain cup and have the Cult escort him out alive",
+            "label": "Smash the cup and have him escorted out",
             "effects": {
               "trust": 2,
               "city": 2,
@@ -9442,7 +9578,7 @@
             "requiresMemory": "mem_otto_ledger",
             "side": "left",
             "choice": {
-              "label": "Name the canal-hemlock by scent and lock him in the west wing",
+              "label": "Name the hemlock and lock him away",
               "effects": {
                 "trust": -2,
                 "city": 2,
@@ -9472,7 +9608,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Signal the Cult to spare the inn and burn the rival camps first",
+            "label": "Spare the inn and burn the rival camps",
             "effects": {
               "trust": 3,
               "city": 6,
@@ -9488,7 +9624,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Order all four wards torched simultaneously—leave no rival standing",
+            "label": "Torch all four wards at once",
             "effects": {
               "trust": -8,
               "city": -8,
@@ -9517,7 +9653,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Step out of the smoke in black robes—let her hate you enough to rule",
+            "label": "Step out in black robes and let her hate you",
             "effects": {
               "trust": 7,
               "city": -4,
@@ -9533,7 +9669,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Have Capella's sleep-mist seal the bridge so you can lock her safe",
+            "label": "Have Capella seal the bridge and hide Emilia",
             "effects": {
               "trust": -8,
               "city": 2,
@@ -9583,7 +9719,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Lock Emilia in the gilded tower—make her Bride of the Cult",
+            "label": "Lock Emilia in the tower as Bride of the Cult",
             "effects": {
               "trust": -7,
               "city": 3,
@@ -9607,14 +9743,14 @@
           "day": 3,
           "routeId": "ash-throne",
           "isHub": false,
-          "art": "cultist",
+          "art": "cult_vanguard",
           "speaker": "Cult Vanguard",
           "location": "First Watergate",
           "prompt": "Torchlight reflects off black canal oil. Your hooded Cultists wait on the parapet with fire-stones raised, ready to turn Priestella's merchant quarter into a furnace that erases Anastasia's and Crusch's influence overnight.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Drop your hand—turn the merchant quarter to white ash",
+            "label": "Drop your hand and ash the merchant quarter",
             "effects": {
               "trust": -8,
               "city": -9,
@@ -9630,7 +9766,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Order them to evacuate the children's bridge before lighting the oil",
+            "label": "Evacuate the children's bridge before the oil",
             "effects": {
               "trust": 6,
               "city": 4,
@@ -9659,7 +9795,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Drop three rigged canal arches on her flank to force her retreat",
+            "label": "Drop three arches and force her retreat",
             "effects": {
               "trust": -5,
               "city": -7,
@@ -9675,7 +9811,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Leave Aldebaran a clear lane to drag her out of the collapsing ward",
+            "label": "Leave Al a lane to drag her clear",
             "effects": {
               "trust": 4,
               "city": 5,
@@ -9704,7 +9840,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Send Ley Batenkaitos down from the rafters to silence the knight",
+            "label": "Send Ley from the rafters to silence the knight",
             "effects": {
               "trust": -9,
               "city": -6,
@@ -9720,7 +9856,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Walk straight past him without drawing—you won't kill Julius yourself",
+            "label": "Walk past Julius without drawing",
             "effects": {
               "trust": 6,
               "city": 4,
@@ -9749,7 +9885,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Grab Ley's throat and promise him a hundred deaths if he touches Emilia",
+            "label": "Grab Ley's throat and threaten a hundred deaths",
             "effects": {
               "trust": 2,
               "city": 2,
@@ -9765,7 +9901,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Try to stab Gluttony in the back while he laughs",
+            "label": "Try to stab Gluttony while he laughs",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -9784,7 +9920,7 @@
             "requiresMemory": "mem_gluttony_ambush",
             "side": "right",
             "choice": {
-              "label": "Drop a lit oil-keg on his blind side to remind him who leads",
+              "label": "Drop a lit keg to remind him who leads",
               "effects": {
                 "trust": -2,
                 "city": 2,
@@ -9814,7 +9950,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Pull the detonator cord—ring the square in violet fire",
+            "label": "Pull the cord and ring the square in fire",
             "effects": {
               "trust": -8,
               "city": -8,
@@ -9832,7 +9968,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Flood the lower drain instead to trap the fires inside the quay",
+            "label": "Flood the drain and trap the fires",
             "effects": {
               "trust": 4,
               "city": 6,
@@ -9861,7 +9997,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Keep walking—tell her Pride doesn't need a contractor anymore",
+            "label": "Tell her Pride no longer needs a contractor",
             "effects": {
               "trust": -9,
               "city": -4,
@@ -9879,7 +10015,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Shield her from a falling beam with your own back",
+            "label": "Take the falling beam on your own back",
             "effects": {
               "trust": 8,
               "city": 3,
@@ -9908,7 +10044,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Laugh softly: 'Because the world only kneels to a monster's slayer.'",
+            "label": "Say the world kneels only to a monster's slayer",
             "effects": {
               "trust": -7,
               "city": -5,
@@ -9924,7 +10060,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Trigger the diversion flares at the outer shelters to draw him away",
+            "label": "Fire diversion flares to draw him away",
             "effects": {
               "trust": 6,
               "city": 4,
@@ -9955,7 +10091,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell him calmly you already told Emilia where his heart beats",
+            "label": "Tell him Emilia already knows his heart",
             "effects": {
               "trust": -2,
               "city": 4,
@@ -9971,7 +10107,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Step within arm's reach to mock his ruined coat",
+            "label": "Step close and mock his ruined coat",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -9990,7 +10126,7 @@
             "requiresMemory": "mem_regulus_heart",
             "side": "right",
             "choice": {
-              "label": "Drop the burning chandelier onto his wives' walkway—break his grip",
+              "label": "Drop the chandelier on the wives' walkway",
               "effects": {
                 "trust": -3,
                 "city": 2,
@@ -10020,7 +10156,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Step into the open square so every surviving witness sees Pride",
+            "label": "Stand in the square so every witness sees Pride",
             "effects": {
               "trust": -4,
               "city": -5,
@@ -10036,7 +10172,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Watch from the charred belfry while the city chants her name",
+            "label": "Watch from the belfry while they chant her name",
             "effects": {
               "trust": 3,
               "city": 6,
@@ -10065,7 +10201,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Spread your arms wide: 'Kill the Sin Archbishop of Pride, Emilia.'",
+            "label": "Tell Emilia to kill the Archbishop of Pride",
             "effects": {
               "trust": -5,
               "city": 6,
@@ -10081,7 +10217,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Drop to your knees and beg her to forgive what you became",
+            "label": "Kneel and beg her to forgive what you became",
             "effects": {
               "trust": 8,
               "city": -4,
@@ -10110,7 +10246,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Step onto her frost-blade with a crooked, bloody smile",
+            "label": "Step onto her frost-blade with a bloody smile",
             "effects": {
               "trust": 4,
               "city": 8,
@@ -10126,7 +10262,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Turn your back on the blade—make the Cult carry you to the throne",
+            "label": "Turn from the blade and let the Cult carry you",
             "effects": {
               "trust": -9,
               "city": -5,
@@ -10155,7 +10291,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Seal the myth of Pride—let Emilia take The Ash Throne",
+            "label": "Let Emilia take the Ash Throne",
             "effects": {
               "trust": -3,
               "city": 5,
@@ -10171,7 +10307,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Walk back up the inn stairs into the silent room alone",
+            "label": "Walk back up to the silent room alone",
             "effects": {
               "trust": 4,
               "city": -4,
@@ -10216,7 +10352,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Keep breathing in the quiet ruins—claim The Empty Victory",
+            "label": "Keep breathing and claim the Empty Victory",
             "effects": {
               "trust": 2,
               "city": -4,
@@ -10290,7 +10426,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell her softly that nobody in this cruel world can touch her here",
+            "label": "Tell her nothing cruel can touch her here",
             "effects": {
               "trust": -4,
               "city": 2,
@@ -10325,7 +10461,7 @@
             "requiresMemory": "mem_emilia_resolve",
             "side": "right",
             "choice": {
-              "label": "Stay two paces back and set her favorite tea calmly on the sill",
+              "label": "Set her favorite tea on the sill",
               "effects": {
                 "trust": 2,
                 "city": 2,
@@ -10348,14 +10484,14 @@
           "day": 3,
           "routeId": "bride-of-cult",
           "isHub": false,
-          "art": "cultist",
+          "art": "tower_guard",
           "speaker": "Tower Guard",
           "location": "Iron Stairwell",
           "prompt": "Forty hooded Cultists kneel along the spiral stairs below Emilia's chamber, waiting on your command. 'Archbishop Pride—the Sword Saint's allies are massing across the western canal bridge!'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Seal the iron bridge grates and post Sirius on the outer landing",
+            "label": "Seal the bridge and post Sirius outside",
             "effects": {
               "trust": -7,
               "city": -5,
@@ -10371,7 +10507,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Order them to drive the knights back without killing civilians",
+            "label": "Drive the knights back without killing civilians",
             "effects": {
               "trust": 5,
               "city": 7,
@@ -10400,7 +10536,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Lock the brass latch—swear you died a hundred times to keep her safe",
+            "label": "Swear you died a hundred times to keep her safe",
             "effects": {
               "trust": -8,
               "city": -4,
@@ -10416,7 +10552,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Crack the window an inch so she can hear the shelters are still intact",
+            "label": "Crack the window so she hears the shelters",
             "effects": {
               "trust": 6,
               "city": 6,
@@ -10445,7 +10581,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Drop the sluice barrier to flood the courtyard and push them back",
+            "label": "Flood the courtyard and push them back",
             "effects": {
               "trust": -7,
               "city": -6,
@@ -10463,7 +10599,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Step onto the balcony alone and offer Julius a truce for the shelters",
+            "label": "Offer Julius a truce for the shelters",
             "effects": {
               "trust": 5,
               "city": 7,
@@ -10492,7 +10628,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Pin Capella against the stone with the Black Gospel's threat—forbid her",
+            "label": "Threaten Capella with the Black Gospel",
             "effects": {
               "trust": 2,
               "city": 3,
@@ -10508,7 +10644,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Laugh off her teasing and turn your back to lock the door",
+            "label": "Laugh off her teasing and lock the door",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -10527,7 +10663,7 @@
             "requiresMemory": "mem_capella_betrayal",
             "side": "right",
             "choice": {
-              "label": "Watch her reflection in the silver tray and banish her to the gate",
+              "label": "Watch her reflection and banish her to the gate",
               "effects": {
                 "trust": 2,
                 "city": 3,
@@ -10557,7 +10693,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell her Greed wanted a trophy; you only want Emilia breathing",
+            "label": "Tell her you only want Emilia breathing",
             "effects": {
               "trust": -6,
               "city": 4,
@@ -10573,7 +10709,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Drop to your knees and whisper that you don't know how else to keep her",
+            "label": "Kneel and admit you know no other way",
             "effects": {
               "trust": 7,
               "city": -4,
@@ -10602,7 +10738,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Nod coldly: 'Stay on the far bank, Reinhard. Nobody else has to bleed.'",
+            "label": "Tell Reinhard to stay on the far bank",
             "effects": {
               "trust": -8,
               "city": -6,
@@ -10620,7 +10756,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Disable the shelter triggers yourself—face the Sword Saint's gamble",
+            "label": "Disable the triggers and face his gamble",
             "effects": {
               "trust": 6,
               "city": 7,
@@ -10649,7 +10785,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Press your thumb to the page—accept the gilded cage",
+            "label": "Press the page and accept the gilded cage",
             "effects": {
               "trust": -7,
               "city": 5,
@@ -10665,7 +10801,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Toss the Gospel into the hearth and stare at the iron key",
+            "label": "Toss the Gospel in the hearth and eye the key",
             "effects": {
               "trust": 5,
               "city": -4,
@@ -10694,7 +10830,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Set the silver tray down and promise tomorrow will be peaceful",
+            "label": "Set the tray down and promise a peaceful tomorrow",
             "effects": {
               "trust": -6,
               "city": 5,
@@ -10710,7 +10846,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Lay the iron key beside her teacup and wait to see if she runs",
+            "label": "Leave the key by her tea and wait",
             "effects": {
               "trust": 8,
               "city": -4,
@@ -10739,7 +10875,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Order Sirius to pull the Cult back to the outer walls at once",
+            "label": "Order Sirius to pull the Cult back",
             "effects": {
               "trust": 3,
               "city": 7,
@@ -10755,7 +10891,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Let her choir sing beneath the tower all night long",
+            "label": "Let her choir sing beneath the tower",
             "effects": {
               "trust": -7,
               "city": -5,
@@ -10784,7 +10920,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Drape your coat over her small shoulders in silence",
+            "label": "Drape your coat over her shoulders",
             "effects": {
               "trust": 6,
               "city": -4,
@@ -10800,7 +10936,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Turn back to the iron door—Emilia's safety is all that matters",
+            "label": "Turn back to the door; Emilia comes first",
             "effects": {
               "trust": -7,
               "city": 5,
@@ -10829,7 +10965,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Turn the iron key from the outside—seal Bride of the Cult",
+            "label": "Turn the key and seal the Bride of the Cult",
             "effects": {
               "trust": -5,
               "city": 5,
@@ -10845,7 +10981,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Leave the iron door unlatched and sit alone in the silent inn",
+            "label": "Leave the door unlatched and sit alone",
             "effects": {
               "trust": 4,
               "city": -4,
@@ -10964,7 +11100,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Study Reinhard's shelter routes—break the hero's oath instead of his skin",
+            "label": "Break the hero's oath instead of his skin",
             "effects": {
               "trust": 5,
               "city": 4,
@@ -11016,7 +11152,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Set the chalice down—your obsession is shattering the Sword Saint",
+            "label": "Set the chalice down before it breaks him",
             "effects": {
               "trust": 4,
               "city": 2,
@@ -11032,7 +11168,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Lift the silver chalice to your lips and feel the black fire catch",
+            "label": "Drink and feel the black fire catch",
             "effects": {
               "trust": -8,
               "city": -6,
@@ -11112,7 +11248,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Detonate the western bridge support the exact second he leaps east",
+            "label": "Blow the west bridge the second he leaps east",
             "effects": {
               "trust": -8,
               "city": -8,
@@ -11128,7 +11264,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Use smoke-bombs instead of collapse-charges on the hospital wing",
+            "label": "Use smoke instead of charges on the hospital",
             "effects": {
               "trust": 5,
               "city": 5,
@@ -11150,14 +11286,14 @@
           "day": 3,
           "routeId": "reinhards-ruin",
           "isHub": false,
-          "art": "citizen",
+          "art": "panicking_crowd",
           "speaker": "Panicking Crowd",
           "location": "Eastern Shelter",
           "prompt": "Reinhard saves the eastern shelter in a blur of white light—only to hear the western bell tower crack a mile away. Survivors scream his name into the smoke as ash rains over their shoulders.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Broadcast his failure across the city using Sirius's resonant bell",
+            "label": "Broadcast his failure on Sirius's bell",
             "effects": {
               "trust": -8,
               "city": -7,
@@ -11173,7 +11309,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Keep silent—let the citizens' own terror do the work",
+            "label": "Stay silent and let their terror work",
             "effects": {
               "trust": 4,
               "city": 4,
@@ -11202,7 +11338,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell Al to keep Priscilla out of the square until the final act",
+            "label": "Tell Al to keep Priscilla out of the square",
             "effects": {
               "trust": 4,
               "city": 4,
@@ -11218,7 +11354,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Warn Al that anyone who interferes joins the rubble",
+            "label": "Warn Al that interference joins the rubble",
             "effects": {
               "trust": -7,
               "city": -3,
@@ -11247,7 +11383,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Step forward and taunt him to draw Reid against a powerless boy",
+            "label": "Taunt him to draw Reid against a powerless boy",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -11263,7 +11399,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Point calmly at two distant roofs—both wired to drop in ten seconds",
+            "label": "Point at two roofs wired to fall",
             "effects": {
               "trust": -5,
               "city": -4,
@@ -11282,7 +11418,7 @@
             "requiresMemory": "mem_reinhard_line",
             "side": "left",
             "choice": {
-              "label": "Stand half an inch past his draw-line and let him choose the roofs",
+              "label": "Stand past his draw-line and let him choose",
               "effects": {
                 "trust": -2,
                 "city": 2,
@@ -11305,14 +11441,14 @@
           "day": 4,
           "routeId": "reinhards-ruin",
           "isHub": false,
-          "art": "guard",
+          "art": "city_watch",
           "speaker": "City Watch",
           "location": "Central Square",
           "prompt": "Reinhard rockets away to catch the falling hospital roof—leaving the watchmen in the central square staring at the blackened rubble he couldn't reach in time. Whispers ripple through the muddy streets: 'Even the Sword Saint failed...'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Send hooded Cultists to hand out dry blankets while mocking the knights",
+            "label": "Hand out blankets while mocking the knights",
             "effects": {
               "trust": 6,
               "city": 6,
@@ -11328,7 +11464,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Push harder—cut the suspension chains on the merchant bridge too",
+            "label": "Cut the merchant bridge chains too",
             "effects": {
               "trust": -8,
               "city": -9,
@@ -11357,7 +11493,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Shout back: 'A world that stops waiting for a god to save it!'",
+            "label": "Shout that the world stopped waiting for a god",
             "effects": {
               "trust": -6,
               "city": -4,
@@ -11373,7 +11509,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Drop a clean map of the remaining safe shelters at Julius's boots",
+            "label": "Drop a map of safe shelters at Julius's boots",
             "effects": {
               "trust": 6,
               "city": 7,
@@ -11402,7 +11538,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tell her softly that heroes only exist because people never see the cost",
+            "label": "Tell her heroes exist because the cost stays hidden",
             "effects": {
               "trust": 5,
               "city": 4,
@@ -11418,7 +11554,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Ask her why nobody cried when you bled a hundred times in the dark",
+            "label": "Ask why nobody cried when you bled",
             "effects": {
               "trust": -8,
               "city": -3,
@@ -11447,7 +11583,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Watch in total silence as the Sword Saint drops to one knee",
+            "label": "Watch in silence as the Sword Saint kneels",
             "effects": {
               "trust": -7,
               "city": -5,
@@ -11463,7 +11599,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Order the Cult to pull back now—you've made your point",
+            "label": "Pull the Cult back; the point is made",
             "effects": {
               "trust": 4,
               "city": 6,
@@ -11485,14 +11621,14 @@
           "day": 5,
           "routeId": "reinhards-ruin",
           "isHub": false,
-          "art": "citizen",
+          "art": "silent_crowd",
           "speaker": "Silent Crowd",
           "location": "Muddy Plaza",
           "prompt": "Silence falls over the square—heavier than any scream. Hundreds of bruised citizens stare at the greatest knight in Lugunica kneeling in the mud beside a pile of wet ash, and not one voice cheers.",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Walk down into the square so Reinhard sees who did this",
+            "label": "Walk into the square so Reinhard sees you",
             "effects": {
               "trust": -6,
               "city": -4,
@@ -11508,7 +11644,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Stay unseen on the parapet like a ghost above his ruin",
+            "label": "Stay unseen above his ruin",
             "effects": {
               "trust": 4,
               "city": 5,
@@ -11537,7 +11673,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Ask him quietly: 'How does it feel to be fifty paces too late?'",
+            "label": "Ask how it feels to arrive fifty paces late",
             "effects": {
               "trust": -9,
               "city": -3,
@@ -11553,7 +11689,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Turn away before the pity in your own chest ruins the moment",
+            "label": "Turn away before pity ruins the moment",
             "effects": {
               "trust": 4,
               "city": 4,
@@ -11598,7 +11734,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell her the world finally knows no hero is coming to save it",
+            "label": "Tell her the world knows no hero is coming",
             "effects": {
               "trust": -7,
               "city": 4,
@@ -11643,7 +11779,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Step back into the empty room and let the bells fade",
+            "label": "Step into the empty room and let the bells fade",
             "effects": {
               "trust": 3,
               "city": -4,
@@ -11828,7 +11964,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Laugh through blackened teeth and pull Capella close by the wrist",
+            "label": "Laugh and pull Capella close by the wrist",
             "effects": {
               "trust": -5,
               "city": -4,
@@ -11846,7 +11982,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Try to fight the boiling pitch surging through your heart",
+            "label": "Fight the boiling pitch in your heart",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -11865,7 +12001,7 @@
             "requiresMemory": "mem_dragon_blood",
             "side": "right",
             "choice": {
-              "label": "Channel the boiling pitch into your fingertips—master the fire",
+              "label": "Channel the pitch into your fingertips",
               "effects": {
                 "trust": -2,
                 "city": -2,
@@ -11897,7 +12033,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Point to the central watergate basin—pour the blood into the canals",
+            "label": "Pour the blood into the central basin",
             "effects": {
               "trust": -8,
               "city": -8,
@@ -11913,7 +12049,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell her to start with the corrupt councilmen in City Hall",
+            "label": "Start with the corrupt councilmen",
             "effects": {
               "trust": 6,
               "city": 4,
@@ -11942,7 +12078,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Open all four sluice levers—let the Garden bloom across Priestella",
+            "label": "Open every sluice and let the Garden bloom",
             "effects": {
               "trust": -8,
               "city": -9,
@@ -11960,7 +12096,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Contain the crimson tide to the inner ring so the city stays intact",
+            "label": "Keep the crimson tide inside the inner ring",
             "effects": {
               "trust": 5,
               "city": 5,
@@ -11982,14 +12118,14 @@
           "day": 4,
           "routeId": "garden-of-blood",
           "isHub": false,
-          "art": "citizen",
+          "art": "changed_watchman",
           "speaker": "Changed Watchman",
           "location": "Crimson Quay",
           "prompt": "A bruised city watchman drinks mist rising off the luminous canal. His terror melts into a glassy, adoring smile as he drops to both knees before you and Capella. 'My lords... nobody hurts anymore!'",
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Touch his brow—welcome the first citizen of your devoted kingdom",
+            "label": "Touch his brow and welcome him to the kingdom",
             "effects": {
               "trust": -8,
               "city": -6,
@@ -12005,7 +12141,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Order him to open the shelter gates without harming a single child",
+            "label": "Order him to open the gates and spare the children",
             "effects": {
               "trust": 3,
               "city": 7,
@@ -12034,7 +12170,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Let Capella shift into a towering black dragon while you name his heart",
+            "label": "Let Capella become a dragon while you name his heart",
             "effects": {
               "trust": -4,
               "city": 3,
@@ -12050,7 +12186,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Walk straight into his pebble-line to test your new dragon blood",
+            "label": "Walk into his pebble-line and test the blood",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -12069,7 +12205,7 @@
             "requiresMemory": "mem_regulus_heart",
             "side": "right",
             "choice": {
-              "label": "Have your devoted crowd shatter the bridal gallery locks at once",
+              "label": "Have the crowd shatter the gallery locks",
               "effects": {
                 "trust": -2,
                 "city": 3,
@@ -12099,7 +12235,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Raise her gloved hand to the cheering crimson square",
+            "label": "Raise her hand to the cheering square",
             "effects": {
               "trust": -8,
               "city": 6,
@@ -12115,7 +12251,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Remind her quietly that Pride wears the taller crown",
+            "label": "Remind her Pride wears the taller crown",
             "effects": {
               "trust": 5,
               "city": -4,
@@ -12144,7 +12280,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Have Capella's golden-eyed guards herd him safely past the outer wall",
+            "label": "Have her guards herd him past the wall",
             "effects": {
               "trust": 5,
               "city": 6,
@@ -12160,7 +12296,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Step down onto the bridge and offer him a sip from the silver chalice",
+            "label": "Offer him a sip from the silver chalice",
             "effects": {
               "trust": -9,
               "city": -5,
@@ -12189,7 +12325,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Smile from the crimson mist: 'Leave Priestella to us, Reinhard.'",
+            "label": "Tell Reinhard to leave Priestella to you",
             "effects": {
               "trust": -4,
               "city": 4,
@@ -12205,7 +12341,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Send a tide of blood-beasts straight at his sword to test him",
+            "label": "Send blood-beasts at his sword",
             "effects": {
               "trust": 0,
               "city": 0,
@@ -12224,7 +12360,7 @@
             "requiresMemory": "mem_reinhard_line",
             "side": "right",
             "choice": {
-              "label": "Raise the outer iron wall and seal the city from Lugunica",
+              "label": "Raise the outer wall and seal the city",
               "effects": {
                 "trust": -2,
                 "city": 4,
@@ -12254,7 +12390,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Let her go—she belongs to the sunlit world, not your crimson garden",
+            "label": "Let her go back to the sunlit world",
             "effects": {
               "trust": 6,
               "city": 5,
@@ -12270,7 +12406,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Whisper her name once into the mist, then turn back to Capella",
+            "label": "Whisper her name, then turn back to Capella",
             "effects": {
               "trust": -6,
               "city": -4,
@@ -12299,7 +12435,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Release her contract gently so she can reach Emilia beyond the walls",
+            "label": "Release her contract so she can reach Emilia",
             "effects": {
               "trust": 7,
               "city": 5,
@@ -12315,7 +12451,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell her nobody ever leaves the Garden once the bells stop",
+            "label": "Tell her nobody leaves the Garden",
             "effects": {
               "trust": -9,
               "city": -4,
@@ -12346,7 +12482,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Clink your chalice against hers and drink to the twin monarchs",
+            "label": "Drink with her to the twin monarchs",
             "effects": {
               "trust": -8,
               "city": 5,
@@ -12362,7 +12498,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Shatter the chalice—burn the garden down and take the Ash Throne instead",
+            "label": "Shatter the chalice and take the Ash Throne",
             "effects": {
               "trust": 4,
               "city": -6,
@@ -12391,7 +12527,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Step onto the balcony beside Capella as Priestella's new god",
+            "label": "Stand beside Capella as the city's new god",
             "effects": {
               "trust": 6,
               "city": 6,
@@ -12407,7 +12543,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Let the black fire consume the whole city in one final ash-storm",
+            "label": "Let the black fire consume the city",
             "effects": {
               "trust": -8,
               "city": -7,
@@ -12436,7 +12572,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Embrace Lust and Pride as one—rule the Garden of Dragon's Blood",
+            "label": "Embrace Lust and Pride and rule the Garden",
             "effects": {
               "trust": -5,
               "city": 5,
@@ -12452,7 +12588,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Turn the fire inward—burn it all into The Ash Throne",
+            "label": "Turn the fire inward into the Ash Throne",
             "effects": {
               "trust": 5,
               "city": -5,
@@ -12481,7 +12617,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Drink deep and reign over the Garden of Dragon's Blood",
+            "label": "Drink deep and reign over the Garden",
             "effects": {
               "trust": -5,
               "city": 4,
@@ -12533,7 +12669,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Smile at the monster in the glass—he finally stopped dying",
+            "label": "Smile at the monster who stopped dying",
             "effects": {
               "trust": -5,
               "city": 4,
@@ -12549,7 +12685,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Shatter the mirror with your fist—burn even this kingdom down",
+            "label": "Shatter the mirror and burn the kingdom",
             "effects": {
               "trust": 4,
               "city": -5,
@@ -12862,7 +12998,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Tell her to save her mana for the real threat",
+            "label": "Tell her to save mana for the real threat",
             "effects": {
               "trust": 1,
               "city": 3,
@@ -12891,7 +13027,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Warn her about Capella's blood and the converging Cult",
+            "label": "Warn her about Capella and the Cult",
             "effects": {
               "trust": 4,
               "city": 3,
@@ -12907,7 +13043,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Ask her to hold the shelter line—no time to explain",
+            "label": "Ask her to hold the shelter line",
             "effects": {
               "trust": 1,
               "city": 4,
@@ -12936,7 +13072,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Share the Cult's timetable to earn her merchant network",
+            "label": "Share the timetable for her merchant network",
             "effects": {
               "trust": 3,
               "city": 4,
@@ -12952,7 +13088,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Keep your cards hidden and buy only her barges",
+            "label": "Keep your cards hidden and buy her barges",
             "effects": {
               "trust": -2,
               "city": 3,
@@ -12997,7 +13133,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Keep Felt near the plaza as your fast courier",
+            "label": "Keep Felt nearby as your courier",
             "effects": {
               "trust": 2,
               "city": 2,
@@ -13026,7 +13162,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Refuse her—swear to shatter the Garden and save them",
+            "label": "Refuse her and swear to shatter the Garden",
             "effects": {
               "trust": 4,
               "city": 2,
@@ -13042,7 +13178,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Take her cold hand—let every dead loop merge into twilight",
+            "label": "Take her hand and merge every dead loop",
             "effects": {
               "trust": -3,
               "city": -2,
@@ -13061,7 +13197,7 @@
             "requiresMemory": "mem_witch_taboo",
             "side": "right",
             "choice": {
-              "label": "[Loop Memory] Thread all three timelines into one final morning",
+              "label": "Thread all three timelines into one morning",
               "effects": {
                 "trust": 3,
                 "city": 3,
@@ -13093,7 +13229,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Promise her this is the last nightmare she'll ever feel",
+            "label": "Promise this is her last nightmare",
             "effects": {
               "trust": 4,
               "city": 2,
@@ -13109,7 +13245,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Ask her to freeze the black tide before it reaches the shelter",
+            "label": "Ask her to freeze the tide before the shelter",
             "effects": {
               "trust": 2,
               "city": 4,
@@ -13138,7 +13274,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Channel your breath with Beatrice to stabilize the dome",
+            "label": "Breathe with Beatrice to steady the dome",
             "effects": {
               "trust": 4,
               "city": 2,
@@ -13154,7 +13290,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Draw the shadows' attention onto yourself so she can strike",
+            "label": "Draw the shadows onto yourself so she can strike",
             "effects": {
               "trust": 2,
               "city": 3,
@@ -13183,7 +13319,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Bait his rant while Emilia freezes the bridal gallery",
+            "label": "Bait his rant while Emilia freezes the gallery",
             "effects": {
               "trust": 3,
               "city": 3,
@@ -13218,7 +13354,7 @@
             "requiresMemory": "mem_regulus_heart",
             "side": "left",
             "choice": {
-              "label": "[Loop Memory] Cut Lion's Heart cleanly before he finishes ranting",
+              "label": "Cut Lion's Heart before he finishes ranting",
               "effects": {
                 "trust": 4,
                 "city": 4,
@@ -13250,7 +13386,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Reject her blood and collapse the weir gate on her echo",
+            "label": "Reject her blood and collapse the weir",
             "effects": {
               "trust": 3,
               "city": 4,
@@ -13266,7 +13402,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Use her crimson flames as a distraction to slip past",
+            "label": "Use her flames as cover and slip past",
             "effects": {
               "trust": -1,
               "city": 2,
@@ -13295,7 +13431,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Step straight into the rift to break Satella's tether forever",
+            "label": "Step into the rift and break Satella's tether",
             "effects": {
               "trust": 3,
               "city": 1,
@@ -13311,7 +13447,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Unite every camp first—weave all three loops into One Final Morning",
+            "label": "Unite the camps into One Final Morning",
             "effects": {
               "trust": 4,
               "city": 4,
@@ -13340,7 +13476,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Trust Felt with the locks and sprint for the rift",
+            "label": "Trust Felt with the locks and run for the rift",
             "effects": {
               "trust": 4,
               "city": 3,
@@ -13356,7 +13492,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Leave her your exact floodgate timing from past loops",
+            "label": "Leave her your floodgate timing",
             "effects": {
               "trust": 2,
               "city": 4,
@@ -13401,7 +13537,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Smile through the pain: 'Then don't let go of my hand'",
+            "label": "Smile and tell her not to let go",
             "effects": {
               "trust": 4,
               "city": 1,
@@ -13430,7 +13566,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Step forward into the shadows: 'A life that never ends isn't mine'",
+            "label": "Tell the shadows an endless life is not yours",
             "effects": {
               "trust": 3,
               "city": 2,
@@ -13446,7 +13582,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Speak Emilia's and Beatrice's names to anchor your mind",
+            "label": "Speak Emilia's and Beatrice's names",
             "effects": {
               "trust": 4,
               "city": 2,
@@ -13482,7 +13618,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Hold your ground and shatter the invisible chain with bare resolve",
+            "label": "Hold firm and shatter the invisible chain",
             "effects": {
               "trust": 4,
               "city": 3,
@@ -13498,7 +13634,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Let the warmth of her embrace take the pain away",
+            "label": "Let her embrace take the pain away",
             "effects": {
               "trust": -4,
               "city": -3,
@@ -13550,7 +13686,7 @@
             "unlockAchievement": "ach_zl_break"
           },
           "right": {
-            "label": "Look back once in quiet mercy, then walk into the dawn",
+            "label": "Look back once, then walk into the dawn",
             "effects": {
               "trust": 4,
               "city": 4,
@@ -13586,7 +13722,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Let the Garden's silence wash over the burning city",
+            "label": "Let the Garden's silence cover the city",
             "effects": {
               "trust": -2,
               "city": -1,
@@ -13602,7 +13738,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Promise her you will never let anyone hurt you again",
+            "label": "Promise no one will hurt you again",
             "effects": {
               "trust": -1,
               "city": 0,
@@ -13647,7 +13783,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Keep the square awake so you can watch them rest",
+            "label": "Keep the square awake while they rest",
             "effects": {
               "trust": 2,
               "city": 1,
@@ -13692,7 +13828,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Strip her Authority and leave her kneeling in the dark",
+            "label": "Strip her Authority and leave her kneeling",
             "effects": {
               "trust": 0,
               "city": 2,
@@ -13721,7 +13857,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Seal him into a silent monument to his own greed",
+            "label": "Seal him as a monument to his greed",
             "effects": {
               "trust": 1,
               "city": 3,
@@ -13737,7 +13873,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Shatter his echo so he never speaks Emilia's name again",
+            "label": "Shatter his echo so he never names Emilia",
             "effects": {
               "trust": 2,
               "city": 2,
@@ -13766,7 +13902,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Spare her the agony, even if it costs her tomorrow",
+            "label": "Spare her the agony, whatever it costs",
             "effects": {
               "trust": 2,
               "city": 2,
@@ -13782,7 +13918,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Leave a spark of warmth beside her cot and walk on",
+            "label": "Leave warmth by her cot and walk on",
             "effects": {
               "trust": 3,
               "city": 1,
@@ -13827,7 +13963,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Close her ledger gently and step toward the plaza",
+            "label": "Close her ledger and step toward the plaza",
             "effects": {
               "trust": 2,
               "city": 2,
@@ -13856,7 +13992,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Hold her close and whisper that this time you'll never leave her side",
+            "label": "Hold her close and promise never to leave",
             "effects": {
               "trust": 3,
               "city": 1,
@@ -13901,7 +14037,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Claim the quiet twilight so neither of them ever weeps again",
+            "label": "Claim the twilight so neither of them weeps",
             "effects": {
               "trust": 2,
               "city": 2,
@@ -13917,7 +14053,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Lower your eyes and let the Garden finish closing the sky",
+            "label": "Lower your eyes and let the Garden close",
             "effects": {
               "trust": 0,
               "city": 1,
@@ -13953,7 +14089,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Pull the violet veil shut over the eastern horizon",
+            "label": "Pull the violet veil over the horizon",
             "effects": {
               "trust": 1,
               "city": 2,
@@ -13969,7 +14105,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Try to keep the sunrise and the Garden at the same time",
+            "label": "Try to keep both the sunrise and the Garden",
             "effects": {
               "trust": -4,
               "city": -5,
@@ -14005,7 +14141,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Ascend the Throne of Envy beside her",
+            "label": "Ascend beside Satella on Envy's throne",
             "effects": {
               "trust": 1,
               "city": 2,
@@ -14102,7 +14238,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Have Crusch's knights escort the wounded to the upper ward",
+            "label": "Have Crusch's knights escort the wounded",
             "effects": {
               "trust": 3,
               "city": 2,
@@ -14118,7 +14254,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Ask her to hold the bridge while you spring the canal trap",
+            "label": "Ask her to hold the bridge for the trap",
             "effects": {
               "trust": -2,
               "city": -2,
@@ -14147,7 +14283,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Drop your hand—flush the Cult vanguard into the lower basin",
+            "label": "Flush the Cult vanguard into the basin",
             "effects": {
               "trust": -2,
               "city": 3,
@@ -14163,7 +14299,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Delay half a beat so the shelter bridge stays dry",
+            "label": "Delay so the shelter bridge stays dry",
             "effects": {
               "trust": 2,
               "city": -2,
@@ -14208,7 +14344,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Check on Beatrice's mana reserve before the double assault",
+            "label": "Check Beatrice's mana before the assault",
             "effects": {
               "trust": 2,
               "city": -2,
@@ -14237,7 +14373,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Press the opening and shatter Lion's Heart for good",
+            "label": "Press in and shatter Lion's Heart",
             "effects": {
               "trust": -2,
               "city": 3,
@@ -14253,7 +14389,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Pull Emilia clear the instant the vault begins to fall",
+            "label": "Pull Emilia clear as the vault falls",
             "effects": {
               "trust": 3,
               "city": -2,
@@ -14282,7 +14418,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Lock the Shamak prism and sever her escape route",
+            "label": "Lock the Shamak prism and cut her escape",
             "effects": {
               "trust": 2,
               "city": 2,
@@ -14298,7 +14434,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Use the Archbishop's own ruthless feint to break her focus",
+            "label": "Turn the Archbishop's feint against Capella",
             "effects": {
               "trust": -3,
               "city": 2,
@@ -14327,7 +14463,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Lean on Beatrice for one breath—then stand for the final test",
+            "label": "Lean on Beatrice, then stand for the test",
             "effects": {
               "trust": 2,
               "city": -1,
@@ -14343,7 +14479,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Force your gate open alone to keep the timelines stitched",
+            "label": "Force your gate open to stitch the timelines",
             "effects": {
               "trust": -5,
               "city": -5,
@@ -14372,7 +14508,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Meet her gaze: 'They don't need to know. They just need to live'",
+            "label": "Tell her they only need to live",
             "effects": {
               "trust": -1,
               "city": 2,
@@ -14388,7 +14524,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Acknowledge the scars—and refuse to let them turn you cold",
+            "label": "Keep the scars from turning you cold",
             "effects": {
               "trust": 2,
               "city": -1,
@@ -14424,7 +14560,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Carry the weight alone and take one more step toward the light",
+            "label": "Carry the weight one more step toward light",
             "effects": {
               "trust": 1,
               "city": 1,
@@ -14440,7 +14576,7 @@
             "unlockAchievement": null
           },
           "right": {
-            "label": "Drop to your knees and surrender to the quiet dark",
+            "label": "Kneel and surrender to the quiet dark",
             "effects": {
               "trust": -5,
               "city": -4,
@@ -14476,7 +14612,7 @@
           "requiresFlags": [],
           "forbidsFlags": [],
           "left": {
-            "label": "Tuck your scarred hands in your pockets and smile back",
+            "label": "Hide your scarred hands and smile back",
             "effects": {
               "trust": 2,
               "city": 1,

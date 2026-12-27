@@ -15,6 +15,7 @@ interface Manifest {
     danger_heartbeat: string;
     card_flip: string;
     rain_ambience: string;
+    loop_rbd: string;
   };
 }
 
@@ -27,6 +28,8 @@ let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let muted = false;
 let rainOn = false;
+let voicesOn = true;
+let sfxOn = true;
 let hardwareUnlocked = false;
 const buffers = new Map<string, AudioBuffer>();
 const loading = new Map<string, Promise<AudioBuffer | null>>();
@@ -171,7 +174,7 @@ function playFallback(channel: Channel, file: string, gain: number, loop: boolea
 }
 
 function play(channel: Channel, file: string, gain: number, loop = false): void {
-  if (muted) return;
+  if (muted || !channelOpen(channel)) return;
   const audio = context();
   if (!audio || !master) {
     playFallback(channel, file, gain, loop);
@@ -221,6 +224,17 @@ export function setRain(on: boolean): void {
   syncRain();
 }
 
+export function setChannels(voices: boolean, sfx: boolean): void {
+  voicesOn = voices;
+  sfxOn = sfx;
+}
+
+function channelOpen(channel: Channel): boolean {
+  if (channel === "voice") return voicesOn;
+  if (channel === "rain") return true;
+  return sfxOn;
+}
+
 export function playFlip(): void {
   if (muted) return;
   whenReady(() => {
@@ -253,8 +267,12 @@ const MOOD_FALLBACK: Record<VoiceMood, VoiceMood[]> = {
   boss: ["boss", "grim", "tense", "calm"],
 };
 
-export function playArt(art: string, onClip?: (file: string) => void, mood?: VoiceMood): void {
-  if (muted) return;
+export function clipSeconds(file: string): number {
+  return buffers.get(file)?.duration ?? 2.8;
+}
+
+export function playArt(art: string, onClip?: (file: string, seconds: number) => void, mood?: VoiceMood): void {
+  if (muted || !voicesOn) return;
   whenReady(() => {
     if (!manifest) return;
     const clips = manifest.voices[art] ?? [];
@@ -274,7 +292,7 @@ export function playArt(art: string, onClip?: (file: string) => void, mood?: Voi
     const pick = pool[Math.floor(Math.random() * pool.length)] ?? clips[0]!;
     lastClip[art] = pick;
     play("voice", pick, 1);
-    onClip?.(pick);
+    onClip?.(pick, clipSeconds(pick));
   });
 }
 
@@ -291,6 +309,14 @@ export function playDeath(): void {
   if (muted) return;
   whenReady(() => {
     if (manifest) play("sting", manifest.sfx.death_rbd, 1);
+  });
+}
+
+export function playLoop(): void {
+  stop("voice");
+  if (muted) return;
+  whenReady(() => {
+    if (manifest?.sfx.loop_rbd) play("sting", manifest.sfx.loop_rbd, 1);
   });
 }
 

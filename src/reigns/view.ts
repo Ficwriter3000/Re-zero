@@ -63,13 +63,24 @@ function dots(delta: number): { text: string; big: boolean } {
   return { text: count ? "●".repeat(count) : "", big: Math.abs(delta) >= 10 };
 }
 
+const METER_ICON: Record<string, string> = { trust: "♥", city: "⌂", miasma: "☠", control: "◆" };
+
 function meterRow(run: Run, left: Choice, right: Choice): HTMLElement {
   const row = el("div", "meters");
   for (const meter of METERS) {
     const node = el("div", "meter");
     node.dataset.meter = meter.id;
     const value = run.meters[meter.id];
-    node.append(el("span", "meter-label", meter.label));
+    const critical = value <= 20 || value >= 80;
+    node.classList.toggle("critical", critical);
+    node.setAttribute("role", "progressbar");
+    node.setAttribute("aria-valuemin", "0");
+    node.setAttribute("aria-valuemax", "100");
+    node.setAttribute("aria-valuenow", String(value));
+    node.setAttribute("aria-label", `${meter.label} ${value}`);
+    const label = el("span", "meter-label");
+    label.append(el("span", "meter-icon", METER_ICON[meter.id] ?? "•"), document.createTextNode(meter.label));
+    node.append(label);
     const bar = el("span", "bar");
     const fill = el("span", "fill");
     fill.style.width = `${value}%`;
@@ -119,6 +130,13 @@ export function fullscreenButton(): HTMLButtonElement | null {
   return node;
 }
 
+function toggleRow(act: string, label: string, on: boolean): HTMLButtonElement {
+  const node = button(act, label);
+  node.setAttribute("role", "menuitem");
+  node.append(el("span", `pill ${on ? "on" : ""}`, on ? "On" : "Off"));
+  return node;
+}
+
 function moreMenu(meta: Meta, open: boolean): HTMLElement {
   const wrap = el("div", "more-wrap");
   const more = button("more", "⋯");
@@ -128,18 +146,29 @@ function moreMenu(meta: Meta, open: boolean): HTMLElement {
   more.classList.toggle("on", open);
   wrap.append(more);
   if (!open) return wrap;
-  const menu = el("div", "more-menu");
-  menu.setAttribute("role", "menu");
-  const routes = button("routes", "Routes");
-  routes.setAttribute("role", "menuitem");
-  const cc = button("cc", "Subtitles (CC)");
-  cc.setAttribute("role", "menuitem");
-  cc.append(el("span", `pill ${meta.cc ? "on" : ""}`, meta.cc ? "On" : "Off"));
-  const rain = button("rain", "Rain Ambience");
-  rain.setAttribute("role", "menuitem");
-  rain.append(el("span", `pill ${meta.rain ? "on" : ""}`, meta.rain ? "On" : "Off"));
-  menu.append(routes, cc, rain);
-  wrap.append(menu);
+  const sheet = el("div", "sheet");
+  sheet.setAttribute("role", "dialog");
+  sheet.setAttribute("aria-modal", "true");
+  sheet.setAttribute("aria-label", "More");
+  sheet.dataset.backdrop = "sheet";
+  const panel = el("div", "sheet-panel");
+  panel.setAttribute("role", "menu");
+  const close = button("more", "Close");
+  panel.append(
+    button("routes", "Routes"),
+    toggleRow("cc", "Subtitles (CC)", meta.cc),
+    toggleRow("voices", "Voices", meta.voices),
+    toggleRow("sfx", "Sound Effects", meta.sfx),
+    toggleRow("rain", "Rain", meta.rain),
+    button("dossier", "Dossier"),
+    button("achievements", "Achievements"),
+    button("export-save", "Export Save"),
+    button("import-save", "Import Save"),
+    button("credits", "Credits"),
+    close,
+  );
+  sheet.append(panel);
+  wrap.append(sheet);
   return wrap;
 }
 
@@ -170,13 +199,16 @@ export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
   if (run.toast.length > 42) stage.classList.add("ability-hit");
 
   if (run.phase === "death") {
+    stage.classList.add("death");
     const death = deathOf(run);
     const lines = [death ? `${death.title}. ${death.epitaph}` : "The hour takes you."];
     if (run.freshDeath) lines.push("A new death is kept in the collection.");
     if (death?.hint) lines.push(death.hint);
     else if (run.freshMemory) lines.push(`What you learned: ${memoryHint(run.freshMemory)}`);
     stage.append(el("p", "prompt", lines.join(" ")));
-    stage.append(picture(death?.art ?? "shadow", death?.title ?? "Return"));
+    const deathCard = picture(death?.art ?? "shadow", death?.title ?? "Return");
+    deathCard.classList.add("portrait");
+    stage.append(deathCard);
     const controls = el("div", "choices single");
     controls.append(button("return", "Return by Death"), button("save-card", "Save Card"));
     stage.append(controls);
@@ -189,7 +221,9 @@ export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
     const mode = MODES[run.modeId];
     stage.append(el("p", "where", mode?.title ?? "Priestella"));
     stage.append(el("h2", "ending-title", ending?.title ?? "The hour closes"));
-    stage.append(picture(ending?.art ?? "shadow", ending?.title ?? "Ending"));
+    const endingCard = picture(ending?.art ?? "shadow", ending?.title ?? "Ending");
+    endingCard.classList.add("portrait");
+    stage.append(endingCard);
     const copy = el("div", "epilogue-copy");
     const paragraphs = (ending?.text ?? "").split(/\n\n+/).filter(Boolean);
     for (const paragraph of paragraphs) copy.append(el("p", "", paragraph));
@@ -248,7 +282,7 @@ export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
   tilt.classList.add("deal");
   tilt.dataset.swipeCard = card.id;
   const preview = (side: "left" | "right", choice: Choice) => {
-    const node = el("div", `preview ${side}${choice.isLoopMemory ? " lore" : ""}`, choice.label);
+    const node = el("div", `preview stamp ${side}${choice.isLoopMemory ? " lore" : ""}`, choice.label);
     tilt.append(node);
   };
   preview("left", left);
@@ -282,14 +316,23 @@ function moodFor(run: Run): string {
   return "night";
 }
 
+const MODE_ART: Record<string, string> = {
+  "six-days": "subaru",
+  "dark-strategist": "anastasia",
+  "archbishop-pride": "capella",
+  "zeroeth-loop": "satella",
+};
+
 export function menuView(meta: Meta, offlineReady = false, confirmNew = ""): HTMLElement {
   const screen = el("div", "title menu");
   const embers = document.createElement("canvas");
   embers.className = "embers";
   screen.append(embers);
+  const head = el("header", "menu-head");
+  head.append(el("p", "kicker", "Priestella"));
   const fs = fullscreenButton();
-  if (fs) screen.append(fs);
-  screen.append(el("p", "kicker", "Priestella"));
+  if (fs) head.append(fs);
+  screen.append(head);
   screen.append(el("h1", "", "Shared Sorrow"));
   screen.append(el("p", "lede", "Four campaigns. One city. The bell remembers."));
   const summary = el("div", "summary");
@@ -299,18 +342,17 @@ export function menuView(meta: Meta, offlineReady = false, confirmNew = ""): HTM
     el("span", "", `Achievements ${meta.achievements.length}/${ACHIEVEMENTS.length}`),
   );
   screen.append(summary);
-  const saved = MODE_IDS.find((id) => meta.saves[id]);
-  if (saved) {
-    const resume = button("continue", `Resume Run · ${MODES[saved]!.title}`, { mode: saved });
-    resume.classList.add("resume");
-    screen.append(resume);
-  }
   const modes = el("div", "modes");
   const cleared = MAIN_MODES.filter((id) => endingsOf(id).some((ending) => meta.endings.includes(ending.id))).length;
   const zeroOpen = meta.zeroethUnlocked || cleared >= MAIN_MODES.length;
   for (const id of MODE_IDS) {
     const mode = MODES[id]!;
     const card = el("article", `mode ${id}`);
+    const portrait = document.createElement("img");
+    portrait.className = "mode-thumb";
+    portrait.src = art(MODE_ART[id] ?? "subaru");
+    portrait.alt = "";
+    card.append(portrait);
     card.append(el("p", "kicker", mode.subtitle));
     card.append(el("h2", "", mode.title));
     card.append(el("p", "", mode.blurb));
@@ -320,7 +362,9 @@ export function menuView(meta: Meta, offlineReady = false, confirmNew = ""): HTM
     const actions = el("div", "mode-actions");
     if (mode.secret && !zeroOpen) {
       card.append(el("p", "stats", `${cleared}/${MAIN_MODES.length} campaigns cleared`));
-      actions.append(button("unlock-zero", "Unlock Now"));
+      const skip = button("unlock-zero", "Skip Unlock");
+      skip.classList.add("skip-unlock");
+      actions.append(skip);
     } else {
       if (meta.saves[id]) actions.append(button("continue", "Continue", { mode: id }));
       if (confirmNew === id) {
@@ -328,6 +372,7 @@ export function menuView(meta: Meta, offlineReady = false, confirmNew = ""): HTM
       } else actions.append(button("new", meta.saves[id] ? "New Loop" : "Begin", { mode: id }));
     }
     card.append(actions);
+    if (mode.secret && !zeroOpen) card.append(el("p", "skip-note", "Optional shortcut — normally unlocked after completing the 3 main routes"));
     modes.append(card);
   }
   screen.append(modes);
@@ -341,6 +386,8 @@ export function menuView(meta: Meta, offlineReady = false, confirmNew = ""): HTM
     soundButton(meta),
     button("help", "Help"),
     button("credits", "Credits"),
+    button("export-save", "Export Save"),
+    button("import-save", "Import Save"),
   );
   screen.append(links);
   if (offlineReady) screen.append(el("p", "offline", "Offline Ready ✓"));
@@ -350,6 +397,10 @@ export function menuView(meta: Meta, offlineReady = false, confirmNew = ""): HTM
 function modal(title: string, body: HTMLElement): HTMLElement {
   const overlay = el("div", "modal");
   overlay.dataset.backdrop = "1";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", title);
+  overlay.tabIndex = -1;
   const head = el("header", "modal-head");
   const close = button("back", "✕");
   close.setAttribute("aria-label", "Close");
@@ -368,6 +419,7 @@ export function creditsView(): HTMLElement {
     el("p", "", "VOICEVOX: Japanese voice lines were generated with VOICEVOX. Follow the VOICEVOX terms for each speaker credit when redistributing those clips."),
     el("p", "", "Shared Sorrow is an unofficial adult fan project. It is not affiliated with, endorsed by, or sponsored by the creators of Re:Zero − Starting Life in Another World."),
     el("p", "", "Card art, story, and interface are original to this fan project. Character names and the world of Lugunica belong to their respective rights holders."),
+    el("p", "", "The Return-by-Death loop sting is an original synthesized effect made for this project: a stopped heartbeat, a reversed chime, and a rewinding tick. It is not taken from the anime soundtrack."),
   );
   return modal("Credits", body);
 }

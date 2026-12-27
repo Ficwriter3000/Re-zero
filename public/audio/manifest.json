@@ -177,6 +177,108 @@
     ],
     "flooded_square": [
       "canal_1.mp3"
+    ],
+    "number_184": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "kiritaka": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "weeping_baker": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "changed_watchman": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "watch_captain": [
+      "guard_1.mp3",
+      "guard_2.mp3",
+      "guard_3.mp3",
+      "guard_4.mp3"
+    ],
+    "watch_commander": [
+      "guard_1.mp3",
+      "guard_2.mp3",
+      "guard_3.mp3",
+      "guard_4.mp3"
+    ],
+    "garrison_commander": [
+      "guard_1.mp3",
+      "guard_2.mp3",
+      "guard_3.mp3",
+      "guard_4.mp3"
+    ],
+    "city_watch": [
+      "guard_1.mp3",
+      "guard_2.mp3",
+      "guard_3.mp3",
+      "guard_4.mp3"
+    ],
+    "wounded_cultist": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "spared_cultist": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "cult_messenger": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "cult_vanguard": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "tower_guard": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "shelter_crowd": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "refugee_crowd": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "panicking_crowd": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "silent_crowd": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
     ]
   },
   "art": {
@@ -356,6 +458,108 @@
     ],
     "flooded_square": [
       "canal_1.mp3"
+    ],
+    "number_184": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "kiritaka": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "weeping_baker": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "changed_watchman": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "watch_captain": [
+      "guard_1.mp3",
+      "guard_2.mp3",
+      "guard_3.mp3",
+      "guard_4.mp3"
+    ],
+    "watch_commander": [
+      "guard_1.mp3",
+      "guard_2.mp3",
+      "guard_3.mp3",
+      "guard_4.mp3"
+    ],
+    "garrison_commander": [
+      "guard_1.mp3",
+      "guard_2.mp3",
+      "guard_3.mp3",
+      "guard_4.mp3"
+    ],
+    "city_watch": [
+      "guard_1.mp3",
+      "guard_2.mp3",
+      "guard_3.mp3",
+      "guard_4.mp3"
+    ],
+    "wounded_cultist": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "spared_cultist": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "cult_messenger": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "cult_vanguard": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "tower_guard": [
+      "cultist_1.mp3",
+      "cultist_2.mp3",
+      "cultist_3.mp3",
+      "cultist_4.mp3"
+    ],
+    "shelter_crowd": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "refugee_crowd": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "panicking_crowd": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
+    ],
+    "silent_crowd": [
+      "citizen_1.mp3",
+      "citizen_2.mp3",
+      "citizen_3.mp3",
+      "citizen_4.mp3"
     ]
   },
   "lines": {
@@ -728,7 +932,8 @@
     "archbishop_sting": "archbishop_sting.mp3",
     "danger_heartbeat": "danger_heartbeat.mp3",
     "card_flip": "card_flip.mp3",
-    "rain_ambience": "rain_ambience.mp3"
+    "rain_ambience": "rain_ambience.mp3",
+    "loop_rbd": "loop_rbd.mp3"
   },
   "moods": {
     "julius_1.mp3": "tense",

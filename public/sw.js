@@ -2,9 +2,17 @@ const CACHE = "__CACHE_VERSION__";
 const ASSET_VERSION = "__ASSET_VERSION__";
 const CARDS = __CARD_ARTS__;
 
+function freshRequest(input) {
+  return new Request(input, { cache: "no-store" });
+}
+
+function isUpdateFile(url) {
+  return url.pathname.endsWith("/sw.js") || url.pathname.endsWith("/version.json");
+}
+
 async function cacheOne(cache, url) {
   try {
-    const response = await fetch(url);
+    const response = await fetch(freshRequest(url));
     if (response.ok && response.status !== 206) {
       await cache.put(url, response);
       return true;
@@ -28,7 +36,7 @@ async function cacheShell() {
 
 async function mediaUrls() {
   const cards = CARDS.map((name) => `./cards/${name}.jpg?v=${ASSET_VERSION}`);
-  const manifest = await fetch(`./audio/manifest.json?v=${ASSET_VERSION}`).then((res) => res.json());
+  const manifest = await fetch(freshRequest(`./audio/manifest.json?v=${ASSET_VERSION}`)).then((res) => res.json());
   const clips = [...new Set([...(manifest.voices ? Object.values(manifest.voices).flat() : []), ...Object.values(manifest.sfx ?? {})])];
   return [...cards, ...clips.map((file) => `./audio/${file}?v=${ASSET_VERSION}`)];
 }
@@ -94,18 +102,22 @@ async function ranged(request, cached) {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (isUpdateFile(url)) {
+    event.respondWith(fetch(freshRequest(event.request)).catch(() => fetch(event.request)));
+    return;
+  }
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (isNavigation(event.request, url)) {
       try {
-        const fresh = await fetch(event.request);
+        const fresh = await fetch(freshRequest(event.request));
         if (fresh.ok) {
-          cache.put(event.request, fresh.clone());
           cache.put("./index.html", fresh.clone());
+          cache.put("./", fresh.clone());
         }
         return fresh;
       } catch {
-        return (await cache.match(event.request)) || (await cache.match("./index.html")) || (await cache.match("./")) || Response.error();
+        return (await cache.match("./index.html")) || (await cache.match("./")) || (await cache.match(event.request)) || Response.error();
       }
     }
     const key = url.pathname + url.search;
