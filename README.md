@@ -22,6 +22,7 @@ npm run dev
 npm run build
 npm run verify
 npm test
+npm run sim
 ```
 
 `npm run preview` serves the production build locally. Progress stays in this browser. The production build can install as an offline app.
