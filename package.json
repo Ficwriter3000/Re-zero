@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "verify": "tsx scripts/verify.ts",
-    "test": "tsx --test scripts/engine.test.ts"
+    "test": "tsx --test scripts/engine.test.ts",
+    "sim": "tsx scripts/sim.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

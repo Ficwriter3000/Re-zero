@@ -38,6 +38,9 @@ let offlineReady = false;
 let lastArchbishop = "";
 let confirmNew = "";
 let moreOpen = false;
+let notebookOpen = false;
+let dangerTipOpen = false;
+let overlayReturn: "menu" | "game" = "menu";
 
 function persist(): void {
   if (run && screen === "game" && modeId) {
@@ -59,9 +62,9 @@ function draw(): void {
   else if (screen === "endings") app.replaceChildren(endingsView(meta));
   else if (screen === "help") app.replaceChildren(helpView());
   else if (screen === "credits") app.replaceChildren(creditsView());
-  else if (screen === "routes") app.replaceChildren(routesView(meta, routeTab));
+  else if (screen === "routes") app.replaceChildren(routesView(meta, routeTab, run));
   else if (screen === "dossier") app.replaceChildren(dossierView(meta));
-  else if (screen === "game" && run) app.replaceChildren(gameView(run, meta, moreOpen));
+  else if (screen === "game" && run) app.replaceChildren(gameView(run, meta, moreOpen, notebookOpen, dangerTipOpen));
   else {
     app.replaceChildren(menuView(meta, offlineReady, confirmNew));
     if (saveNote) app.querySelector(".menu")?.append(elNote(saveNote));
@@ -131,6 +134,8 @@ function begin(id: string, fresh: boolean): void {
     }
   }
   screen = "game";
+  notebookOpen = false;
+  dangerTipOpen = Boolean(run && run.phase === "play" && !meta.dangerTipSeen && inDanger(run));
   persist();
   draw();
   setChannels(meta.voices, meta.sfx);
@@ -167,6 +172,17 @@ function speak(art: string): void {
     lastArchbishop = art;
   } else lastArchbishop = "";
   playArt(art, (file, seconds) => showSubs(file, seconds), voiceMood());
+}
+
+function inDanger(current: Run): boolean {
+  return (["trust", "city", "miasma", "control"] as const).some((key) => current.meters[key] <= 20 || current.meters[key] >= 80);
+}
+
+function enteredDanger(before: Run, after: Run): boolean {
+  return (["trust", "city", "miasma", "control"] as const).some((key) => {
+    const hot = (value: number) => value <= 20 || value >= 80;
+    return hot(after.meters[key]) && !hot(before.meters[key]);
+  });
 }
 
 function danger(before: Run, after: Run): boolean {
@@ -244,6 +260,10 @@ function afterSwipe(dir: "left" | "right"): void {
   meta.loops[run.modeId] = run.loop;
   playSwipe(dir);
   if (danger(before, run)) playHeartbeat();
+  if (phase === "play" && enteredDanger(before, run)) {
+    buzz(12);
+    if (!meta.dangerTipSeen) dangerTipOpen = true;
+  }
   if (phase === "death") {
     playDeath();
     buzz([12, 40, 12]);
@@ -360,7 +380,7 @@ let saveNote = "";
 let restoreFocus: HTMLElement | null = null;
 
 function exportSave(): void {
-  const payload = JSON.stringify({ schemaVersion: 10, meta }, null, 2);
+  const payload = JSON.stringify({ schemaVersion: 11, meta }, null, 2);
   const blob = new Blob([payload], { type: "application/json" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
@@ -450,8 +470,14 @@ function onClick(event: Event): void {
     draw();
     return;
   }
+  if (hit.dataset.backdrop === "notebook") {
+    notebookOpen = false;
+    draw();
+    return;
+  }
   if (hit.dataset.backdrop) {
-    screen = "menu";
+    screen = overlayReturn === "game" && run ? "game" : "menu";
+    overlayReturn = "menu";
     draw();
     return;
   }
@@ -498,7 +524,21 @@ function onClick(event: Event): void {
     return;
   }
   if (act === "back") {
-    screen = "menu";
+    screen = overlayReturn === "game" && run ? "game" : "menu";
+    overlayReturn = "menu";
+    draw();
+    return;
+  }
+  if (act === "notebook") {
+    notebookOpen = !notebookOpen;
+    moreOpen = false;
+    draw();
+    return;
+  }
+  if (act === "dismiss-danger") {
+    dangerTipOpen = false;
+    meta.dangerTipSeen = true;
+    persist();
     draw();
     return;
   }
@@ -561,7 +601,9 @@ function onClick(event: Event): void {
   }
   if (act === "deaths" || act === "achievements" || act === "endings" || act === "help" || act === "credits" || act === "routes" || act === "dossier") {
     moreOpen = false;
-    if (act === "routes" && screen === "game" && run) routeTab = run.modeId;
+    notebookOpen = false;
+    overlayReturn = screen === "game" && run ? "game" : "menu";
+    if (act === "routes" && run) routeTab = run.modeId;
     screen = act;
     draw();
     return;
@@ -740,8 +782,9 @@ window.addEventListener("keydown", (event) => {
     toggleFullscreen();
   }
   if (event.key === "Escape") {
-    if (moreOpen) {
+    if (moreOpen || notebookOpen) {
       moreOpen = false;
+      notebookOpen = false;
       draw();
       return;
     }

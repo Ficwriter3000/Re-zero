@@ -146,6 +146,15 @@ export interface Run {
   shamakArmed: boolean;
   storyVersion: number;
   trail: { art: string; label: string }[];
+  causes: Cause[];
+  meterFrac: Record<MeterId, number>;
+  step: number;
+}
+
+export interface Cause {
+  step: number;
+  weight: number;
+  text: string;
 }
 
 export interface Meta {
@@ -167,9 +176,47 @@ export interface Meta {
   sfx: boolean;
   schemaVersion: number;
   saves: Record<string, Run | null>;
+  dangerTipSeen: boolean;
 }
 
-export const SAVE_SCHEMA = 10;
+export const SAVE_SCHEMA = 11;
+
+export const METER_SCALE: Record<string, number> = {
+  "six-days": 0.85,
+  "dark-strategist": 0.66,
+  "archbishop-pride": 0.62,
+  "zeroeth-loop": 0.98,
+};
+
+const ROUTE_HINTS: Record<string, string> = {
+  "broken-bell": "Opens if you leave the hub toward the Clock Tower.",
+  "witchs-bargain": "Opens if you leave the hub toward City Hall.",
+  "forgotten-name": "A later split on the tower road, down into the canals.",
+  "broken-contract": "A later split on the City Hall road, away from the crypt.",
+  "heros-burden": "Reached by breaking off from the tower or City Hall and running.",
+  "iron-tyrant": "Opens if you seize the watch and the watergates.",
+  "sword-saints-hunt": "A later split if you abandon the tower or bolt from a trap.",
+  "contract-54": "Opens from the Cult road if you walk into the chapel.",
+  "silent-council": "Opens from the Cult road if you enter the Guild Hall.",
+  "ash-throne": "Opens on the Emilia road if you burn the city to the waterline.",
+  "bride-of-cult": "Opens on the Emilia road if you lock her in the tower.",
+  "reinhards-ruin": "Opens on the hero road if you spring the shelter traps.",
+  "garden-of-blood": "Opens on the hero road if you drain the chalice.",
+  "break-garden": "Opens if you refuse her hand at the last hub.",
+  "throne-of-envy": "Opens if you take her hand at the last hub.",
+  "final-morning": "A later split on the Garden road, if the camps unite.",
+};
+
+const CAST_NOTES: { flag: string; text: string }[] = [
+  { flag: "beatrice_broken", text: "Beatrice's contract is broken." },
+  { flag: "beatrice_drained", text: "Beatrice is drained." },
+  { flag: "beatrice_with_you", text: "Beatrice is with you." },
+  { flag: "emilia_captive", text: "Emilia is held captive." },
+  { flag: "emilia_warned", text: "Emilia was warned." },
+  { flag: "garfiel_with_you", text: "Garfiel is with you." },
+  { flag: "julius_saved", text: "Julius was saved." },
+  { flag: "wilhelm_spared", text: "Wilhelm was spared." },
+];
 
 export function emptyMeta(): Meta {
   return {
@@ -191,7 +238,76 @@ export function emptyMeta(): Meta {
     sfx: true,
     schemaVersion: SAVE_SCHEMA,
     saves: {},
+    dangerTipSeen: false,
   };
+}
+
+function emptyFrac(): Record<MeterId, number> {
+  return { trust: 0, city: 0, miasma: 0, control: 0 };
+}
+
+export function flagNote(flag: string): string {
+  return BADGES[flag]?.desc ?? `${flag.replaceAll("_", " ")} is marked on this loop.`;
+}
+
+export function routeHint(routeId: string): string {
+  return ROUTE_HINTS[routeId] ?? "A later choice at a crossroads opens this path.";
+}
+
+export function previewDelta(run: Run, meter: MeterId, delta: number): number {
+  if (!delta) return 0;
+  const scale = METER_SCALE[run.modeId] ?? 1;
+  const frac = (run.meterFrac?.[meter] ?? 0) + delta * scale;
+  return frac > 0 ? Math.floor(frac + 1e-9) : Math.ceil(frac - 1e-9);
+}
+
+function applyScaled(run: Run, meter: MeterId, delta: number): number {
+  if (!delta) return 0;
+  if (!run.meterFrac) run.meterFrac = emptyFrac();
+  const scale = METER_SCALE[run.modeId] ?? 1;
+  run.meterFrac[meter] = (run.meterFrac[meter] ?? 0) + delta * scale;
+  const applied = run.meterFrac[meter] > 0 ? Math.floor(run.meterFrac[meter] + 1e-9) : Math.ceil(run.meterFrac[meter] - 1e-9);
+  run.meterFrac[meter] -= applied;
+  return applied;
+}
+
+function noteCause(run: Run, weight: number, text: string): void {
+  if (!run.causes) run.causes = [];
+  run.causes.push({ step: run.step ?? 0, weight, text });
+  if (run.causes.length > 24) run.causes = run.causes.slice(-24);
+}
+
+export function whatLedHere(run: Run): string[] {
+  const causes = [...(run.causes ?? [])];
+  const ranked = causes.sort((a, b) => b.weight - a.weight || b.step - a.step).slice(0, 5);
+  const picked = ranked.sort((a, b) => a.step - b.step);
+  const lines = picked.map((cause) => cause.text);
+  if (lines.length >= 3) return lines.slice(0, 5);
+  return lines;
+}
+
+export function castStatus(run: Run): string[] {
+  const lines: string[] = [];
+  const seen = new Set<string>();
+  for (const note of CAST_NOTES) {
+    if (!run.flags.includes(note.flag)) continue;
+    if (note.flag === "beatrice_with_you" && (run.flags.includes("beatrice_broken") || run.flags.includes("beatrice_drained"))) continue;
+    if (seen.has(note.text)) continue;
+    seen.add(note.text);
+    lines.push(note.text);
+  }
+  return lines;
+}
+
+export function routeProgress(run: Run): { title: string; seen: number; total: number } | null {
+  const card = cardById(run, run.cardId);
+  const routeId = card?.routeId;
+  if (!routeId || routeId === "prologue" || routeId === "hub") return null;
+  const mode = modeOf(run);
+  const route = mode.routes.find((item) => item.id === routeId);
+  const cards = mode.cards.filter((item) => item.routeId === routeId);
+  const seen = cards.filter((item) => run.seen.includes(item.id)).length;
+  return { title: route?.title ?? routeId, seen, total: cards.length };
 }
 
 function modeOf(run: Run): ModeDef {
@@ -223,6 +339,9 @@ export function migrateRun(run: Run | null | undefined, modeId: string): Run | n
     trail: run.trail ?? [],
     providenceReveal: Boolean(run.providenceReveal),
     storyVersion: STORY_VERSION,
+    causes: run.causes ?? [],
+    meterFrac: { ...emptyFrac(), ...(run.meterFrac ?? {}) },
+    step: run.step ?? 0,
   };
 }
 
@@ -249,6 +368,7 @@ export function migrateMeta(parsed: Partial<Meta> | null | undefined): Meta {
     sfx: parsed.sfx ?? true,
     schemaVersion: SAVE_SCHEMA,
     saves,
+    dangerTipSeen: parsed.dangerTipSeen ?? false,
   };
 }
 
@@ -353,6 +473,9 @@ export function startRun(modeId: string, loop: number): Run {
     shamakArmed: false,
     storyVersion: STORY_VERSION,
     trail: [],
+    causes: [],
+    meterFrac: emptyFrac(),
+    step: 0,
   };
   const first = cardById(run, mode.startCardId) ?? mode.cards[0]!;
   show(run, first, false, null);
@@ -426,19 +549,35 @@ export function swipe(run: Run, meta: Meta, side: "left" | "right"): Run["phase"
   const ward = run.shamakArmed;
   run.shamakArmed = false;
   run.providenceReveal = false;
+  run.step = (run.step ?? 0) + 1;
+  const beforeMeters = { ...run.meters };
   for (const meter of METERS) {
     let delta = choice.effects[meter.id] ?? 0;
     if (ward && delta < 0) delta = Math.ceil(delta / 2);
-    run.meters[meter.id] = clamp(run.meters[meter.id] + delta);
+    const applied = applyScaled(run, meter.id, delta);
+    run.meters[meter.id] = clamp(run.meters[meter.id] + applied);
   }
   if (ward) {
     for (const meter of METERS) run.meters[meter.id] = Math.max(5, Math.min(95, run.meters[meter.id]));
   }
+  noteCause(run, 1, `You chose “${choice.label}”.`);
+  for (const meter of METERS) {
+    const swing = run.meters[meter.id] - beforeMeters[meter.id];
+    const now = run.meters[meter.id];
+    const entered = (now <= 20 || now >= 80) && beforeMeters[meter.id] > 20 && beforeMeters[meter.id] < 80;
+    if (Math.abs(swing) >= 4 || entered) {
+      const dir = swing > 0 ? "rose" : "fell";
+      noteCause(run, entered ? 5 : 4, `${meter.label} ${dir} sharply after you chose “${choice.label}”.`);
+    }
+  }
   for (const flag of choice.setFlags) {
     if (!run.flags.includes(flag)) run.flags.push(flag);
     if (!meta.seenFlags.includes(flag)) meta.seenFlags.push(flag);
+    const label = BADGES[flag]?.label ?? flag.replaceAll("_", " ");
+    noteCause(run, 3, `You chose “${choice.label}”, and ${label} took hold.`);
   }
   run.flags = run.flags.filter((flag) => !choice.clearFlags.includes(flag));
+  if (choice.queueCard) noteCause(run, 3, `You chose “${choice.label}”, and that choice set a later scene in motion.`);
   if (choice.isLoopMemory && !run.flags.includes("used_loop_memory")) run.flags.push("used_loop_memory");
   const titles = checkAchievements(meta, run);
   if (choice.unlockAchievement) unlock(meta, choice.unlockAchievement, titles);
@@ -475,6 +614,7 @@ export function swipe(run: Run, meta: Meta, side: "left" | "right"): Run["phase"
     const queued = cardById(run, due.cardId);
     if (queued && eligible(queued, run)) {
       show(run, queued, true, nextId);
+      markRouteSplit(run, card, choice);
       return run.phase;
     }
   }
@@ -486,7 +626,18 @@ export function swipe(run: Run, meta: Meta, side: "left" | "right"): Run["phase"
     return run.phase;
   }
   show(run, next, false, null);
+  markRouteSplit(run, card, choice);
   return run.phase;
+}
+
+function markRouteSplit(run: Run, from: Card, choice: Choice): void {
+  const next = cardById(run, run.cardId);
+  const routeId = next?.routeId;
+  if (!routeId || routeId === from.routeId || routeId === "prologue" || routeId === "hub") return;
+  const route = modeOf(run).routes.find((item) => item.id === routeId);
+  if (!route) return;
+  noteCause(run, 5, `The path split toward ${route.title} after you chose “${choice.label}”.`);
+  if (!run.toast) run.toast = `The path splits: ${route.title}`;
 }
 
 export function rebirth(run: Run): Run {
@@ -505,7 +656,7 @@ export function deathOf(run: Run): DeathDef | undefined {
 function choiceBreaksMeter(run: Run, choice: Choice): boolean {
   if (choice.deathId) return true;
   for (const meter of METERS) {
-    const next = clamp(run.meters[meter.id] + (choice.effects[meter.id] ?? 0));
+    const next = clamp(run.meters[meter.id] + previewDelta(run, meter.id, choice.effects[meter.id] ?? 0));
     if (next <= 0 || next >= 100) return true;
   }
   return false;
@@ -528,7 +679,7 @@ export function canUseShamak(run: Run, _meta?: Meta): boolean {
 
 export function choiceReveal(run: Run, choice: Choice): string {
   const bits = METERS.flatMap((meter) => {
-    const delta = choice.effects[meter.id] ?? 0;
+    const delta = previewDelta(run, meter.id, choice.effects[meter.id] ?? 0);
     return delta ? [`${meter.label} ${delta > 0 ? "+" : ""}${delta}`] : [];
   });
   if (choice.deathId || choiceBreaksMeter(run, choice)) bits.push("☠ LETHAL");

@@ -34,30 +34,22 @@ test("meter values clamp to 0 through 100", () => {
 test("meter extremes and scripted choices cause deaths", () => {
   for (const meter of METERS) {
     const low = fresh();
-    low.run.meters[meter.id] = 0;
-    // force the death check by taking a neutral-enough swipe after setting the meter via a choice path
-    low.run.meters[meter.id] = 1;
     const card = currentCard(low.run);
-    const side = (card.left.effects[meter.id] ?? 0) < 0 ? "left" : "right";
-    low.run.meters[meter.id] = Math.max(1, -(card[side].effects[meter.id] ?? 0));
-    if ((card[side].effects[meter.id] ?? 0) >= 0) low.run.meters[meter.id] = 0;
-    else {
-      swipe(low.run, low.meta, side);
+    const lowSide = (card.left.effects[meter.id] ?? 0) <= (card.right.effects[meter.id] ?? 0) ? "left" : "right";
+    low.run.meters[meter.id] = 0;
+    if ((card[lowSide].effects[meter.id] ?? 0) <= 0) {
+      swipe(low.run, low.meta, lowSide);
       assert.equal(low.run.phase, "death");
       assert.equal(low.run.deathId, meter.lowDeathId);
     }
     const high = fresh();
-    high.run.meters[meter.id] = 100;
     const highCard = currentCard(high.run);
-    const highSide = (highCard.left.effects[meter.id] ?? 0) > 0 ? "left" : "right";
-    if ((highCard[highSide].effects[meter.id] ?? 0) <= 0) high.run.meters[meter.id] = 100;
-    else high.run.meters[meter.id] = 100 - (highCard[highSide].effects[meter.id] ?? 0);
-    if (high.run.meters[meter.id] >= 100 || (highCard[highSide].effects[meter.id] ?? 0) > 0) {
+    const highSide = (highCard.left.effects[meter.id] ?? 0) >= (highCard.right.effects[meter.id] ?? 0) ? "left" : "right";
+    high.run.meters[meter.id] = 100;
+    if ((highCard[highSide].effects[meter.id] ?? 0) >= 0) {
       swipe(high.run, high.meta, highSide);
-      if (high.run.meters[meter.id] >= 100) {
-        assert.equal(high.run.phase, "death");
-        assert.equal(high.run.deathId, meter.highDeathId);
-      }
+      assert.equal(high.run.phase, "death");
+      assert.equal(high.run.deathId, meter.highDeathId);
     }
   }
 
@@ -132,7 +124,9 @@ test("saves migrate from v9 and survive export round-trip", () => {
     saves: { "six-days": run },
     rain: true,
   });
-  assert.equal(meta.schemaVersion, 10);
+  assert.equal(meta.schemaVersion, 11);
+  assert.deepEqual(meta.saves["six-days"]?.causes, []);
+  assert.equal(meta.dangerTipSeen, false);
   assert.equal(meta.voices, true);
   assert.equal(meta.saves["six-days"]?.cardId, run.cardId);
   const roundTrip = migrateMeta(JSON.parse(JSON.stringify(meta)) as Meta);
@@ -151,6 +145,17 @@ test("authority abilities apply their costs", () => {
   run.flags = ["beatrice_with_you"];
   assert.equal(useShamak(run, meta), true);
   assert.equal(run.meters.trust, 45);
+});
+
+test("a swipe records a cause and old saves gain empty history", () => {
+  const { run, meta } = fresh();
+  swipe(run, meta, "left");
+  assert.ok((run.causes ?? []).length > 0);
+  const legacy = { ...startRun("six-days", 1), causes: undefined, meterFrac: undefined, step: undefined } as unknown as Run;
+  const migrated = migrateRun(legacy, "six-days");
+  assert.ok(migrated);
+  assert.deepEqual(migrated!.causes, []);
+  assert.equal(migrated!.cardId, legacy.cardId);
 });
 
 test("every campaign ending is reachable from its start", async () => {

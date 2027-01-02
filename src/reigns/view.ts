@@ -15,6 +15,12 @@ import {
   endingOf,
   endingsOf,
   resolveChoice,
+  castStatus,
+  flagNote,
+  previewDelta,
+  routeHint,
+  routeProgress,
+  whatLedHere,
   type Choice,
   type Meta,
   type Run,
@@ -86,10 +92,12 @@ function meterRow(run: Run, left: Choice, right: Choice): HTMLElement {
     fill.style.width = `${value}%`;
     bar.append(fill);
     node.append(bar, el("b", "", String(value)));
-    const upDots = dots(right.effects[meter.id] ?? 0);
-    const downDots = dots(left.effects[meter.id] ?? 0);
-    const up = el("i", `dots ${tone(meter.id, value, right.effects[meter.id] ?? 0)}${upDots.big ? " big" : ""}`, upDots.text);
-    const down = el("i", `dots ${tone(meter.id, value, left.effects[meter.id] ?? 0)}${downDots.big ? " big" : ""}`, downDots.text);
+    const rightDelta = previewDelta(run, meter.id, right.effects[meter.id] ?? 0);
+    const leftDelta = previewDelta(run, meter.id, left.effects[meter.id] ?? 0);
+    const upDots = dots(rightDelta);
+    const downDots = dots(leftDelta);
+    const up = el("i", `dots ${tone(meter.id, value, rightDelta)}${upDots.big ? " big" : ""}`, upDots.text);
+    const down = el("i", `dots ${tone(meter.id, value, leftDelta)}${downDots.big ? " big" : ""}`, downDots.text);
     up.dataset.dot = "right";
     down.dataset.dot = "left";
     node.append(down, up);
@@ -177,7 +185,40 @@ function toast(text: string): HTMLElement | null {
   return el("div", text.length > 42 ? "toast react" : "toast", text);
 }
 
-export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
+function recapBlock(run: Run): HTMLElement {
+  const box = el("details", "recap");
+  box.append(el("summary", "", "What led here"));
+  const list = el("ol", "recap-list");
+  const lines = whatLedHere(run);
+  if (!lines.length) list.append(el("li", "", "This loop turned before a clear choice was kept."));
+  for (const line of lines) list.append(el("li", "", line));
+  box.append(list);
+  const cast = castStatus(run);
+  if (cast.length) box.append(el("p", "cast", cast.join(" ")));
+  return box;
+}
+
+function notebookSheet(run: Run, meta: Meta): HTMLElement {
+  const sheet = el("div", "sheet");
+  sheet.setAttribute("role", "dialog");
+  sheet.setAttribute("aria-modal", "true");
+  sheet.setAttribute("aria-label", "Notebook");
+  sheet.dataset.backdrop = "notebook";
+  const panel = el("div", "sheet-panel");
+  panel.append(el("h2", "sheet-title", "Notebook"));
+  const badges = activeBadges(run, meta);
+  if (!badges.length) panel.append(el("p", "", "No statuses are marked on this loop."));
+  for (const badge of badges) {
+    const row = el("article", "note");
+    row.append(el("strong", `badge ${badge.tone}`, badge.label), el("p", "", flagNote(badge.id)));
+    panel.append(row);
+  }
+  panel.append(button("notebook", "Close"));
+  sheet.append(panel);
+  return sheet;
+}
+
+export function gameView(run: Run, meta: Meta, moreOpen = false, notebookOpen = false, dangerTip = false): HTMLElement {
   const stage = el("div", "table");
   stage.dataset.mood = moodFor(run);
   const top = el("header", "top");
@@ -193,7 +234,7 @@ export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
   stage.append(top);
   const note = toast(run.toast);
   if (note && run.phase !== "ending") {
-    if (note.classList.contains("react")) note.classList.add("inline");
+    if (note.classList.contains("react") || run.phase === "death") note.classList.add("inline");
     stage.append(note);
   }
   if (run.toast.length > 42) stage.classList.add("ability-hit");
@@ -209,6 +250,7 @@ export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
     const deathCard = picture(death?.art ?? "shadow", death?.title ?? "Return");
     deathCard.classList.add("portrait");
     stage.append(deathCard);
+    stage.append(recapBlock(run));
     const controls = el("div", "choices single");
     controls.append(button("return", "Return by Death"), button("save-card", "Save Card"));
     stage.append(controls);
@@ -224,13 +266,14 @@ export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
     const endingCard = picture(ending?.art ?? "shadow", ending?.title ?? "Ending");
     endingCard.classList.add("portrait");
     stage.append(endingCard);
+    stage.append(recapBlock(run));
     const copy = el("div", "epilogue-copy");
     const paragraphs = (ending?.text ?? "").split(/\n\n+/).filter(Boolean);
     for (const paragraph of paragraphs) copy.append(el("p", "", paragraph));
     stage.append(copy);
     if (run.toast) stage.append(el("p", "unlocks", `Unlocked: ${run.toast}`));
     const controls = el("div", "choices single");
-    controls.append(button("save-card", "Save Card"), button("close-ending", "Close the book"));
+    controls.append(button("routes", "Route Map"), button("save-card", "Save Card"), button("close-ending", "Close the book"));
     stage.append(controls);
     return stage;
   }
@@ -240,12 +283,20 @@ export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
   const left = resolveChoice(card, "left", memories);
   const right = resolveChoice(card, "right", memories);
   stage.append(meterRow(run, left, right));
+  if (dangerTip) {
+    const tip = el("div", "danger-tip");
+    tip.append(el("p", "", "A meter in the red zone can break the loop. Ease it back before it hits 0 or 100."));
+    tip.append(button("dismiss-danger", "Got it"));
+    stage.append(tip);
+  }
   const badges = activeBadges(run, meta);
   if (badges.length) {
     const row = el("div", "badges");
     for (const badge of badges) {
-      const pill = el("span", `badge ${badge.tone}`, badge.label);
+      const pill = button("notebook", badge.label);
+      pill.className = `badge ${badge.tone}`;
       pill.title = badge.desc;
+      pill.setAttribute("aria-label", `${badge.label}. Open notebook`);
       row.append(pill);
     }
     stage.append(row);
@@ -299,6 +350,7 @@ export function gameView(run: Run, meta: Meta, moreOpen = false): HTMLElement {
     choiceButton("right", right, seen.includes(`${run.modeId}:${card.id}:right`), reveal ? choiceReveal(run, right) : ""),
   );
   stage.append(controls);
+  if (notebookOpen) stage.append(notebookSheet(run, meta));
   return stage;
 }
 
@@ -430,7 +482,7 @@ export function helpView(): HTMLElement {
     el("p", "", "Swipe the card, or tap Left and Right. A and D also choose."),
     el("p", "", "Meters break at 0 or 100. A death returns you to the start of the loop, and some deaths leave a memory."),
     el("p", "", "Invisible Providence and Beatrice's Shamak appear only when a card turns dangerous. Each can be spent once a loop, and each takes a price."),
-    el("p", "", "The More menu holds Routes, subtitles, and rain. F toggles fullscreen. Escape returns to the menu."),
+    el("p", "", "Tap a status badge to open the Notebook. The More menu holds Routes, subtitles, and rain. F toggles fullscreen. Escape returns to the menu."),
   );
   return modal("Help", body);
 }
@@ -499,7 +551,7 @@ export function endingsView(meta: Meta): HTMLElement {
   return modal(`Endings  ${meta.endings.length} / ${ENDING_TOTAL()}`, body);
 }
 
-export function routesView(meta: Meta, tab: string): HTMLElement {
+export function routesView(meta: Meta, tab: string, run: Run | null = null): HTMLElement {
   const modeId = MODES[tab] ? tab : MODE_IDS[0]!;
   const mode = MODES[modeId]!;
   const body = el("div", "route-map");
@@ -513,6 +565,11 @@ export function routesView(meta: Meta, tab: string): HTMLElement {
   const tree = el("div", "route-tree");
   const hub = el("div", "route-node hub-node");
   hub.append(el("strong", "", "Prologue / Hub"), el("span", "", mode.title));
+  if (run && run.modeId === modeId && run.phase === "play") {
+    const progress = routeProgress(run);
+    if (progress) hub.append(el("span", "route-progress", `${progress.title}: scene ${progress.seen} of ${progress.total}`));
+    else hub.append(el("span", "route-progress", "Still on the prologue or hub."));
+  }
   tree.append(hub);
   const known = meta.routes[modeId] ?? [];
   for (const route of mode.routes ?? []) {
@@ -529,7 +586,7 @@ export function routesView(meta: Meta, tab: string): HTMLElement {
       }
       node.append(chips);
     } else {
-      node.append(el("h3", "", "??? — Undiscovered Path"));
+      node.append(el("h3", "", "??? — Undiscovered Path"), el("p", "route-hint", routeHint(route.id)));
     }
     tree.append(node);
   }

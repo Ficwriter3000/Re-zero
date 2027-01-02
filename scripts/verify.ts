@@ -61,7 +61,7 @@ const swCards = [...sw.matchAll(/__CARD_ARTS__/g)];
 if (!swCards.length) throw new Error("sw.js missing card injection point");
 if (!sw.includes("version.json") || !sw.includes("no-store")) throw new Error("sw.js must bypass cache for updates");
 const versions = JSON.parse(readFileSync("version.json", "utf8")) as { cacheVersion?: string };
-if (versions.cacheVersion !== "shared-sorrow-v10.3") throw new Error("cache version");
+if (versions.cacheVersion !== "shared-sorrow-v11") throw new Error("cache version");
 for (const art of ["number_184", "kiritaka", "weeping_baker", "changed_watchman", "watch_captain", "watch_commander", "garrison_commander", "city_watch", "wounded_cultist", "spared_cultist", "cult_messenger", "cult_vanguard", "tower_guard", "shelter_crowd", "refugee_crowd", "panicking_crowd", "silent_crowd"]) {
   if (!existsSync(`public/cards/${art}.jpg`)) throw new Error(`missing new portrait ${art}`);
 }
