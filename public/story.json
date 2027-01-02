@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "title": "Shared Sorrow",
   "meters": [
     {
@@ -259,6 +259,21 @@
       "label": "Memory: Boiling Tar",
       "tone": "intel",
       "desc": "You remember how fast Capella's dragon blood turns bone into black slag."
+    },
+    "healing_vials_hoarded": {
+      "label": "Hoarded Healing Vials",
+      "tone": "curse",
+      "desc": "Otto bought every healing vial in the arcade for you. The city has no medicine left to sell."
+    },
+    "eastern_shelter_betrayed": {
+      "label": "Eastern Shelter Betrayed",
+      "tone": "curse",
+      "desc": "You gave Capella the eastern shelter's watch schedule."
+    },
+    "baker_stopped": {
+      "label": "Baker's Debt",
+      "tone": "ally",
+      "desc": "You disarmed a baker before Sirius's shared sorrow made him harm his daughter."
     }
   },
   "deaths": {
@@ -1221,14 +1236,42 @@
           "title": "Dawn Over the Canals",
           "art": "emilia",
           "tone": "triumph",
-          "text": "The last bronze bell dies into pale morning mist, and for the first time in six jagged loops, no scream answers it. Down by the third watergate, Reinhard stands spotless amid the shattered limestone of Regulus's cathedral while Garfiel hauls bloodied watchmen out of the sluiceway. Priestella is bruised, half-flooded, and reeking of wet ash and canal mud—yet its lanterns are still burning, and its people are breathing.\n\nEmilia finds you slumped on the damp stone steps of the Water Plum Inn, your tracksuit stiff with canal water and dried blood that nobody else remembers you spilling. Beatrice has not released your sleeve since the cathedral roof caved in; her small, cold fingers tremble only when she thinks you aren't looking, and her voice is hoarse from scolding you into staying awake.\n\nYou force a crooked grin, crack a terrible joke about needing a hot bath, and swallow the phantom iron crush still aching behind your ribs. No one in this sunlit plaza will ever count the corpses it took to buy this sunrise—and as Emilia laughs through her tears and leans her silver head against your shoulder, you decide that is a secret worth carrying to the grave alone."
+          "text": "The last bronze bell dies into pale morning mist, and for the first time in six jagged loops, no scream answers it. Down by the third watergate, Reinhard stands spotless amid the shattered limestone of Regulus's cathedral while Garfiel hauls bloodied watchmen out of the sluiceway. Priestella is bruised, half-flooded, and reeking of wet ash and canal mud—yet its lanterns are still burning, and its people are breathing.\n\nEmilia finds you slumped on the damp stone steps of the Water Plum Inn, your tracksuit stiff with canal water and dried blood that nobody else remembers you spilling. Beatrice has not released your sleeve since the cathedral roof caved in; her small, cold fingers tremble only when she thinks you aren't looking, and her voice is hoarse from scolding you into staying awake.\n\nYou force a crooked grin, crack a terrible joke about needing a hot bath, and swallow the phantom iron crush still aching behind your ribs. No one in this sunlit plaza will ever count the corpses it took to buy this sunrise—and as Emilia laughs through her tears and leans her silver head against your shoulder, you decide that is a secret worth carrying to the grave alone.",
+          "epilogues": [
+            {
+              "flag": "route_end_heros_burden",
+              "text": "Below the ruined cathedral, Regulus's former wives tear off their white veils and let the canal carry the silk away. Number 184 thanks Emilia on the steps, her voice no longer lowered for fear of Greed. Last night you held the third watergate until the flood withdrew; this morning Emilia, free at last, takes your hand and walks you along the whole canal without once looking over her shoulder."
+            },
+            {
+              "flag": "route_end_forgotten_name",
+              "text": "At the Third Ward wharf, mothers gather beside the refugee barges, calling children by names that still answer across the water. Julius limps up the bank, his white uniform reeking of burned cinnamon, and salutes you without a word. You spent the siege beneath the city hunting Ley Batenkaitos, and this dawn belongs to every person who woke remembering—and being remembered."
+            }
+          ]
         },
         "sd_quiet_hero": {
           "id": "sd_quiet_hero",
           "title": "The Quiet Hero",
           "art": "beatrice",
           "tone": "bittersweet",
-          "text": "They call it a miracle when the watergates finally hold and the Witch Cult scatters into the mist beyond the outer walls. Bards in the rebuilt taverns already sing of the Sword Saint's flash and the silver-haired candidate who froze the bridal chapel. Your name is barely a footnote—the bruised boy who happened to be standing near the right levers at the right seconds.\n\nOnly Beatrice knows why you flinch whenever a bronze bell chimes on the hour, or why you wake up clawing at your throat in a silent room. She sits on the edge of your cot with a damp cloth, her twin drills drooping, and mutters that you are the most infuriating contractor in four hundred years, I suppose. Downstairs, Emilia and Otto are laughing over warm soup, unburdened by the seven ways you watched them die.\n\nYou stare at the lantern light rippling across the ceiling like canal water and let the silence settle over your chest. Saving them never meant being whole afterward—it only meant making sure they never had to see the dark beneath the floorboards."
+          "text": "They call it a miracle when the watergates finally hold and the Witch Cult scatters into the mist beyond the outer walls. Bards in the rebuilt taverns already sing of the Sword Saint's flash and the silver-haired candidate who froze the bridal chapel. Your name is barely a footnote—the bruised boy who happened to be standing near the right levers at the right seconds.\n\nOnly Beatrice knows why you flinch whenever a bronze bell chimes on the hour, or why you wake up clawing at your throat in a silent room. She sits on the edge of your cot with a damp cloth, her twin drills drooping, and mutters that you are the most infuriating contractor in four hundred years, I suppose. Downstairs, Emilia and Otto are laughing over warm soup, unburdened by the seven ways you watched them die.\n\nYou stare at the lantern light rippling across the ceiling like canal water and let the silence settle over your chest. Saving them never meant being whole afterward—it only meant making sure they never had to see the dark beneath the floorboards.",
+          "epilogues": [
+            {
+              "flag": "route_end_heros_burden",
+              "text": "Reinhard brings you a white glove found beneath the cathedral rubble, and you knock it from his hand before you realize what it is. Regulus's former wives have left Priestella by separate barges, free at last. Greed is gone, the third watergate holds, and Emilia is safe—but whenever someone speaks softly of his rights, your body still braces as though the cathedral were falling around you."
+            },
+            {
+              "flag": "route_end_broken_bell",
+              "text": "Above the central plaza, the Clock Tower stands roofless, its shattered bronze clapper lying in the fountain. The Watch Captain sweeps away the scorched bandages and never mentions your name to the crowds below. You stayed in that burning belfry until Sirius's choir broke, and now other people's grief no longer floods your veins—yet when someone cries, your hands still reach for a chain that isn't there."
+            },
+            {
+              "flag": "route_end_forgotten_name",
+              "text": "At dusk, Julius comes to the inn still carrying the smell of the spice warehouses. He lays a list beside your cot: every passenger rescued from the refugee barges, written in his careful hand. You hunted Ley Batenkaitos beneath the canals while the city watched its towers burn. Each night as he leaves, Julius says his own name at the door as a quiet joke, and you always answer immediately."
+            },
+            {
+              "flag": "route_end_broken_contract",
+              "text": "Emilia laughs in the next room, her collarbone clear of the black veins that once crept toward her heart. You fasten your sleeves to the wrist before she enters, hiding whatever remains of Lust's curse. Those last days in the apothecary bought her life with the Forbidden Library's fire, burned through Beatrice's gate. Emilia thanks you for saving her, and you smile until the door closes behind her."
+            }
+          ]
         },
         "sd_witchs_bargain": {
           "id": "sd_witchs_bargain",
@@ -1372,7 +1415,11 @@
             ],
             "clearFlags": [],
             "nextCardId": "sd04",
-            "queueCard": null,
+            "queueCard": {
+              "cardId": "sd_echo_emilia",
+              "delay": 0,
+              "day": 3
+            },
             "deathId": null,
             "endingId": null,
             "unlockAchievement": null
@@ -1409,7 +1456,11 @@
               ],
               "clearFlags": [],
               "nextCardId": "sd04",
-              "queueCard": null,
+              "queueCard": {
+                "cardId": "sd_echo_emilia",
+                "delay": 0,
+                "day": 3
+              },
               "deathId": null,
               "endingId": null,
               "unlockAchievement": null,
@@ -1452,10 +1503,16 @@
               "miasma": 4,
               "control": 7
             },
-            "setFlags": [],
+            "setFlags": [
+              "healing_vials_hoarded"
+            ],
             "clearFlags": [],
             "nextCardId": "sd05",
-            "queueCard": null,
+            "queueCard": {
+              "cardId": "sd_echo_vials",
+              "delay": 0,
+              "day": 4
+            },
             "deathId": null,
             "endingId": null,
             "unlockAchievement": null
@@ -1909,10 +1966,16 @@
               "miasma": -3,
               "control": -4
             },
-            "setFlags": [],
+            "setFlags": [
+              "baker_stopped"
+            ],
             "clearFlags": [],
             "nextCardId": "sd_b03",
-            "queueCard": null,
+            "queueCard": {
+              "cardId": "sd_echo_baker",
+              "delay": 0,
+              "day": 3
+            },
             "deathId": null,
             "endingId": null,
             "unlockAchievement": null
@@ -2489,8 +2552,14 @@
               "miasma": 0,
               "control": 0
             },
-            "setFlags": [],
-            "clearFlags": [],
+            "setFlags": [
+              "route_end_broken_bell"
+            ],
+            "clearFlags": [
+              "route_end_heros_burden",
+              "route_end_forgotten_name",
+              "route_end_broken_contract"
+            ],
             "nextCardId": null,
             "queueCard": null,
             "deathId": null,
@@ -2505,8 +2574,14 @@
               "miasma": 0,
               "control": 0
             },
-            "setFlags": [],
-            "clearFlags": [],
+            "setFlags": [
+              "route_end_broken_bell"
+            ],
+            "clearFlags": [
+              "route_end_heros_burden",
+              "route_end_forgotten_name",
+              "route_end_broken_contract"
+            ],
             "nextCardId": null,
             "queueCard": null,
             "deathId": null,
@@ -2813,10 +2888,16 @@
               "miasma": 8,
               "control": 8
             },
-            "setFlags": [],
+            "setFlags": [
+              "eastern_shelter_betrayed"
+            ],
             "clearFlags": [],
             "nextCardId": "sd_w03",
-            "queueCard": null,
+            "queueCard": {
+              "cardId": "sd_echo_shelter",
+              "delay": 0,
+              "beforeCardId": "sd_w07"
+            },
             "deathId": null,
             "endingId": null,
             "unlockAchievement": null
@@ -3796,8 +3877,14 @@
               "miasma": 0,
               "control": 0
             },
-            "setFlags": [],
-            "clearFlags": [],
+            "setFlags": [
+              "route_end_broken_contract"
+            ],
+            "clearFlags": [
+              "route_end_heros_burden",
+              "route_end_forgotten_name",
+              "route_end_broken_bell"
+            ],
             "nextCardId": null,
             "queueCard": null,
             "deathId": null,
@@ -3812,8 +3899,14 @@
               "miasma": 0,
               "control": 0
             },
-            "setFlags": [],
-            "clearFlags": [],
+            "setFlags": [
+              "route_end_broken_contract"
+            ],
+            "clearFlags": [
+              "route_end_heros_burden",
+              "route_end_forgotten_name",
+              "route_end_broken_bell"
+            ],
             "nextCardId": null,
             "queueCard": null,
             "deathId": null,
@@ -4337,8 +4430,14 @@
               "miasma": 0,
               "control": 0
             },
-            "setFlags": [],
-            "clearFlags": [],
+            "setFlags": [
+              "route_end_forgotten_name"
+            ],
+            "clearFlags": [
+              "route_end_heros_burden",
+              "route_end_broken_bell",
+              "route_end_broken_contract"
+            ],
             "nextCardId": null,
             "queueCard": null,
             "deathId": null,
@@ -4353,8 +4452,14 @@
               "miasma": 0,
               "control": 0
             },
-            "setFlags": [],
-            "clearFlags": [],
+            "setFlags": [
+              "route_end_forgotten_name"
+            ],
+            "clearFlags": [
+              "route_end_heros_burden",
+              "route_end_broken_bell",
+              "route_end_broken_contract"
+            ],
             "nextCardId": null,
             "queueCard": null,
             "deathId": null,
@@ -5103,8 +5208,14 @@
               "miasma": 0,
               "control": 0
             },
-            "setFlags": [],
-            "clearFlags": [],
+            "setFlags": [
+              "route_end_heros_burden"
+            ],
+            "clearFlags": [
+              "route_end_forgotten_name",
+              "route_end_broken_bell",
+              "route_end_broken_contract"
+            ],
             "nextCardId": null,
             "queueCard": null,
             "deathId": null,
@@ -5119,12 +5230,210 @@
               "miasma": 0,
               "control": 0
             },
+            "setFlags": [
+              "route_end_heros_burden"
+            ],
+            "clearFlags": [
+              "route_end_forgotten_name",
+              "route_end_broken_bell",
+              "route_end_broken_contract"
+            ],
+            "nextCardId": null,
+            "queueCard": null,
+            "deathId": null,
+            "endingId": "sd_quiet_hero",
+            "unlockAchievement": null
+          },
+          "loopOverride": null
+        },
+        {
+          "id": "sd_echo_emilia",
+          "day": 3,
+          "routeId": "prologue",
+          "isHub": false,
+          "art": "reinhard",
+          "speaker": "Reinhard",
+          "location": "Canal Lock",
+          "prompt": "Reinhard unfolds a frost-stiffened map of Priestella's dry cellars. 'Lady Emilia prepared this with me before the bells rang. Her first instruction was to make sure you came inside too, Subaru.'",
+          "echo": "Because you warned Emilia…",
+          "requiresFlags": [
+            "emilia_warned"
+          ],
+          "forbidsFlags": [],
+          "left": {
+            "label": "Send the wounded to Emilia's cellars",
+            "effects": {
+              "trust": 6,
+              "city": 7,
+              "miasma": -3,
+              "control": -3
+            },
             "setFlags": [],
             "clearFlags": [],
             "nextCardId": null,
             "queueCard": null,
             "deathId": null,
-            "endingId": "sd_quiet_hero",
+            "endingId": null,
+            "unlockAchievement": null
+          },
+          "right": {
+            "label": "Keep the map and hunt from hiding",
+            "effects": {
+              "trust": -4,
+              "city": -3,
+              "miasma": 4,
+              "control": 7
+            },
+            "setFlags": [],
+            "clearFlags": [],
+            "nextCardId": null,
+            "queueCard": null,
+            "deathId": null,
+            "endingId": null,
+            "unlockAchievement": null
+          },
+          "loopOverride": null
+        },
+        {
+          "id": "sd_echo_vials",
+          "day": 4,
+          "routeId": "prologue",
+          "isHub": false,
+          "art": "otto",
+          "speaker": "Otto",
+          "location": "Merchant Arcade",
+          "prompt": "Otto slams his soaked ledger shut beside three locked crates. 'Natsuki-san, the shelters have run out of medicine. I kept your vials safe, just as you ordered—but now I'm ashamed to open my door.'",
+          "echo": "Because you had Otto buy every healing vial…",
+          "requiresFlags": [
+            "healing_vials_hoarded"
+          ],
+          "forbidsFlags": [],
+          "left": {
+            "label": "Give the stock to the shelters",
+            "effects": {
+              "trust": 7,
+              "city": 8,
+              "miasma": -4,
+              "control": -5
+            },
+            "setFlags": [],
+            "clearFlags": [],
+            "nextCardId": null,
+            "queueCard": null,
+            "deathId": null,
+            "endingId": null,
+            "unlockAchievement": null
+          },
+          "right": {
+            "label": "Reserve every vial for your allies",
+            "effects": {
+              "trust": -8,
+              "city": -6,
+              "miasma": 6,
+              "control": 7
+            },
+            "setFlags": [],
+            "clearFlags": [],
+            "nextCardId": null,
+            "queueCard": null,
+            "deathId": null,
+            "endingId": null,
+            "unlockAchievement": null
+          },
+          "loopOverride": null
+        },
+        {
+          "id": "sd_echo_shelter",
+          "day": 5,
+          "routeId": "witchs-bargain",
+          "isHub": false,
+          "art": "capella",
+          "speaker": "Capella",
+          "location": "Flooded Undercroft",
+          "prompt": "Capella rolls a watchman's brass whistle to your feet, giggling. 'Your schedule was perfect, little meat! My children walked right in when the guards changed.' Black flies hum from every crack in the walls.",
+          "echo": "Because you gave Capella the eastern shelter's watch schedule…",
+          "requiresFlags": [
+            "eastern_shelter_betrayed"
+          ],
+          "forbidsFlags": [],
+          "left": {
+            "label": "Demand Capella return the prisoners",
+            "effects": {
+              "trust": 6,
+              "city": 2,
+              "miasma": -4,
+              "control": -7
+            },
+            "setFlags": [],
+            "clearFlags": [],
+            "nextCardId": null,
+            "queueCard": null,
+            "deathId": null,
+            "endingId": null,
+            "unlockAchievement": null
+          },
+          "right": {
+            "label": "Ask what else Capella will pay",
+            "effects": {
+              "trust": -8,
+              "city": -5,
+              "miasma": 8,
+              "control": 8
+            },
+            "setFlags": [],
+            "clearFlags": [],
+            "nextCardId": null,
+            "queueCard": null,
+            "deathId": null,
+            "endingId": null,
+            "unlockAchievement": null
+          },
+          "loopOverride": null
+        },
+        {
+          "id": "sd_echo_baker",
+          "day": 3,
+          "routeId": "broken-bell",
+          "isHub": false,
+          "art": "weeping_baker",
+          "speaker": "Weeping Baker",
+          "location": "Central Plaza Bakery",
+          "prompt": "The baker presses a scorched loaf into your hands, then flinches from a kitchen knife on the table. 'My girl slept through the night. I didn't. I still hear that woman humming... but I remember your voice too.'",
+          "echo": "Because you took the cleaver from the baker…",
+          "requiresFlags": [
+            "baker_stopped"
+          ],
+          "forbidsFlags": [],
+          "left": {
+            "label": "Sit with him until his hands steady",
+            "effects": {
+              "trust": 6,
+              "city": 3,
+              "miasma": -5,
+              "control": -3
+            },
+            "setFlags": [],
+            "clearFlags": [],
+            "nextCardId": null,
+            "queueCard": null,
+            "deathId": null,
+            "endingId": null,
+            "unlockAchievement": null
+          },
+          "right": {
+            "label": "Send him to listen among her followers",
+            "effects": {
+              "trust": -5,
+              "city": 2,
+              "miasma": 5,
+              "control": 7
+            },
+            "setFlags": [],
+            "clearFlags": [],
+            "nextCardId": null,
+            "queueCard": null,
+            "deathId": null,
+            "endingId": null,
             "unlockAchievement": null
           },
           "loopOverride": null

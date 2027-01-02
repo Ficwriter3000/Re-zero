@@ -8,7 +8,7 @@ export interface Choice {
   setFlags: string[];
   clearFlags: string[];
   nextCardId: string | null;
-  queueCard: { cardId: string; delay: number } | null;
+  queueCard: { cardId: string; delay: number; day?: number; beforeCardId?: string } | null;
   deathId: string | null;
   endingId: string | null;
   unlockAchievement: string | null;
@@ -29,6 +29,7 @@ export interface Card {
   right: Choice;
   loopOverride: { requiresMemory: string; side: "left" | "right"; choice: Choice } | null;
   routeId?: string;
+  echo?: string;
   boss?: { name: string; subtitle: string; phase: number; totalPhases: number; threat: string };
 }
 
@@ -71,6 +72,7 @@ export interface EndingDef {
   art: string;
   tone: string;
   text: string;
+  epilogues?: { flag: string; text: string }[];
 }
 
 export interface Achievement {
@@ -130,7 +132,7 @@ export interface Run {
   meters: Record<MeterId, number>;
   flags: string[];
   seen: string[];
-  queues: { cardId: string; delay: number }[];
+  queues: { cardId: string; delay: number; day?: number; beforeCardId?: string }[];
   cardId: string;
   fromQueue: boolean;
   resumeId: string | null;
@@ -179,7 +181,7 @@ export interface Meta {
   dangerTipSeen: boolean;
 }
 
-export const SAVE_SCHEMA = 11;
+export const SAVE_SCHEMA = 12;
 
 export const METER_SCALE: Record<string, number> = {
   "six-days": 0.85,
@@ -389,10 +391,41 @@ function has(list: string[], flag: string): boolean {
 }
 
 export function eligible(card: Card, run: Run): boolean {
+  if (card.echo) return false;
   if (run.seen.includes(card.id)) return false;
   if (!card.requiresFlags.every((flag) => has(run.flags, flag))) return false;
   if (card.forbidsFlags.some((flag) => has(run.flags, flag))) return false;
   return true;
+}
+
+function echoReady(card: Card, run: Run): boolean {
+  if (!card.echo || run.seen.includes(card.id)) return false;
+  if (!card.requiresFlags.every((flag) => has(run.flags, flag))) return false;
+  if (card.forbidsFlags.some((flag) => has(run.flags, flag))) return false;
+  return true;
+}
+
+function takeDueEcho(run: Run, upcoming: Card): Card | null {
+  const at = run.queues.findIndex((item) => {
+    if (item.beforeCardId) return upcoming.id === item.beforeCardId;
+    if (item.day) return upcoming.day >= item.day;
+    return false;
+  });
+  if (at < 0) return null;
+  const due = run.queues.splice(at, 1)[0]!;
+  const card = cardById(run, due.cardId);
+  if (!card || !echoReady(card, run)) return null;
+  return card;
+}
+
+function showUpcoming(run: Run, upcoming: Card, fromQueue: boolean, resumeId: string | null): void {
+  const echo = takeDueEcho(run, upcoming);
+  if (echo) {
+    if (echo.echo) noteCause(run, 4, echo.echo);
+    show(run, echo, true, upcoming.id);
+    return;
+  }
+  show(run, upcoming, fromQueue, resumeId);
 }
 
 export function resolveChoice(card: Card, side: "left" | "right", memories: string[]): Choice {
@@ -573,8 +606,10 @@ export function swipe(run: Run, meta: Meta, side: "left" | "right"): Run["phase"
   for (const flag of choice.setFlags) {
     if (!run.flags.includes(flag)) run.flags.push(flag);
     if (!meta.seenFlags.includes(flag)) meta.seenFlags.push(flag);
-    const label = BADGES[flag]?.label ?? flag.replaceAll("_", " ");
-    noteCause(run, 3, `You chose “${choice.label}”, and ${label} took hold.`);
+    if (!flag.startsWith("route_end_")) {
+      const label = BADGES[flag]?.label ?? flag.replaceAll("_", " ");
+      noteCause(run, 3, `You chose “${choice.label}”, and ${label} took hold.`);
+    }
   }
   run.flags = run.flags.filter((flag) => !choice.clearFlags.includes(flag));
   if (choice.queueCard) noteCause(run, 3, `You chose “${choice.label}”, and that choice set a later scene in motion.`);
@@ -606,14 +641,23 @@ export function swipe(run: Run, meta: Meta, side: "left" | "right"): Run["phase"
     run.fromQueue = false;
     run.resumeId = null;
   }
-  for (const item of run.queues) item.delay -= 1;
-  if (choice.queueCard) run.queues.push({ cardId: choice.queueCard.cardId, delay: choice.queueCard.delay });
-  const dueAt = run.queues.findIndex((item) => item.delay <= 0);
+  for (const item of run.queues) {
+    if (!item.day && !item.beforeCardId) item.delay -= 1;
+  }
+  if (choice.queueCard) {
+    run.queues.push({
+      cardId: choice.queueCard.cardId,
+      delay: choice.queueCard.delay,
+      day: choice.queueCard.day,
+      beforeCardId: choice.queueCard.beforeCardId,
+    });
+  }
+  const dueAt = run.queues.findIndex((item) => !item.day && !item.beforeCardId && item.delay <= 0);
   if (dueAt >= 0) {
     const due = run.queues.splice(dueAt, 1)[0]!;
     const queued = cardById(run, due.cardId);
     if (queued && eligible(queued, run)) {
-      show(run, queued, true, nextId);
+      showUpcoming(run, queued, true, nextId);
       markRouteSplit(run, card, choice);
       return run.phase;
     }
@@ -625,7 +669,7 @@ export function swipe(run: Run, meta: Meta, side: "left" | "right"): Run["phase"
     run.toast = "The path closes. No eligible card remains.";
     return run.phase;
   }
-  show(run, next, false, null);
+  showUpcoming(run, next, false, null);
   markRouteSplit(run, card, choice);
   return run.phase;
 }
@@ -647,6 +691,13 @@ export function rebirth(run: Run): Run {
 
 export function endingOf(run: Run): EndingDef | undefined {
   return modeOf(run).endings[run.endingId];
+}
+
+export function endingText(run: Run): string {
+  const ending = endingOf(run);
+  if (!ending) return "";
+  const extra = ending.epilogues?.find((item) => run.flags.includes(item.flag));
+  return extra ? `${ending.text}\n\n${extra.text}` : ending.text;
 }
 
 export function deathOf(run: Run): DeathDef | undefined {

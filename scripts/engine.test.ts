@@ -9,6 +9,7 @@ import {
   checkAchievements,
   clampMeter,
   currentCard,
+  endingText,
   emptyMeta,
   migrateMeta,
   migrateRun,
@@ -124,7 +125,7 @@ test("saves migrate from v9 and survive export round-trip", () => {
     saves: { "six-days": run },
     rain: true,
   });
-  assert.equal(meta.schemaVersion, 11);
+  assert.equal(meta.schemaVersion, 12);
   assert.deepEqual(meta.saves["six-days"]?.causes, []);
   assert.equal(meta.dangerTipSeen, false);
   assert.equal(meta.voices, true);
@@ -156,6 +157,59 @@ test("a swipe records a cause and old saves gain empty history", () => {
   assert.ok(migrated);
   assert.deepEqual(migrated!.causes, []);
   assert.equal(migrated!.cardId, legacy.cardId);
+});
+
+test("day echoes appear before the target day and can share a day", () => {
+  const { run, meta } = fresh();
+  run.cardId = "sd_b06";
+  run.seen = ["sd_b06"];
+  run.flags = ["emilia_warned", "baker_stopped"];
+  run.queues = [
+    { cardId: "sd_echo_emilia", delay: 0, day: 3 },
+    { cardId: "sd_echo_baker", delay: 0, day: 3 },
+  ];
+  swipe(run, meta, "left");
+  assert.equal(run.cardId, "sd_echo_emilia");
+  assert.equal(run.resumeId, "sd_b07");
+  assert.ok(run.causes.some((cause) => cause.text.includes("Because you warned Emilia")));
+  swipe(run, meta, "left");
+  assert.equal(run.cardId, "sd_echo_baker");
+  assert.equal(run.resumeId, "sd_b07");
+  swipe(run, meta, "left");
+  assert.equal(run.cardId, "sd_b07");
+});
+
+test("the shelter echo waits for sd_w07 and a death drops a pending echo", () => {
+  const shelter = fresh();
+  shelter.run.cardId = "sd_w06";
+  shelter.run.seen = ["sd_w06"];
+  shelter.run.flags = ["eastern_shelter_betrayed"];
+  shelter.run.queues = [{ cardId: "sd_echo_shelter", delay: 0, beforeCardId: "sd_w07" }];
+  swipe(shelter.run, shelter.meta, "left");
+  assert.equal(shelter.run.cardId, "sd_echo_shelter");
+  assert.equal(shelter.run.resumeId, "sd_w07");
+
+  const doomed = fresh();
+  doomed.run.cardId = "sd03";
+  doomed.run.seen = ["sd03"];
+  doomed.run.queues = [{ cardId: "sd_echo_emilia", delay: 0, day: 3 }];
+  doomed.run.flags = ["emilia_warned"];
+  swipe(doomed.run, doomed.meta, "right");
+  assert.equal(doomed.run.phase, "death");
+  assert.equal(doomed.run.cardId, "sd03");
+});
+
+test("route flags append the matching ending paragraph", () => {
+  const run = startRun("six-days", 1);
+  run.phase = "ending";
+  run.endingId = "sd_quiet_hero";
+  run.flags = ["route_end_broken_bell"];
+  const text = endingText(run);
+  assert.match(text, /Clock Tower stands roofless/);
+  assert.doesNotMatch(text, /white glove/);
+  run.endingId = "sd_dawn_over_canals";
+  run.flags = ["route_end_forgotten_name"];
+  assert.match(endingText(run), /Ley Batenkaitos/);
 });
 
 test("every campaign ending is reachable from its start", async () => {

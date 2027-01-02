@@ -5,7 +5,7 @@ import { CARD_ARTS } from "../src/reigns/cards";
 type Choice = {
   label: string;
   nextCardId: string | null;
-  queueCard: { cardId: string; delay: number } | null;
+  queueCard: { cardId: string; delay: number; day?: number; beforeCardId?: string } | null;
   deathId: string | null;
   endingId: string | null;
   setFlags?: string[];
@@ -20,6 +20,8 @@ type Card = {
   left: Choice;
   right: Choice;
   loopOverride: { requiresMemory: string; choice: Choice } | null;
+  day: number;
+  echo?: string;
 };
 
 const publicStory = readFileSync("public/story.json", "utf8");
@@ -61,7 +63,7 @@ const swCards = [...sw.matchAll(/__CARD_ARTS__/g)];
 if (!swCards.length) throw new Error("sw.js missing card injection point");
 if (!sw.includes("version.json") || !sw.includes("no-store")) throw new Error("sw.js must bypass cache for updates");
 const versions = JSON.parse(readFileSync("version.json", "utf8")) as { cacheVersion?: string };
-if (versions.cacheVersion !== "shared-sorrow-v11") throw new Error("cache version");
+if (versions.cacheVersion !== "shared-sorrow-v12") throw new Error("cache version");
 for (const art of ["number_184", "kiritaka", "weeping_baker", "changed_watchman", "watch_captain", "watch_commander", "garrison_commander", "city_watch", "wounded_cultist", "spared_cultist", "cult_messenger", "cult_vanguard", "tower_guard", "shelter_crowd", "refugee_crowd", "panicking_crowd", "silent_crowd"]) {
   if (!existsSync(`public/cards/${art}.jpg`)) throw new Error(`missing new portrait ${art}`);
 }
@@ -86,6 +88,7 @@ for (const death of Object.values(story.deaths)) {
 }
 
 function eligibleCard(card: Card, flags: Set<string>, seen: Set<string>): boolean {
+  if (card.echo) return false;
   if (seen.has(card.id)) return false;
   if (!card.requiresFlags.every((flag) => flags.has(flag))) return false;
   if (card.forbidsFlags.some((flag) => flags.has(flag))) return false;
@@ -97,7 +100,7 @@ function reachEndings(modeId: string): Set<string> {
   const byId = new Map(mode.cards.map((card) => [card.id, card]));
   const start = MODES[modeId]!.startCardId;
   const reached = new Set<string>();
-  const queue: { cardId: string; flags: string[]; seen: string[]; pending: { cardId: string; delay: number }[]; resume: string | null }[] = [
+  const queue: { cardId: string; flags: string[]; seen: string[]; pending: { cardId: string; delay: number; day?: number; beforeCardId?: string }[]; resume: string | null }[] = [
     { cardId: start, flags: [], seen: [start], pending: [], resume: null },
   ];
   const visited = new Set<string>();
@@ -106,7 +109,7 @@ function reachEndings(modeId: string): Set<string> {
     const key = `${state.cardId}|${state.flags.slice().sort().join(",")}|${state.seen.join(",")}|${state.pending.map((item) => `${item.cardId}:${item.delay}`).join(",")}|${state.resume ?? ""}`;
     if (visited.has(key)) continue;
     visited.add(key);
-    if (visited.size > 20000) throw new Error(`${modeId} reachability search overflow`);
+    if (visited.size > 250000) throw new Error(`${modeId} reachability search overflow`);
     const card = byId.get(state.cardId);
     if (!card) throw new Error(`${modeId} missing ${state.cardId}`);
     const choices = [card.left, card.right];
@@ -120,7 +123,7 @@ function reachEndings(modeId: string): Set<string> {
       const flags = new Set(state.flags);
       for (const flag of choice.setFlags ?? []) flags.add(flag);
       for (const flag of choice.clearFlags ?? []) flags.delete(flag);
-      const pending = state.pending.map((item) => ({ ...item, delay: item.delay - 1 }));
+      const pending = state.pending.map((item) => item.day || item.beforeCardId ? { ...item } : { ...item, delay: item.delay - 1 });
       if (choice.queueCard) pending.push({ ...choice.queueCard });
       let nextId = choice.nextCardId;
       if (state.resume) nextId = state.resume;
@@ -128,7 +131,7 @@ function reachEndings(modeId: string): Set<string> {
         const index = mode.cards.findIndex((item) => item.id === card.id);
         nextId = mode.cards[index + 1]?.id ?? mode.cards[mode.cards.length - 1]!.id;
       }
-      const due = pending.findIndex((item) => item.delay <= 0);
+      const due = pending.findIndex((item) => !item.day && !item.beforeCardId && item.delay <= 0);
       let resume = state.resume && !choice.nextCardId ? null : state.resume;
       if (state.resume) resume = null;
       let showId = nextId;
@@ -149,6 +152,17 @@ function reachEndings(modeId: string): Set<string> {
           ?? mode.cards.find((item) => eligibleCard(item, flags, new Set(state.seen)));
         if (!found) continue;
         showId = found.id;
+      }
+      const upcoming = byId.get(showId);
+      const echoAt = upcoming ? pending.findIndex((item) => item.beforeCardId ? upcoming.id === item.beforeCardId : Boolean(item.day && upcoming.day >= item.day)) : -1;
+      if (echoAt >= 0) {
+        const item = pending.splice(echoAt, 1)[0]!;
+        const echo = byId.get(item.cardId);
+        if (echo?.echo && !state.seen.includes(echo.id) && echo.requiresFlags.every((flag) => flags.has(flag))) {
+          resume = showId;
+          showId = echo.id;
+          fromQueue = true;
+        }
       }
       const seen = state.seen.includes(showId) ? state.seen : [...state.seen, showId];
       queue.push({ cardId: showId, flags: [...flags], seen, pending, resume });
@@ -200,6 +214,24 @@ for (const flag of Object.keys(BADGES)) {
     throw new Error(`memory never granted ${flag}`);
   }
 }
+
+const six = story.modes["six-days"]!;
+const sixById = new Map(six.cards.map((card) => [card.id, card]));
+for (const id of ["sd_echo_emilia", "sd_echo_vials", "sd_echo_shelter", "sd_echo_baker"]) {
+  const card = sixById.get(id);
+  if (!card?.echo) throw new Error(`missing echo card ${id}`);
+}
+if (sixById.get("sd03")?.left.queueCard?.cardId !== "sd_echo_emilia") throw new Error("sd03 echo hook");
+if (sixById.get("sd04")?.right.queueCard?.day !== 4) throw new Error("sd04 echo schedule");
+if (sixById.get("sd_w02")?.left.queueCard?.beforeCardId !== "sd_w07") throw new Error("shelter echo schedule");
+if (sixById.get("sd_b02")?.left.queueCard?.day !== 3) throw new Error("baker echo schedule");
+for (const [cardId, flag] of [["sd_h14", "route_end_heros_burden"], ["sd_g11", "route_end_forgotten_name"], ["sd_b14", "route_end_broken_bell"], ["sd_k11", "route_end_broken_contract"]] as const) {
+  const card = sixById.get(cardId);
+  if (!card?.left.setFlags?.includes(flag) || !card.right.setFlags?.includes(flag)) throw new Error(`${cardId} route flag`);
+}
+const dawn = six.endings.sd_dawn_over_canals as { epilogues?: { flag: string }[] };
+const quiet = six.endings.sd_quiet_hero as { epilogues?: { flag: string }[] };
+if (dawn.epilogues?.length !== 2 || quiet.epilogues?.length !== 4) throw new Error("route epilogues");
 
 if (!ACHIEVEMENTS.length || !DOSSIER.length) throw new Error("empty tables");
 if (!existsSync("public/audio/loop_rbd.mp3")) throw new Error("missing loop sting");

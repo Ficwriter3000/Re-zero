@@ -166,6 +166,7 @@ function voiceMood(): VoiceMood {
 
 function speak(art: string): void {
   playFlip();
+  if (run?.phase === "play" && currentCard(run).echo) return;
   const bishops = ["capella", "capella_alt", "regulus", "regulus_alt", "sirius", "gluttony"];
   if (bishops.includes(art)) {
     if (art !== lastArchbishop) playArchbishop();
@@ -380,7 +381,7 @@ let saveNote = "";
 let restoreFocus: HTMLElement | null = null;
 
 function exportSave(): void {
-  const payload = JSON.stringify({ schemaVersion: 11, meta }, null, 2);
+  const payload = JSON.stringify({ schemaVersion: 12, meta }, null, 2);
   const blob = new Blob([payload], { type: "application/json" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
