@@ -13,6 +13,7 @@ import {
   currentCard,
   deathOf,
   endingOf,
+  endingText,
   endingsOf,
   resolveChoice,
   castStatus,
@@ -268,7 +269,7 @@ export function gameView(run: Run, meta: Meta, moreOpen = false, notebookOpen = 
     stage.append(endingCard);
     stage.append(recapBlock(run));
     const copy = el("div", "epilogue-copy");
-    const paragraphs = (ending?.text ?? "").split(/\n\n+/).filter(Boolean);
+    const paragraphs = endingText(run).split(/\n\n+/).filter(Boolean);
     for (const paragraph of paragraphs) copy.append(el("p", "", paragraph));
     stage.append(copy);
     if (run.toast) stage.append(el("p", "unlocks", `Unlocked: ${run.toast}`));
@@ -304,6 +305,7 @@ export function gameView(run: Run, meta: Meta, moreOpen = false, notebookOpen = 
   const where = el("p", "where", `Day ${card.day}  ·  ${card.location}`);
   if (card.isHub) where.append(el("span", "hub", "Crossroads"));
   stage.append(where);
+  if (card.echo) stage.append(el("p", "echo", card.echo));
   const prompt = el("p", "prompt", card.prompt);
   prompt.setAttribute("aria-live", "polite");
   stage.append(prompt);

@@ -1,6 +1,6 @@
 # Shared Sorrow
 
-An unofficial adult fan-made Reigns story set in Priestella. Four campaigns, 264 cards, 18 endings, and 26 deaths. The deck uses 51 tarot portraits and 99 audio clips, including Japanese VOICEVOX lines.
+An unofficial adult fan-made Reigns story set in Priestella. Four campaigns, 268 cards, 18 endings, and 26 deaths. The deck uses 51 tarot portraits and 99 audio clips, including Japanese VOICEVOX lines.
 
 No affiliation with the creators of Re:Zero.
 
